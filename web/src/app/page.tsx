@@ -101,8 +101,8 @@ export default function Home() {
                 Heb je een idee voor een app? We kiezen samen wat je als eerste wilt uitproberen.
                 Ik bouw een versie die je meteen kunt laten zien.
               </p>
-              <a href="#case3">
-                Bekijk Farmtrade <Arrow />
+              <a href="#producten">
+                Bekijk mijn eigen apps <Arrow />
               </a>
             </details>
             <details>
@@ -165,13 +165,14 @@ export default function Home() {
           </div>
           <div>
             <p>
-              Ik werk vanuit de Noordoostpolder. De bots helpen me met het uitzoekwerk. Als je me
-              mailt, krijg je gewoon mij.
+              Ik loop al heel wat jaren mee in de IT: 15 jaar bij Marktplaats en inmiddels ruim 11
+              jaar bij Mijndomein. Daarnaast bouw ik altijd graag eigen projectjes, websites en
+              apps — gewoon omdat ik het leuk vind om dingen te maken die echt werken.
             </p>
             <p>
-              Een uitgewerkt plan hoeft echt niet. We bellen even en kijken wat je nodig hebt. Ik
-              schrijf op wat ik voor je ga maken, wat het kost en wanneer het klaar is. Zijn we
-              het eens? Dan ga ik aan de slag.
+              Een uitgewerkt plan hoeft echt niet. We bellen even, kijken wat je nodig hebt en ik
+              regel de rest — of het nu een nieuwe website, een app of gewoon een lastig technisch
+              puntje is.
             </p>
             <a href={LINKEDIN} rel="noopener noreferrer">
               LinkedIn <Arrow />

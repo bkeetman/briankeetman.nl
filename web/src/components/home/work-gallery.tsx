@@ -19,29 +19,35 @@ import { clientCases } from './home-data';
 /**
  * Klantwerk gallery: Variant B layout (header with controls, centered
  * spotlight stage of max 840px, no scroll hijack) with Variant A's fan of
- * tilted back cards, flip transition and project index.
+ * tilted back cards, continuous cross-glide transition and project index.
  *
  * The server render, and any render without JavaScript, is a plain list of
  * readable cards. The interactive gallery only switches on after hydration.
  */
 
 const COUNT = clientCases.length;
-const DURATION = 650;
+const DURATION = 480;
+const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const SWIPE_THRESHOLD = 48;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const wrap = (n: number) => ((n % COUNT) + COUNT) % COUNT;
 
-/** Signed distance of card `i` from the active card, in -2..2. */
-const offset = (i: number, active: number) =>
-  ((i - active + COUNT + 2) % COUNT) - 2;
+/** Signed circular distance of card `i` from the active card (-1, 0, +1, 2 for 4 cards). */
+function offset(i: number, active: number) {
+  const raw = (((i - active) % COUNT) + COUNT) % COUNT;
+  return raw > COUNT / 2 ? raw - COUNT : raw;
+}
 
-/** Light fan behind the active card: ±3° and ±5° layers peeking up and out. */
+/** Symmetric fan behind the active card: ±3° flanking cards and a centered depth layer. */
 function fanTransform(d: number) {
-  if (d === 0) return 'none';
+  if (d === 0) return 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
   const k = Math.abs(d);
+  if (COUNT % 2 === 0 && k === COUNT / 2) {
+    return 'translate3d(0, -5.5%, 0) rotate(0deg) scale(0.91)';
+  }
   const s = Math.sign(d);
-  return `translate(${s * k * 3.4}%, ${-k * 3}%) rotate(${s * (k === 1 ? 3 : 5)}deg) scale(${1 - k * 0.045})`;
+  return `translate3d(${s * k * 3.8}%, ${-k * 3}%, 0) rotate(${s * (k === 1 ? 3 : 5)}deg) scale(${1 - k * 0.045})`;
 }
 
 const subscribeNoop = () => () => {};
@@ -77,7 +83,11 @@ function ChevronArrow({ direction }: { direction: 'left' | 'right' }) {
 
 export function WorkGallery() {
   const live = useHydrated();
-  const [index, setIndex] = useState(0);
+  const [gallery, setGallery] = useState<{ index: number; prev: number | null }>({
+    index: 0,
+    prev: null,
+  });
+  const { index, prev: prevIndex } = gallery;
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -90,42 +100,113 @@ export function WorkGallery() {
     if (stageRef.current?.contains(document.activeElement)) {
       nextRef.current?.focus({ preventScroll: true });
     }
-    setIndex(wrap(n));
+    const next = wrap(n);
+    setGallery((current) =>
+      current.index === next ? current : { index: next, prev: current.index },
+    );
   }, []);
 
   const step = (delta: number) => go(index + delta);
 
-  // Playful flip: the outgoing card swings out to the side, then tucks
-  // into its place in the fan. Skipped entirely for reduced motion.
+  // Continuous cross-glide: the incoming card glides softly into center focus
+  // with an opacity fade while the previous card settles back into the fan.
+  // No sudden z-index pop on Next, Prev, or Index jump; skipped for reduced motion.
   useLayoutEffect(() => {
     const old = shownIndex.current;
     shownIndex.current = index;
     if (!live || old === index || prefersReducedMotion()) return;
-    const card = cardRefs.current[old];
-    if (!card || typeof card.animate !== 'function') return;
-    const d = offset(old, index);
-    const side = d < 0 ? -1 : 1;
-    const out = `translate(${side * 34}%, -2%) rotate(${side * 8}deg) scale(0.96)`;
-    // Let the keyframes own transform and filter for this card.
-    card.style.transition = 'none';
-    const animation = card.animate(
-      [
-        { transform: 'none', filter: 'brightness(1)', zIndex: 8 },
-        { transform: out, filter: 'brightness(.9)', zIndex: 8, offset: 0.45 },
-        { transform: out, filter: 'brightness(.8)', zIndex: 1, offset: 0.5 },
-        { transform: fanTransform(d), filter: 'brightness(.6)', zIndex: 5 - Math.abs(d) },
-      ],
-      { duration: DURATION, easing: 'ease-in-out' },
-    );
-    const restore = () => {
-      card.style.transition = '';
+
+    const delta = offset(index, old);
+    const dir = Math.abs(delta) === COUNT / 2 ? (index > old ? 1 : -1) : delta >= 0 ? 1 : -1;
+    const animations: Animation[] = [];
+
+    const run = (card: HTMLElement | null, keyframes: Keyframe[], options?: KeyframeAnimationOptions) => {
+      if (!card || typeof card.animate !== 'function') return;
+      card.style.transition = 'none';
+      const anim = card.animate(keyframes, { duration: DURATION, easing: EASING, ...options });
+      const restore = () => {
+        card.style.transition = '';
+      };
+      anim.onfinish = restore;
+      anim.oncancel = restore;
+      animations.push(anim);
     };
-    animation.onfinish = restore;
-    animation.oncancel = restore;
-    return () => animation.cancel();
+
+    // 1. Incoming spotlight card glides smoothly into center focus.
+    run(cardRefs.current[index], [
+      {
+        transform: `translate3d(${dir * 5.5}%, -1.5%, 0) rotate(${dir * 2}deg) scale(0.965)`,
+        opacity: 0,
+        filter: 'brightness(0.88)',
+      },
+      {
+        transform: `translate3d(${dir * 0.6}%, -0.15%, 0) rotate(${dir * 0.2}deg) scale(0.996)`,
+        opacity: 1,
+        filter: 'brightness(1)',
+        offset: 0.65,
+      },
+      {
+        transform: fanTransform(0),
+        opacity: 1,
+        filter: 'brightness(1)',
+      },
+    ]);
+
+    // 2. For 2-step index jumps, the outgoing card transitions behind ±1 while invisible.
+    const oldNewOffset = offset(old, index);
+    if (Math.abs(oldNewOffset) === 2) {
+      run(cardRefs.current[old], [
+        {
+          transform: fanTransform(0),
+          opacity: 1,
+          filter: 'brightness(1)',
+          zIndex: 4,
+        },
+        {
+          transform: `translate3d(${-dir * 5}%, -2%, 0) rotate(${-dir * 2.5}deg) scale(0.94)`,
+          opacity: 0,
+          filter: 'brightness(0.6)',
+          zIndex: 4,
+          offset: 0.45,
+        },
+        {
+          transform: fanTransform(oldNewOffset),
+          opacity: 0,
+          filter: 'brightness(0.6)',
+          zIndex: 2,
+          offset: 0.5,
+        },
+        {
+          transform: fanTransform(oldNewOffset),
+          opacity: 1,
+          filter: 'brightness(0.6)',
+          zIndex: 2,
+        },
+      ]);
+    }
+
+    // 3. Any back card crossing from one side of the fan to the opposite side
+    //    (e.g. on a 2-step index jump) fades briefly so it never sweeps visibly behind.
+    for (let i = 0; i < COUNT; i++) {
+      if (i === index || i === old) continue;
+      const before = offset(i, old);
+      const after = offset(i, index);
+      if (Math.abs(after - before) >= 2 && before !== 0 && after !== 0 && Math.sign(before) === -Math.sign(after)) {
+        run(cardRefs.current[i], [
+          { transform: fanTransform(before), opacity: 1 },
+          { transform: fanTransform(before), opacity: 0, offset: 0.3 },
+          { transform: fanTransform(after), opacity: 0, offset: 0.4 },
+          { transform: fanTransform(after), opacity: 1 },
+        ]);
+      }
+    }
+
+    return () => {
+      animations.forEach((anim) => anim.cancel());
+    };
   }, [index, live]);
 
-  // Service links (#case0 ... #case4), direct hashes and history.
+  // Service links (#case0 ... #case3), direct hashes and history.
   useEffect(() => {
     if (!live) return;
     const root = rootRef.current;
@@ -249,7 +330,9 @@ export function WorkGallery() {
             const d = offset(i, index);
             const style: CSSProperties & Record<'--paper', string> = { '--paper': item.paper };
             if (live) {
-              style.zIndex = 5 - Math.abs(d);
+              const dist = Math.abs(d);
+              style.zIndex =
+                dist === 0 ? 5 : dist === 1 ? (i === prevIndex ? 4 : 3) : 2;
               style.transform = fanTransform(d);
             }
             return (
