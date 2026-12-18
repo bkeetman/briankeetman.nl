@@ -1,20 +1,25 @@
 import type { Metadata, Viewport } from 'next';
-import { Bebas_Neue, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import { GeistSans } from 'geist/font/sans';
 
 import { siteDescription, siteName, siteUrl } from '@/lib/seo';
 
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+// Self-hosted from the woff2 files in ./fonts (SIL OFL, licenses alongside).
+const inter = localFont({
+  src: './fonts/inter.woff2',
+  weight: '300 700',
+  style: 'normal',
+  display: 'swap',
   variable: '--font-inter',
 });
 
-const bebasNeue = Bebas_Neue({
-  subsets: ['latin'],
+const bebasNeue = localFont({
+  src: './fonts/bebas-neue.woff2',
   weight: '400',
+  style: 'normal',
+  display: 'swap',
   variable: '--font-bebas-neue',
 });
 
