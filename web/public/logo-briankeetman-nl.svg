@@ -1,26 +1,60 @@
 <svg width="224" height="224" viewBox="0 0 224 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Exact miter splits at (27.5, 22.5) and (112, 212.2) for clean two-tone bevel joins -->
+    <clipPath id="bevel-shade">
+      <polygon points="0,0 112,0 112,224 0,224" />
+    </clipPath>
+    <clipPath id="bevel-lit">
+      <polygon points="112,0 224,0 224,224 112,224" />
+    </clipPath>
+    <clipPath id="upper-shade">
+      <polygon points="0,20 25.7,21.34 29.3,23.66 36,28 36,60 0,60" />
+    </clipPath>
+    <clipPath id="upper-lit">
+      <polygon points="0,0 224,0 224,60 36,60 36,28 29.3,23.66 25.7,21.34 0,20" />
+    </clipPath>
+  </defs>
+
   <!-- Symmetrical outer shield -->
   <path
     d="M112 1C74 1 40 6 14.5 19C13.3 27 13 36 13 45V152C39 185 73 209 112 223C151 209 185 185 211 152V45C211 36 210.7 27 209.5 19C184 6 150 1 112 1Z"
     fill="#1A1919"
   />
 
-  <!-- Symmetrical inner shield border: upper arch + vertical sides -->
+  <!-- Symmetrical inner shield border: upper arch + vertical sides (two-tone bevel) -->
+  <path
+    d="M27.5 54.5V22.5C52 11.4 82 7.8 112 7.8C142 7.8 172 11.4 196.5 22.5V54.5"
+    stroke="#4F494C"
+    stroke-width="3.6"
+    stroke-linejoin="miter"
+    stroke-linecap="butt"
+    clip-path="url(#upper-shade)"
+  />
   <path
     d="M27.5 54.5V22.5C52 11.4 82 7.8 112 7.8C142 7.8 172 11.4 196.5 22.5V54.5"
     stroke="#D5147B"
     stroke-width="3.6"
     stroke-linejoin="miter"
     stroke-linecap="butt"
+    clip-path="url(#upper-lit)"
   />
 
-  <!-- Symmetrical inner shield border: lower contour -->
+  <!-- Symmetrical inner shield border: lower contour (two-tone bevel) -->
+  <path
+    d="M30.5 155C53 181.5 81 201 112 212.2C143 201 171 181.5 193.5 155"
+    stroke="#4F494C"
+    stroke-width="3.6"
+    stroke-linejoin="miter"
+    stroke-linecap="butt"
+    clip-path="url(#bevel-shade)"
+  />
   <path
     d="M30.5 155C53 181.5 81 201 112 212.2C143 201 171 181.5 193.5 155"
     stroke="#D5147B"
     stroke-width="3.6"
     stroke-linejoin="miter"
     stroke-linecap="butt"
+    clip-path="url(#bevel-lit)"
   />
 
   <!-- Row 1: BRIAN (y: 58.0 .. 87.6) -->
