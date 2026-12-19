@@ -165,9 +165,9 @@ export default function Home() {
           </div>
           <div>
             <p>
-              Ik loop al heel wat jaren mee in de IT: 15 jaar bij Marktplaats en inmiddels ruim 11
-              jaar bij Mijndomein. Daarnaast bouw ik altijd graag eigen projectjes, websites en
-              apps — gewoon omdat ik het leuk vind om dingen te maken die echt werken.
+              Ik ben inmiddels ruim 25 jaar full-stack software developer. Ik heb gewerkt voor
+              onder andere Marktplaats en Mijndomein, en bouw daarnaast voor mezelf websites, apps
+              en eigen projecten — gewoon omdat ik het mooi vind om dingen te maken die goed werken.
             </p>
             <p>
               Een uitgewerkt plan hoeft echt niet. We bellen even, kijken wat je nodig hebt en ik
