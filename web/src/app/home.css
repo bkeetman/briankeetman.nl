@@ -319,10 +319,32 @@
 .bk-home .product small {
   grid-area: 1/2;
 }
-.bk-home .product svg {
+.bk-home .product > svg {
   grid-area: 1/3/3/4;
   width: 24px;
   height: 24px;
+}
+.bk-home .product .bk-platforms {
+  grid-area: 4/2/5/4;
+  margin-top: 6px;
+}
+/* Badge text keeps its own colours instead of the pink accent span. */
+.bk-home .product .bk-platform span {
+  color: inherit;
+}
+.bk-home .product .bk-platform .bk-platform-systems {
+  color: #a99fa9;
+}
+/* Platform glyphs keep their own fill and stay still on card hover. */
+.bk-home .product .bk-platform svg {
+  width: 14px;
+  height: 14px;
+  transform: none;
+  transition: none;
+}
+.bk-home .product .bk-platform svg[fill='currentColor'] {
+  fill: currentColor;
+  stroke: none;
 }
 .bk-home #over p:first-child {
   font-size: clamp(23px, 2.4vw, 36px);
@@ -419,6 +441,9 @@
   .bk-home .product p {
     grid-area: 3/1/4/4;
     margin-top: 8px;
+  }
+  .bk-home .product .bk-platforms {
+    grid-area: 4/1/5/4;
   }
   .bk-home #contact h2 {
     font-size: 18vw;

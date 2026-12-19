@@ -6,13 +6,16 @@ import { stegaClean } from '@sanity/client/stega';
 
 import { Arrow } from '@/components/home/arrow';
 import { ShowcaseHero } from '@/components/showcase-hero';
-import { ProjectAppHero } from '@/components/project-app-hero';
+import { PlatformBadges } from '@/components/platform-badges';
+import { PlatformsCard, StackCard } from '@/components/project-cards';
+import { ProjectScreenshots } from '@/components/project-screenshots';
 import { SanityPortableText } from '@/components/portable-text';
 import { articleProse } from '@/components/site/article-prose';
 import { ContactBand } from '@/components/site/contact-band';
 import { DetailHeader } from '@/components/site/detail-header';
 import { PageShell } from '@/components/site/page-shell';
 import { formatProjectDate } from '@/lib/date';
+import { getProjectPlatforms } from '@/lib/projectPlatforms';
 import { getProjectTheme } from '@/lib/projectThemes';
 import {
   getProjectBySlug,
@@ -87,7 +90,10 @@ export default async function ProjectPage({ params }: PageProps) {
     notFound();
   }
 
-  const theme = getProjectTheme(stegaClean(item.slug));
+  const projectSlug = stegaClean(item.slug);
+  const theme = getProjectTheme(projectSlug);
+  const platforms = getProjectPlatforms(projectSlug);
+  const screenshots = theme.screenshots ?? [];
 
   const heroImage = theme.preview
     ? theme.preview
@@ -108,7 +114,7 @@ export default async function ProjectPage({ params }: PageProps) {
     { href: item.appStoreUrl, label: 'App Store' },
     { href: item.googlePlayUrl, label: 'Google Play' },
   ].filter((link): link is { href: string; label: string } => Boolean(link.href));
-  const hasApp = Boolean(theme.appScreenshots?.length);
+  const hasAndroid = platforms.some((platform) => platform.kind === 'android');
 
   return (
     <PageShell>
@@ -133,7 +139,6 @@ export default async function ProjectPage({ params }: PageProps) {
           title={item.title}
           description={item.description}
           logo={theme.logo ? { src: theme.logo, alt: theme.logoAlt ?? item.title } : undefined}
-          chips={item.technologies}
           actions={
             links.length > 0
               ? links.map((link, index) => (
@@ -150,41 +155,43 @@ export default async function ProjectPage({ params }: PageProps) {
               : undefined
           }
         >
-          {item.androidComingSoon && !item.googlePlayUrl && (
+          <PlatformBadges platforms={platforms} className="mt-6" />
+          {item.androidComingSoon && !item.googlePlayUrl && !hasAndroid && (
             <p className="mt-4 text-sm text-[#d2c8d2]">Android · Binnenkort in Google Play</p>
           )}
         </DetailHeader>
 
-        {(hasApp || heroImage) && (
-          <div className="bk-container">
-            <div
-              className={`bk-frame ${
-                hasApp ? 'aspect-[4/5] sm:aspect-[16/10] lg:aspect-[2/1]' : 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2/1]'
-              }`}
-            >
-              {hasApp ? (
-                <ProjectAppHero
-                  screenshots={theme.appScreenshots!}
-                  accent={theme.accent}
-                  background={theme.appBackground}
-                />
-              ) : (
+        {screenshots.length > 0 ? (
+          <ProjectScreenshots title={item.title} screenshots={screenshots} />
+        ) : (
+          heroImage && (
+            <div className="bk-container pb-12 md:pb-16">
+              <div className="bk-frame aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2/1]">
                 <ShowcaseHero
-                  image={heroImage!}
+                  image={heroImage}
                   alt={item.mainImage?.alt || item.title}
                   blurDataURL={heroLqip}
                   width={heroSize?.width}
                   height={heroSize?.height}
                   accent={theme.accent}
                 />
-              )}
+              </div>
             </div>
-          </div>
+          )
         )}
 
-        <div className="bk-container bk-section">
-          <div className={`mx-auto max-w-3xl ${articleProse}`}>
-            <SanityPortableText value={item.body} />
+        <div className="bk-container pb-[var(--block)]">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-start">
+            <section className="bk-card px-6 py-8 sm:px-10 sm:py-12" aria-label={`Over ${item.title}`}>
+              <h2 className="bk-label">Over {item.title}</h2>
+              <div className={`max-w-3xl ${articleProse}`}>
+                <SanityPortableText value={item.body} />
+              </div>
+            </section>
+            <aside className="grid gap-5" aria-label="Projectgegevens">
+              <PlatformsCard platforms={platforms} />
+              <StackCard technologies={item.technologies} />
+            </aside>
           </div>
         </div>
       </article>
