@@ -9,6 +9,7 @@ type PageHeroProps = {
   imageAlt: string;
   /** CSS object-position for the photo, e.g. "70% 40%". */
   imagePosition?: string;
+  className?: string;
   actions?: ReactNode;
 };
 
@@ -23,10 +24,11 @@ export function PageHero({
   image,
   imageAlt,
   imagePosition = '50% 50%',
+  className,
   actions,
 }: PageHeroProps) {
   return (
-    <section className="bk-hero">
+    <section className={className ? `bk-hero ${className}` : 'bk-hero'}>
       <div className="bk-hero-media">
         <Image
           src={image}
@@ -36,7 +38,7 @@ export function PageHero({
           quality={85}
           sizes="100vw"
           className="object-cover"
-          style={{ objectPosition: imagePosition }}
+          style={{ objectPosition: `var(--bk-hero-image-position, ${imagePosition})` }}
         />
       </div>
       <div className="bk-container bk-hero-body">

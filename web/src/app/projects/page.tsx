@@ -38,6 +38,7 @@ export default async function ProjectsIndex() {
   return (
     <PageShell>
       <PageHero
+        className="bk-hero--ufo"
         image="/background-ufo-valley.webp"
         imageAlt="Brian kijkt naar een ufo bij zonsondergang"
         imagePosition="50% 38%"
