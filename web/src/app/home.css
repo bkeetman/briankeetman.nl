@@ -328,17 +328,10 @@
   grid-area: 4/2/5/4;
   margin-top: 6px;
 }
-/* Badge text keeps its own colours instead of the pink accent span. */
-.bk-home .product .bk-platform span {
-  color: inherit;
-}
-.bk-home .product .bk-platform .bk-platform-systems {
-  color: #a99fa9;
-}
 /* Platform glyphs keep their own fill and stay still on card hover. */
 .bk-home .product .bk-platform svg {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   transform: none;
   transition: none;
 }

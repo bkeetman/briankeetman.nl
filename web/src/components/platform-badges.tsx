@@ -1,4 +1,4 @@
-import { BrandIcon, PlatformIcon } from '@/components/platform-icons';
+import { PlatformIcon } from '@/components/platform-icons';
 import { desktopSystemLabel, type ProjectPlatform } from '@/lib/projectPlatforms';
 
 type PlatformBadgesProps = {
@@ -6,40 +6,34 @@ type PlatformBadgesProps = {
   className?: string;
 };
 
+/** Spoken and tooltip name, e.g. "iOS-app" or "Desktop-app voor macOS, Windows en Linux". */
+function platformName(platform: ProjectPlatform) {
+  if (!platform.systems) return platform.label;
+  const systems = platform.systems.map((system) => desktopSystemLabel[system]);
+  const list =
+    systems.length > 1 ? `${systems.slice(0, -1).join(', ')} en ${systems.at(-1)}` : systems[0];
+  return `${platform.label} voor ${list}`;
+}
+
 /**
- * Small badges naming the kind of app (iOS, Android, web, desktop).
- * Not links, so they can sit inside a card that is itself a link.
+ * Platform icons only (iOS, Android, web, desktop). Each icon keeps its name
+ * as visually hidden text and a tooltip. Not links, so the row can sit inside
+ * a card that is itself a link.
  */
 export function PlatformBadges({ platforms, className }: PlatformBadgesProps) {
   if (platforms.length === 0) return null;
 
   return (
     <ul className={`bk-platforms ${className ?? ''}`} aria-label="Platformen">
-      {platforms.map((platform) => (
-        <li key={platform.kind} className="bk-platform">
-          <PlatformIcon kind={platform.kind} className="bk-platform-icon" />
-          <span>{platform.label}</span>
-          {platform.systems && (
-            <span aria-hidden="true" className="opacity-50">
-              ·
-            </span>
-          )}
-          {platform.systems && (
-            <span className="bk-platform-systems">
-              {platform.systems.map((system) =>
-                system === 'windows' ? (
-                  <span key={system}>{desktopSystemLabel[system]}</span>
-                ) : (
-                  <span key={system} className="inline-flex items-center gap-1">
-                    <BrandIcon name={system === 'macos' ? 'apple' : 'linux'} className="bk-platform-icon" />
-                    {desktopSystemLabel[system]}
-                  </span>
-                ),
-              )}
-            </span>
-          )}
-        </li>
-      ))}
+      {platforms.map((platform) => {
+        const name = platformName(platform);
+        return (
+          <li key={platform.kind} className="bk-platform" title={name}>
+            <PlatformIcon kind={platform.kind} className="bk-platform-icon" />
+            <span className="sr-only">{name}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }

@@ -432,36 +432,21 @@
   .bk-platforms {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 20px;
+    gap: 8px 16px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  /* Quiet inline label: glyph + text, no pill, so it sits in the card copy. */
+  /* Icon only; the name is in visually hidden text and the tooltip. */
   .bk-platform {
     display: inline-flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 4px 7px;
-    max-width: 100%;
-    color: #d2c8d2;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: normal;
+    color: #e0dbe1;
   }
   .bk-platform-icon {
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
     flex: none;
-    color: #fdf2ff;
-  }
-  .bk-platform-systems {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 10px;
-    color: #a99fa9;
   }
 
   .bk-shots {
