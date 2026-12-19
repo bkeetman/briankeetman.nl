@@ -46,17 +46,12 @@
   letter-spacing: normal;
 }
 
-.bk-home header,
-.bk-home footer,
 .bk-home .hero,
 .bk-home section {
   width: min(88%, 1280px);
   margin: auto;
 }
-.bk-home header,
-.bk-home footer,
 .bk-home .intro,
-.bk-home header nav,
 .bk-home .actions,
 .bk-home a,
 .bk-home summary,
@@ -64,12 +59,9 @@
   display: flex;
   align-items: center;
 }
-.bk-home header,
-.bk-home footer,
 .bk-home .intro {
   justify-content: space-between;
 }
-.bk-home header nav,
 .bk-home .actions {
   gap: clamp(20px, 3vw, 54px);
 }
@@ -101,33 +93,18 @@
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-.bk-home .skip {
-  position: absolute;
-  top: -150px;
-  left: 0;
-  z-index: 30;
-  background: var(--ink);
-  padding: 16px;
-}
-.bk-home .skip:focus {
-  top: 12px;
-}
 .bk-home :focus-visible {
   outline: 3px solid #80fff2;
   outline-offset: 4px;
   box-shadow: 0 0 0 4px var(--ink);
   z-index: 20;
 }
-.bk-home .pill,
 .bk-home .button {
   border-radius: 100px;
   border: 1px solid #fdf2ff88;
   min-height: 50px;
   padding: 0 24px;
   transition: background 0.22s;
-}
-.bk-home .pill:hover {
-  background: #ffffff15;
 }
 .bk-home .button {
   background: var(--pink);
@@ -365,12 +342,6 @@
 .bk-home #contact a {
   margin-top: 30px;
 }
-.bk-home footer {
-  width: 100%;
-  padding: 32px max(6%, (100% - 1280px) / 2);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 13px;
-}
 
 @media (max-width: 960px) {
   .bk-home .split,
@@ -386,35 +357,10 @@
     flex-direction: column;
     gap: 24px;
   }
-  .bk-home footer {
-    flex-wrap: wrap;
-    gap: 16px;
-  }
 }
 @media (max-width: 740px) {
-  .bk-home header {
-    flex-wrap: wrap;
-    padding-top: 12px;
-  }
-  .bk-home header img,
-  .bk-home footer img {
-    width: 70px;
-    height: 70px;
-  }
-  .bk-home header nav {
-    width: 100%;
-    order: 3;
-    justify-content: space-between;
-    gap: 0;
-    border-bottom: var(--line);
-    margin-top: 6px;
-  }
   .bk-home a {
     font-size: 13px;
-  }
-  .bk-home .pill {
-    padding: 0 18px;
-    min-height: 44px;
   }
   .bk-home .tag,
   .bk-home small {
@@ -477,10 +423,6 @@
   .bk-home #contact h2 {
     font-size: 18vw;
   }
-  .bk-home footer div {
-    order: 3;
-    font-size: 12px;
-  }
 }
 .bk-home #diensten h2 {
   color: #fff;
@@ -498,14 +440,7 @@
   }
 }
 
-/* Hero: logo and navigation above the sunset photo */
-.bk-home header {
-  padding-block: 12px;
-}
-.bk-home header img {
-  width: 80px;
-  height: 80px;
-}
+/* Hero: sunset photo below the shared header (src/components/site) */
 .bk-home .sunset {
   position: relative;
   isolation: isolate;
@@ -599,17 +534,6 @@
   }
 }
 @media (max-width: 740px) {
-  .bk-home header {
-    padding-block: 8px 0;
-  }
-  .bk-home header img {
-    width: 64px;
-    height: 64px;
-  }
-  .bk-home header nav {
-    margin-top: 0;
-    border: 0;
-  }
   .bk-home .landscape {
     aspect-ratio: 1.16;
   }

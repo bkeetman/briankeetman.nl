@@ -25,14 +25,17 @@ export function ShowcaseHero({
   const ratio = width && height ? Math.min(Math.max(width / height, 4 / 3), 2) : 16 / 10;
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-brand-dark">
+    <div
+      className="absolute inset-0 overflow-hidden bg-brand-dark"
+      style={{ containerType: 'size' }}
+    >
       <Image
         src={image}
         alt=""
         aria-hidden="true"
         fill
         className="scale-125 object-cover opacity-45 blur-3xl saturate-150"
-        sizes="50vw"
+        sizes="640px"
         priority
       />
       <div
@@ -44,10 +47,15 @@ export function ShowcaseHero({
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]" />
       <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-brand-dark/30" />
 
-      <div className="absolute inset-0 flex items-center justify-center p-6 pt-16 sm:p-10 sm:pt-20 lg:p-14">
+      <div
+        className="absolute inset-0 flex items-center justify-center"
+        style={{ padding: 'clamp(16px, 8cqh, 56px)' }}
+      >
         <div
-          className="w-full max-w-3xl overflow-hidden rounded-xl border border-white/15 bg-brand-dark shadow-2xl shadow-black/60"
+          className="max-w-4xl overflow-hidden rounded-xl border border-white/15 bg-brand-dark shadow-2xl shadow-black/60"
           style={{
+            // Fit the browser frame inside the panel height as well as its width.
+            width: `min(100%, calc((100cqh - 2 * clamp(16px, 8cqh, 56px) - 28px) * ${ratio}))`,
             boxShadow: `0 30px 80px -20px rgba(0,0,0,0.7), 0 0 0 1px color-mix(in srgb, ${accent} 25%, transparent), 0 0 60px -10px color-mix(in srgb, ${accent} 45%, transparent)`,
           }}
         >
@@ -62,7 +70,7 @@ export function ShowcaseHero({
               alt={alt}
               fill
               className="object-contain"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1455px) 88vw, 1100px"
               priority
               placeholder={blurDataURL ? 'blur' : 'empty'}
               blurDataURL={blurDataURL}

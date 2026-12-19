@@ -15,7 +15,7 @@ export function ProjectAppHero({ screenshots, accent, background = '#1c3053' }: 
           background: `radial-gradient(ellipse at 50% 45%, color-mix(in srgb, ${accent} 16%, transparent), transparent 70%), linear-gradient(145deg, ${background}, #101827)`,
         }}
       />
-      <div className="absolute inset-0 flex items-center justify-center gap-3 px-5 pb-6 pt-16 sm:gap-5 sm:px-8 lg:gap-6 lg:px-10 lg:pb-12 lg:pt-24">
+      <div className="absolute inset-0 flex items-center justify-center gap-3 p-5 sm:gap-5 sm:p-8 lg:gap-8 lg:p-12">
         {screenshots.map((screenshot) => (
           <Image
             key={screenshot.src}

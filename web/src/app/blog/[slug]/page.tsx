@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
-import { BackLink } from '@/components/back-link';
 import { SanityPortableText } from '@/components/portable-text';
+import { articleProse } from '@/components/site/article-prose';
+import { ContactBand } from '@/components/site/contact-band';
+import { DetailHeader } from '@/components/site/detail-header';
+import { PageShell } from '@/components/site/page-shell';
 import { formatPostDate } from '@/lib/date';
 import {
   getPostBySlug,
@@ -58,111 +61,56 @@ export default async function BlogPost({ params }: PageProps) {
   }
 
   const heroImage = post.mainImage
-    ? urlFor(post.mainImage).width(1600).height(1600).fit('max').url()
+    ? urlFor(post.mainImage).width(2000).fit('max').url()
     : null;
   const heroLqip = post.mainImage?.asset?.metadata?.lqip;
+  const heroSize = post.mainImage?.asset?.metadata?.dimensions;
+  const heroRatio =
+    heroSize?.width && heroSize?.height
+      ? Math.min(Math.max(heroSize.width / heroSize.height, 4 / 3), 2.2)
+      : 16 / 9;
 
   return (
-    <div className="min-h-screen bk-bg-gradient">
-      <BackLink href="/blog" label="Blog" />
+    <PageShell>
+      <article>
+        <DetailHeader
+          back={{ href: '/blog', label: 'Alle artikelen' }}
+          meta={
+            post.publishedAt ? (
+              <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
+            ) : (
+              <span>Blog</span>
+            )
+          }
+          title={post.title}
+          description={post.description}
+        />
 
-      <div className="flex flex-col lg:flex-row min-h-screen">
-        {/* Linker helft: Image (sticky op desktop) */}
-        <div className="w-full lg:w-1/2 h-[40vh] lg:h-screen relative lg:sticky lg:top-0 flex-shrink-0">
-          {heroImage ? (
-            <Image
-              src={heroImage}
-              alt={post.mainImage?.alt || post.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              priority
-              placeholder={heroLqip ? 'blur' : 'empty'}
-              blurDataURL={heroLqip}
-            />
-          ) : (
-            <div className="w-full h-full relative">
+        {heroImage && (
+          <div className="bk-container">
+            <div className="bk-frame" style={{ aspectRatio: heroRatio }}>
               <Image
-                src="/background.webp"
-                alt={post.title}
+                src={heroImage}
+                alt={post.mainImage?.alt || post.title}
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1455px) 88vw, 1280px"
                 priority
+                placeholder={heroLqip ? 'blur' : 'empty'}
+                blurDataURL={heroLqip}
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-dark-light/70 via-brand-dark-light/50 to-transparent"></div>
-              <div className="absolute inset-0 flex items-end justify-start p-8 lg:p-12">
-                <div className="text-left z-10 max-w-md">
-                  <h2 className="font-display text-2xl lg:text-4xl tracking-tight text-white mb-3 drop-shadow-lg uppercase">
-                    {post.title}
-                  </h2>
-                  {post.description && (
-                    <p className="text-gray-200 text-sm lg:text-base drop-shadow leading-relaxed">
-                      {post.description}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Rechter helft: Content */}
-        <div className="w-full lg:w-1/2 bg-transparent flex-shrink-0 overflow-y-auto">
-          <div className="px-6 sm:px-8 lg:px-20 xl:px-24 py-12 sm:py-16 lg:py-20 xl:py-24">
-            <div className="max-w-2xl mx-auto">
-              <article>
-                {/* Header */}
-                <header className="mb-16 lg:mb-20">
-                  <h1 className="bk-heading-hero tracking-blog mb-8 leading-[1.1]">
-                    {post.title}
-                  </h1>
-                  <div className="flex items-center gap-4 mb-8">
-                    <time
-                      dateTime={post.publishedAt}
-                      className="text-brand-pink text-sm sm:text-base font-medium"
-                    >
-                      {formatPostDate(post.publishedAt || '')}
-                    </time>
-                  </div>
-                  {post.description && (
-                    <p className="text-gray-200 text-base md:text-lg leading-relaxed">
-                      {post.description}
-                    </p>
-                  )}
-                </header>
-
-                {/* Content */}
-                <div
-                  className="prose prose-invert prose-lg sm:prose-xl lg:prose-2xl max-w-none
-                    prose-headings:font-bold prose-headings:tracking-tight
-                    prose-h1:text-4xl prose-h1:mt-16 prose-h1:mb-8 prose-h1:leading-tight prose-h1:text-white prose-h1:font-display prose-h1:uppercase prose-h1:tracking-blog prose-h1:text-brand-pink
-                    prose-h2:text-3xl prose-h2:mt-14 prose-h2:mb-6 prose-h2:leading-tight prose-h2:text-brand-pink prose-h2:font-display prose-h2:uppercase prose-h2:tracking-blog
-                    prose-h3:text-2xl prose-h3:mt-12 prose-h3:mb-5 prose-h3:leading-tight prose-h3:text-brand-pink prose-h3:font-sans prose-h3:font-semibold
-                    prose-h4:text-xl prose-h4:mt-10 prose-h4:mb-4 prose-h4:text-gray-100 prose-h4:font-sans prose-h4:font-semibold
-                    prose-p:text-gray-200 prose-p:text-base prose-p:leading-relaxed prose-p:my-6
-                    prose-a:text-brand-pink prose-a:no-underline hover:prose-a:underline prose-a:font-medium prose-a:transition-all
-                    prose-strong:text-white prose-strong:font-semibold
-                    prose-code:text-white prose-code:bg-gray-900 prose-code:px-2 prose-code:py-1 prose-code:rounded-md prose-code:text-base prose-code:font-mono prose-code:border prose-code:border-white/10
-                    prose-pre:bg-transparent prose-pre:border-0 prose-pre:p-0 prose-pre:my-8 prose-pre:overflow-visible
-                    prose-pre-code:bg-transparent prose-pre-code:p-0 prose-pre-code:border-0 prose-pre-code:text-base prose-pre-code:leading-[1.5]
-                    prose-blockquote:text-gray-400 prose-blockquote:border-brand-pink prose-blockquote:border-l-4 prose-blockquote:pl-8 prose-blockquote:pr-4 prose-blockquote:my-10 prose-blockquote:italic prose-blockquote:text-base prose-blockquote:leading-relaxed
-                    prose-ul:text-gray-200 prose-ul:my-6 prose-ul:space-y-2 prose-ul:pl-6
-                    prose-ol:text-gray-200 prose-ol:my-6 prose-ol:space-y-2 prose-ol:pl-6
-                    prose-li:text-gray-200 prose-li:my-2 prose-li:leading-relaxed prose-li:text-base prose-li:pl-2
-                    prose-hr:border-white/10 prose-hr:my-16 prose-hr:border-t-2
-                    prose-img:rounded-xl prose-img:my-12 prose-img:shadow-2xl
-                    prose-table:text-gray-200 prose-table:my-10
-                    prose-th:text-white prose-th:border-white/10 prose-th:font-semibold
-                    prose-td:border-white/10 prose-td:py-3"
-                >
-                  <SanityPortableText value={post.body} />
-                </div>
-              </article>
             </div>
           </div>
+        )}
+
+        <div className="bk-container bk-section">
+          <div className={`mx-auto max-w-3xl ${articleProse}`}>
+            <SanityPortableText value={post.body} />
+          </div>
         </div>
-      </div>
-    </div>
+      </article>
+
+      <ContactBand />
+    </PageShell>
   );
 }
