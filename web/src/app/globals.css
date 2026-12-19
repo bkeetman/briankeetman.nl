@@ -474,6 +474,7 @@
     list-style: none;
   }
   .bk-shot {
+    min-width: 0;
     overflow: hidden;
   }
   .bk-shot-wide {
@@ -490,7 +491,13 @@
   }
   .bk-shot-media {
     display: grid;
+    /* minmax(0) keeps WebKit from sizing the track to the image's width. */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     place-items: center;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 20px;
     background: radial-gradient(
       ellipse at 50% 30%,

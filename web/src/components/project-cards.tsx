@@ -30,7 +30,10 @@ export function PlatformsCard({ platforms }: { platforms: ProjectPlatform[] }) {
                 <PlatformIcon kind={platform.kind} className="h-5 w-5" />
               </span>
               <span className="min-w-0">
-                <strong>{platform.label}</strong>
+                <strong>
+                  {platform.label}
+                  {platform.href && <span className="sr-only"> (opent in een nieuw tabblad)</span>}
+                </strong>
                 <span>{platform.detail}</span>
               </span>
               {platform.href && <Arrow />}

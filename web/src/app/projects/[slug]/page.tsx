@@ -162,7 +162,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </DetailHeader>
 
         {screenshots.length > 0 ? (
-          <ProjectScreenshots title={item.title} screenshots={screenshots} />
+          <ProjectScreenshots title={stegaClean(item.title)} screenshots={screenshots} />
         ) : (
           heroImage && (
             <div className="bk-container pb-12 md:pb-16">
@@ -182,7 +182,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
         <div className="bk-container pb-[var(--block)]">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-start">
-            <section className="bk-card px-6 py-8 sm:px-10 sm:py-12" aria-label={`Over ${item.title}`}>
+            <section className="bk-card px-6 py-8 sm:px-10 sm:py-12" aria-label={`Over ${stegaClean(item.title)}`}>
               <h2 className="bk-label">Over {item.title}</h2>
               <div className={`max-w-3xl ${articleProse}`}>
                 <SanityPortableText value={item.body} />

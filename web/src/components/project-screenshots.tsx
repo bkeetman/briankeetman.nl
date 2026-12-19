@@ -28,7 +28,7 @@ export function ProjectScreenshots({ title, screenshots }: ProjectScreenshotsPro
                 <div className="bk-shot-media">
                   <Image
                     src={shot.src}
-                    alt={`${title}: ${shot.alt}`}
+                    alt={`${title}, ${shot.device.toLowerCase()}`}
                     width={shot.width}
                     height={shot.height}
                     sizes={
