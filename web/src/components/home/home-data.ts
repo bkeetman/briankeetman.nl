@@ -1,5 +1,7 @@
 import type { StaticImageData } from 'next/image';
 
+import { getProjectPlatforms, type ProjectPlatform } from '@/lib/projectPlatforms';
+
 import folioIcon from '../../../public/home/folio-icon.png';
 import oddfellowsIcon from '../../../public/home/oddfellows-icon.png';
 import sitehomeIcon from '../../../public/home/sitehome-icon.png';
@@ -80,6 +82,8 @@ export type OwnApp = {
   /** Temporary initials when there is no icon yet. */
   mark?: string;
   icon?: StaticImageData;
+  /** Verified platforms; see src/lib/projectPlatforms.ts for the evidence. */
+  platforms: ProjectPlatform[];
 };
 
 export const ownApps: OwnApp[] = [
@@ -87,6 +91,7 @@ export const ownApps: OwnApp[] = [
     title: 'OddFellows.app',
     description: 'De ledenomgeving van de Odd Fellows op iOS en Android.',
     href: '/projects/oddfellows',
+    platforms: getProjectPlatforms('oddfellows'),
     status: 'Live',
     icon: oddfellowsIcon,
   },
@@ -94,6 +99,7 @@ export const ownApps: OwnApp[] = [
     title: 'SiteHome',
     description: 'Tekst en foto’s op je website bijwerken vanaf je telefoon.',
     href: '/projects/sitehome',
+    platforms: getProjectPlatforms('sitehome'),
     status: 'Bèta',
     icon: sitehomeIcon,
   },
@@ -101,6 +107,7 @@ export const ownApps: OwnApp[] = [
     title: 'Folio',
     description: 'Je eigen e-books beheren op je computer, volledig lokaal.',
     href: '/projects/folio',
+    platforms: getProjectPlatforms('folio'),
     status: 'Bèta',
     icon: folioIcon,
   },
@@ -108,6 +115,7 @@ export const ownApps: OwnApp[] = [
     title: 'Dingetje.app',
     description: 'Een bijeenkomst organiseren en reacties verzamelen via één link.',
     href: '/projects/dingetje',
+    platforms: getProjectPlatforms('dingetje'),
     status: 'Live',
     icon: dingetjeIcon,
   },

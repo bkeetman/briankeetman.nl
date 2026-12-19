@@ -2,6 +2,7 @@ import Image from 'next/image';
 
 import { Arrow } from '@/components/home/arrow';
 import { ownApps } from '@/components/home/home-data';
+import { PlatformBadges } from '@/components/platform-badges';
 import { WorkGallery } from '@/components/home/work-gallery';
 import { LINKEDIN, SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
@@ -139,6 +140,7 @@ export default function Home() {
                 <h3>{app.title}</h3>
                 <p>{app.description}</p>
                 <small>{app.status}</small>
+                <PlatformBadges platforms={app.platforms} />
                 <Arrow />
               </a>
             ))}
