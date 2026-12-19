@@ -1,5 +1,10 @@
 <svg width="224" height="224" viewBox="0 0 224 224" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <linearGradient id="shieldRim" x1="20" y1="20" x2="200" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#D5147B" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
     <!-- Miter bevel split clips at (27.5, 22.5) and (112, 212.2) -->
     <clipPath id="upper-arch-right">
       <polygon points="15,14.44 25.7,21.34 26.2,22.2 28.8,23.9 29.3,23.66 40,30.56 40,60 224,60 224,0 0,0" />
@@ -15,13 +20,15 @@
     </clipPath>
   </defs>
 
-  <!-- Symmetrical outer shield -->
+  <!-- Symmetrical outer shield with subtle luminous rim -->
   <path
-    d="M112 1C74 1 40 6 14.5 19C13.3 27 13 36 13 45V152C39 185 73 209 112 223C151 209 185 185 211 152V45C211 36 210.7 27 209.5 19C184 6 150 1 112 1Z"
+    d="M112 2C74.5 2 40.8 7 15.5 19.8C14.3 27.6 14 36.4 14 45V151.6C39.8 184.2 73.4 208 112 222C150.6 208 184.2 184.2 210 151.6V45C210 36.4 209.7 27.6 208.5 19.8C183.2 7 149.5 2 112 2Z"
     fill="#1A1919"
+    stroke="url(#shieldRim)"
+    stroke-width="1.6"
   />
 
-  <!-- Symmetrical inner shield border: top arch + right vertical (bright pink) & left vertical bevel (muted warm gray) -->
+  <!-- Inner shield border: lit top arch + right vertical (bright pink) & muted warm gray left shadow side -->
   <path
     d="M27.5 54.5V22.5C52 11.4 82 7.8 112 7.8C142 7.8 172 11.4 196.5 22.5V54.5"
     stroke="#D5147B"
@@ -32,28 +39,28 @@
   />
   <path
     d="M27.5 54.5V22.5C52 11.4 82 7.8 112 7.8"
-    stroke="#4F494C"
+    stroke="#534C50"
     stroke-width="3.6"
     stroke-linejoin="miter"
     stroke-linecap="butt"
     clip-path="url(#upper-left-bevel)"
   />
 
-  <!-- Symmetrical inner shield border: bottom-right curve (bright pink) & bottom-left bevel (muted warm gray) -->
+  <!-- Inner shield border: lit bottom-right contour (bright pink) & muted warm gray bottom-left shadow side -->
   <path
     d="M30.5 155C53 181.5 81 201 112 212.2C143 201 171 181.5 193.5 155"
     stroke="#D5147B"
     stroke-width="3.6"
     stroke-linejoin="miter"
-    stroke-linecap="butt"
+    stroke-linecap="round"
     clip-path="url(#lower-right)"
   />
   <path
     d="M30.5 155C53 181.5 81 201 112 212.2C143 201 171 181.5 193.5 155"
-    stroke="#4F494C"
+    stroke="#534C50"
     stroke-width="3.6"
     stroke-linejoin="miter"
-    stroke-linecap="butt"
+    stroke-linecap="round"
     clip-path="url(#lower-left-bevel)"
   />
 
@@ -92,7 +99,7 @@
     <!-- N -->
     <path d="M63 120.4H76.4L92.4 136.6V120.4H105V150H92L75.6 133.6V150H63V120.4Z" />
     <!-- . -->
-    <ellipse cx="117.5" cy="144.4" rx="7.8" ry="5.6" />
+    <circle cx="117.5" cy="143.2" r="6.4" />
     <!-- N -->
     <path d="M129 120.4H142.4L158.4 136.6V120.4H171V150H158L141.6 133.6V150H129V120.4Z" />
     <!-- L -->
