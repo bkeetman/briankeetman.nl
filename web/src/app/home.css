@@ -482,8 +482,8 @@
     font-size: 12px;
   }
 }
-.bk-home #diensten h2 span {
-  color: #ff81bd;
+.bk-home #diensten h2 {
+  color: #fff;
 }
 @media (max-width: 375px) {
   .bk-home .actions {

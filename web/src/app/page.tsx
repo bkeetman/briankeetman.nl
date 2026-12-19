@@ -77,7 +77,7 @@ export default function Home() {
             <div className="tag">Samenwerken</div>
             <h2>
               Waar kan ik
-              <br /> <span>je mee helpen?</span>
+              <br /> je mee helpen?
             </h2>
           </div>
           <div className="services">
@@ -86,8 +86,9 @@ export default function Home() {
                 <small>01</small>Een nieuwe website
               </summary>
               <p>
-                Vertel me wat je bezoekers moeten kunnen doen. Een plek op de camping boeken,
-                bijvoorbeeld. Ik regel de site en laat je zien hoe je die zelf bijhoudt.
+                Een snelle, verzorgde website die precies doet wat nodig is — van een eerste
+                ontwerp tot livegang, inclusief domein, mail en een overzichtelijk CMS zodat je
+                teksten en foto&apos;s gewoon zelf kunt bijhouden.
               </p>
               <a href="#case0">
                 Bekijk Camping Fiederels <Arrow />
@@ -98,8 +99,9 @@ export default function Home() {
                 <small>02</small>Een app of platform
               </summary>
               <p>
-                Heb je een idee voor een app? We kiezen samen wat je als eerste wilt uitproberen.
-                Ik bouw een versie die je meteen kunt laten zien.
+                Een webapplicatie, iOS-app of intern platform op maat. We brengen samen terug wat
+                echt nodig is en bouwen iets stabiels dat direct bruikbaar is — zonder onnodige
+                toeters en bellen.
               </p>
               <a href="#producten">
                 Bekijk mijn eigen apps <Arrow />
@@ -107,21 +109,25 @@ export default function Home() {
             </details>
             <details>
               <summary>
-                <small>03</small>AI en bots
+                <small>03</small>AI en automatisering
               </summary>
               <p>
-                Elke dag dezelfde mails doorspitten? Ik kan een bot maken die met AI de vragen
-                voor je sorteert. Jij bepaalt wat je ermee doet.
+                Terugkerend werk makkelijker maken met slimme koppelingen, bots of AI-hulpmiddelen.
+                Geen hype om de hype, maar praktische tools die je echt tijd besparen — terwijl jij
+                de regie houdt.
               </p>
-              <a href={MAIL}>Vertel me wat je tijd kost</a>
+              <a href={MAIL}>
+                Vertel me wat je tijd kost <Arrow />
+              </a>
             </details>
             <details>
               <summary>
                 <small>04</small>Even meekijken
               </summary>
               <p>
-                Iets stuk op je site of een app die niet doet wat je verwacht? Laat me zien wat er
-                gebeurt. Dan zoeken we samen uit waar het misgaat.
+                Loopt er iets vast op je site, werkt een app niet zoals verwacht of wil je gewoon
+                even sparren over een technische keuze? Laat het me zien, dan kijken we samen
+                nuchter naar de beste oplossing.
               </p>
               <a href={MAIL}>
                 Mail me je vraag <Arrow />
