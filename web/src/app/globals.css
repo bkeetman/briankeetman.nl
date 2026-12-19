@@ -342,6 +342,22 @@
     color: var(--light);
   }
 
+  @media (width > 1100px) {
+    /* Keep the shoulders in the cover crop and the copy clear of the subject. */
+    .bk-hero--ufo {
+      --bk-hero-image-position: 50% 47%;
+    }
+    .bk-hero--ufo .bk-hero-media::after {
+      background:
+        linear-gradient(0deg, #1a1919, transparent 17%),
+        linear-gradient(90deg, transparent 40%, #181211b8 51%, #181211db 62%);
+    }
+    .bk-hero--ufo .bk-hero-body {
+      width: min(44%, 640px);
+      margin-inline: 50% auto;
+    }
+  }
+
   /* Media frame for detail pages (screenshots, app shots, post images). */
   .bk-frame {
     position: relative;
