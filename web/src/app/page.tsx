@@ -4,7 +4,7 @@ import { Arrow } from '@/components/home/arrow';
 import { ownApps } from '@/components/home/home-data';
 import { WorkGallery } from '@/components/home/work-gallery';
 
-import logo from '../../public/logo-briankeetman-nl.png';
+import logo from '../../public/logo-briankeetman-nl.svg';
 import sunset from '../../public/home/sunset.jpg';
 
 import './home.css';
