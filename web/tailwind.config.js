@@ -16,8 +16,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        display: ['"Bebas Neue"', 'system-ui', 'sans-serif'],
-        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        // Local fonts from src/app/layout.tsx (next/font), same as the homepage.
+        display: ['var(--font-bebas-neue)', '"Bebas Neue"', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', '"Inter"', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         tightest: '-0.06em',

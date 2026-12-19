@@ -3,8 +3,9 @@ import Image from 'next/image';
 import { Arrow } from '@/components/home/arrow';
 import { ownApps } from '@/components/home/home-data';
 import { WorkGallery } from '@/components/home/work-gallery';
+import { LINKEDIN, SiteFooter } from '@/components/site/site-footer';
+import { SiteHeader } from '@/components/site/site-header';
 
-import logo from '../../public/logo-briankeetman-nl.svg';
 import sunset from '../../public/home/sunset.jpg';
 
 import './home.css';
@@ -14,29 +15,11 @@ export const metadata = {
 };
 
 const MAIL = 'mailto:info@briankeetman.nl';
-const LINKEDIN = 'https://www.linkedin.com/in/bkeetman';
 
 export default function Home() {
   return (
     <div className="bk-home" id="top">
-      <a className="skip" href="#main">
-        Naar inhoud
-      </a>
-
-      <header>
-        <a href="#top">
-          <Image src={logo} width={92} height={92} alt="Brian Keetman.nl" />
-        </a>
-        <nav aria-label="Hoofdmenu">
-          <a href="#diensten">Diensten</a>
-          <a href="#werk">Klantwerk</a>
-          <a href="#producten">Eigen apps</a>
-          <a href="#over">Over mij</a>
-        </nav>
-        <a className="pill" href="#contact">
-          Contact <Arrow />
-        </a>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         <div className="sunset">
@@ -196,15 +179,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>
-        <a href="#top" className="brand">
-          <Image src={logo} width={92} height={92} alt="Brian Keetman.nl" />
-        </a>
-        <div>KvK 90764048 &nbsp; · &nbsp; BTW NL004164420B26</div>
-        <a href={LINKEDIN} rel="noopener noreferrer">
-          LinkedIn <Arrow />
-        </a>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
