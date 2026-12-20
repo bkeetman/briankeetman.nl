@@ -8,8 +8,27 @@ export type ProjectTheme = {
   logoAlt?: string;
   /** Local screenshot that overrides the Sanity mainImage as preview. */
   preview?: string;
-  appScreenshots?: { src: string; alt: string }[];
-  appBackground?: string;
+  /** Real screenshots from the project repo or site, shown as cards. */
+  screenshots?: ProjectScreenshot[];
+  /**
+   * Screenshot srcs (from `screenshots`) shown beside the title on the
+   * detail page, in order. Promoted shots are left out of the gallery below.
+   */
+  hero?: string[];
+  /**
+   * Screenshot src for the /projects card when there is no `preview` and no
+   * Sanity mainImage. Shown whole (contain), so no controls are cut off.
+   */
+  thumbnail?: string;
+};
+
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Device label shown on the card. */
+  device: 'Mobiel' | 'Web' | 'Desktop';
 };
 
 const themes: Record<string, ProjectTheme> = {
@@ -21,10 +40,23 @@ const themes: Record<string, ProjectTheme> = {
     textMuted: '#c4cfdf',
     logo: '/projects/oddfellows-logo.png',
     logoAlt: 'OddFellows.app logo met drie verbonden schakels',
-    appScreenshots: [
-      { src: '/projects/oddfellows-app-start.jpg', alt: 'OddFellows.app: startscherm met lidkaart en komende activiteiten' },
-      { src: '/projects/oddfellows-app-agenda.jpg', alt: 'OddFellows.app: agenda met bijeenkomsten en activiteiten' },
+    screenshots: [
+      {
+        src: '/projects/oddfellows-app-start.jpg',
+        alt: 'Startscherm met lidkaart en komende activiteiten',
+        width: 598,
+        height: 1300,
+        device: 'Mobiel',
+      },
+      {
+        src: '/projects/oddfellows-app-agenda.jpg',
+        alt: 'Agenda met bijeenkomsten en activiteiten',
+        width: 598,
+        height: 1300,
+        device: 'Mobiel',
+      },
     ],
+    hero: ['/projects/oddfellows-app-start.jpg'],
   },
   dingetje: {
     accent: '#7c3aed',
@@ -35,11 +67,30 @@ const themes: Record<string, ProjectTheme> = {
     logo: '/projects/dingetje-icon.png',
     logoAlt: 'Dingetje logo',
     preview: '/projects/dingetje-preview.jpg',
-    appBackground: '#240d3b',
-    appScreenshots: [
-      { src: '/projects/dingetje-app-maken.jpg', alt: 'Dingetje: een bijeenkomst maken met datum, locatie en optionele tickets' },
-      { src: '/projects/dingetje-app-uitnodiging.jpg', alt: 'Dingetje: uitnodiging voor een bijeenkomst met reacties van gasten' },
+    screenshots: [
+      {
+        src: '/projects/dingetje-preview.jpg',
+        alt: 'Een nieuw Dingetje aanmaken in de webapp',
+        width: 1100,
+        height: 688,
+        device: 'Web',
+      },
+      {
+        src: '/projects/dingetje-app-maken.jpg',
+        alt: 'Een bijeenkomst maken met datum, locatie en optionele tickets',
+        width: 598,
+        height: 1300,
+        device: 'Mobiel',
+      },
+      {
+        src: '/projects/dingetje-app-uitnodiging.jpg',
+        alt: 'Uitnodiging voor een bijeenkomst met reacties van gasten',
+        width: 598,
+        height: 1300,
+        device: 'Mobiel',
+      },
     ],
+    hero: ['/projects/dingetje-app-maken.jpg', '/projects/dingetje-app-uitnodiging.jpg'],
   },
   folio: {
     accent: '#ea580c',
@@ -49,6 +100,24 @@ const themes: Record<string, ProjectTheme> = {
     textMuted: '#8b949e',
     logo: '/projects/folio-logo.png',
     logoAlt: 'Folio logo',
+    screenshots: [
+      {
+        src: '/projects/folio-screenshot-dark.png',
+        alt: 'De bibliotheek in het donkere thema, gefilterd op auteur, met boekdetails ernaast',
+        width: 1600,
+        height: 1103,
+        device: 'Desktop',
+      },
+      {
+        src: '/projects/folio-screenshot-light.png',
+        alt: 'Dezelfde bibliotheek in het lichte thema, met de bibliotheekgezondheid in de zijbalk',
+        width: 1600,
+        height: 1103,
+        device: 'Desktop',
+      },
+    ],
+    hero: ['/projects/folio-screenshot-dark.png'],
+    thumbnail: '/projects/folio-screenshot-dark.png',
   },
   sitehome: {
     accent: '#fafafa',
@@ -59,6 +128,23 @@ const themes: Record<string, ProjectTheme> = {
     logo: '/projects/sitehome-logo.png',
     logoAlt: 'SiteHome logo',
     preview: '/projects/sitehome-preview.jpg',
+    screenshots: [
+      {
+        src: '/projects/sitehome-app-content.webp',
+        alt: 'Overzicht van de blogposts van een gekoppelde website',
+        width: 640,
+        height: 1307,
+        device: 'Mobiel',
+      },
+      {
+        src: '/projects/sitehome-app-editor.webp',
+        alt: 'Een blogpost bewerken met titel, intro, datum en afbeelding',
+        width: 640,
+        height: 1296,
+        device: 'Mobiel',
+      },
+    ],
+    hero: ['/projects/sitehome-app-content.webp', '/projects/sitehome-app-editor.webp'],
   },
 };
 
@@ -72,4 +158,24 @@ const fallback: ProjectTheme = {
 
 export function getProjectTheme(slug: string): ProjectTheme {
   return themes[slug] ?? fallback;
+}
+
+/**
+ * Splits a theme's screenshots into the shots promoted to the detail header
+ * and the rest for the gallery. Deduplicated by src, so no shot shows twice.
+ */
+export function getProjectMedia(theme: ProjectTheme): {
+  hero: ProjectScreenshot[];
+  gallery: ProjectScreenshot[];
+} {
+  const unique = new Map<string, ProjectScreenshot>();
+  for (const shot of theme.screenshots ?? []) {
+    if (!unique.has(shot.src)) unique.set(shot.src, shot);
+  }
+  const hero = [...new Set(theme.hero ?? [])]
+    .map((src) => unique.get(src))
+    .filter((shot): shot is ProjectScreenshot => Boolean(shot));
+  const promoted = new Set(hero.map((shot) => shot.src));
+  const gallery = [...unique.values()].filter((shot) => !promoted.has(shot.src));
+  return { hero, gallery };
 }

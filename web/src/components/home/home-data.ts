@@ -1,11 +1,15 @@
 import type { StaticImageData } from 'next/image';
 
+import { getProjectPlatforms, type ProjectPlatform } from '@/lib/projectPlatforms';
+
+import folioIcon from '../../../public/home/folio-icon.png';
+import oddfellowsIcon from '../../../public/home/oddfellows-icon.png';
+import sitehomeIcon from '../../../public/home/sitehome-icon.png';
+import verkleedkist from '../../../public/home/verkleedkist.jpg';
 import campingFiederels from '../../../public/portfolio/client-sites/camping-fiederels.jpg';
 import levelDevelopments from '../../../public/portfolio/client-sites/level-developments.jpg';
 import madeByMyBrother from '../../../public/portfolio/client-sites/made-by-my-brother.jpg';
-import farmtradeFrontpage from '../../../public/portfolio/farmtrade/farmtrade-frontpage.png';
 import dingetjeIcon from '../../../public/projects/dingetje-icon.png';
-import folioLogo from '../../../public/projects/folio-logo.png';
 
 /**
  * Homepage content is local, not fetched from Sanity.
@@ -59,23 +63,14 @@ export const clientCases: ClientCase[] = [
     image: levelDevelopments,
   },
   {
-    title: 'Farmtrade',
-    description:
-      'Een digitaal handelsplatform waar ondernemers uit de agrarische sector elkaar vinden.',
-    href: '/portfolio/farmtrade',
-    linkLabel: 'Bekijk project',
-    external: false,
-    paper: '#d9d4b8',
-    image: farmtradeFrontpage,
-  },
-  {
-    // Sif's clean wordmark card. No description until Brian approves copy;
-    // the link points at the live site instead of the #contact placeholder.
     title: 'De Verkleedkist',
+    description:
+      "Kleurrijke site voor kinderfeestjes en verkleedkisten, met een eigen CMS om zelf thema's en foto's aan te passen.",
     href: 'https://verkleedkist.nl',
     linkLabel: 'Bekijk website',
     external: true,
     paper: '#e4bfd0',
+    image: verkleedkist,
   },
 ];
 
@@ -87,6 +82,8 @@ export type OwnApp = {
   /** Temporary initials when there is no icon yet. */
   mark?: string;
   icon?: StaticImageData;
+  /** Verified platforms; see src/lib/projectPlatforms.ts for the evidence. */
+  platforms: ProjectPlatform[];
 };
 
 export const ownApps: OwnApp[] = [
@@ -94,27 +91,31 @@ export const ownApps: OwnApp[] = [
     title: 'OddFellows.app',
     description: 'De ledenomgeving van de Odd Fellows op iOS en Android.',
     href: '/projects/oddfellows',
+    platforms: getProjectPlatforms('oddfellows'),
     status: 'Live',
-    mark: 'OF',
+    icon: oddfellowsIcon,
   },
   {
     title: 'SiteHome',
     description: 'Tekst en foto’s op je website bijwerken vanaf je telefoon.',
     href: '/projects/sitehome',
+    platforms: getProjectPlatforms('sitehome'),
     status: 'Bèta',
-    mark: 'SH',
+    icon: sitehomeIcon,
   },
   {
     title: 'Folio',
     description: 'Je eigen e-books beheren op je computer, volledig lokaal.',
     href: '/projects/folio',
+    platforms: getProjectPlatforms('folio'),
     status: 'Bèta',
-    icon: folioLogo,
+    icon: folioIcon,
   },
   {
     title: 'Dingetje.app',
     description: 'Een bijeenkomst organiseren en reacties verzamelen via één link.',
     href: '/projects/dingetje',
+    platforms: getProjectPlatforms('dingetje'),
     status: 'Live',
     icon: dingetjeIcon,
   },

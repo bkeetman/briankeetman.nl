@@ -2,9 +2,11 @@ import Image from 'next/image';
 
 import { Arrow } from '@/components/home/arrow';
 import { ownApps } from '@/components/home/home-data';
+import { PlatformBadges } from '@/components/platform-badges';
 import { WorkGallery } from '@/components/home/work-gallery';
+import { LINKEDIN, SiteFooter } from '@/components/site/site-footer';
+import { SiteHeader } from '@/components/site/site-header';
 
-import logo from '../../public/logo-briankeetman-nl.png';
 import sunset from '../../public/home/sunset.jpg';
 
 import './home.css';
@@ -14,29 +16,11 @@ export const metadata = {
 };
 
 const MAIL = 'mailto:info@briankeetman.nl';
-const LINKEDIN = 'https://www.linkedin.com/in/bkeetman';
 
 export default function Home() {
   return (
     <div className="bk-home" id="top">
-      <a className="skip" href="#main">
-        Naar inhoud
-      </a>
-
-      <header>
-        <a href="#top">
-          <Image src={logo} width={92} height={92} alt="Brian Keetman.nl" />
-        </a>
-        <nav aria-label="Hoofdmenu">
-          <a href="#diensten">Diensten</a>
-          <a href="#werk">Klantwerk</a>
-          <a href="#producten">Eigen apps</a>
-          <a href="#over">Over mij</a>
-        </nav>
-        <a className="pill" href="#contact">
-          Contact <Arrow />
-        </a>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         <div className="sunset">
@@ -57,7 +41,7 @@ export default function Home() {
             </h1>
             <div className="intro">
               <p>
-                Ik maak websites en apps en bouw slimme bots die je werk uit handen nemen.
+                Ik maak websites en apps die je werk makkelijker maken.
                 Loop je ergens op vast? Ik denk graag even mee.
               </p>
               <div className="actions">
@@ -77,7 +61,7 @@ export default function Home() {
             <div className="tag">Samenwerken</div>
             <h2>
               Waar kan ik
-              <br /> <span>je mee helpen?</span>
+              <br /> je mee helpen?
             </h2>
           </div>
           <div className="services">
@@ -86,8 +70,9 @@ export default function Home() {
                 <small>01</small>Een nieuwe website
               </summary>
               <p>
-                Vertel me wat je bezoekers moeten kunnen doen. Een plek op de camping boeken,
-                bijvoorbeeld. Ik regel de site en laat je zien hoe je die zelf bijhoudt.
+                Een snelle, verzorgde website die precies doet wat nodig is — van een eerste
+                ontwerp tot livegang, inclusief domein, mail en een overzichtelijk CMS zodat je
+                teksten en foto&apos;s gewoon zelf kunt bijhouden.
               </p>
               <a href="#case0">
                 Bekijk Camping Fiederels <Arrow />
@@ -98,30 +83,35 @@ export default function Home() {
                 <small>02</small>Een app of platform
               </summary>
               <p>
-                Heb je een idee voor een app? We kiezen samen wat je als eerste wilt uitproberen.
-                Ik bouw een versie die je meteen kunt laten zien.
+                Een webapplicatie, iOS-app of intern platform op maat. We brengen samen terug wat
+                echt nodig is en bouwen iets stabiels dat direct bruikbaar is — zonder onnodige
+                toeters en bellen.
               </p>
-              <a href="#case3">
-                Bekijk Farmtrade <Arrow />
+              <a href="#producten">
+                Bekijk mijn eigen apps <Arrow />
               </a>
             </details>
             <details>
               <summary>
-                <small>03</small>AI en bots
+                <small>03</small>AI en automatisering
               </summary>
               <p>
-                Elke dag dezelfde mails doorspitten? Ik kan een bot maken die met AI de vragen
-                voor je sorteert. Jij bepaalt wat je ermee doet.
+                Terugkerend werk makkelijker maken met slimme koppelingen, bots of AI-hulpmiddelen.
+                Geen hype om de hype, maar praktische tools die je echt tijd besparen — terwijl jij
+                de regie houdt.
               </p>
-              <a href={MAIL}>Vertel me wat je tijd kost</a>
+              <a href={MAIL}>
+                Vertel me wat je tijd kost <Arrow />
+              </a>
             </details>
             <details>
               <summary>
                 <small>04</small>Even meekijken
               </summary>
               <p>
-                Iets stuk op je site of een app die niet doet wat je verwacht? Laat me zien wat er
-                gebeurt. Dan zoeken we samen uit waar het misgaat.
+                Loopt er iets vast op je site, werkt een app niet zoals verwacht of wil je gewoon
+                even sparren over een technische keuze? Laat het me zien, dan kijken we samen
+                nuchter naar de beste oplossing.
               </p>
               <a href={MAIL}>
                 Mail me je vraag <Arrow />
@@ -150,6 +140,7 @@ export default function Home() {
                 <h3>{app.title}</h3>
                 <p>{app.description}</p>
                 <small>{app.status}</small>
+                <PlatformBadges platforms={app.platforms} />
                 <Arrow />
               </a>
             ))}
@@ -165,13 +156,14 @@ export default function Home() {
           </div>
           <div>
             <p>
-              Ik werk vanuit de Noordoostpolder. De bots helpen me met het uitzoekwerk. Als je me
-              mailt, krijg je gewoon mij.
+              Ik ben inmiddels ruim 25 jaar full-stack software developer. Ik heb gewerkt voor
+              onder andere Marktplaats en Mijndomein, en bouw daarnaast voor mezelf websites, apps
+              en eigen projecten — gewoon omdat ik het mooi vind om dingen te maken die goed werken.
             </p>
             <p>
-              Een uitgewerkt plan hoeft echt niet. We bellen even en kijken wat je nodig hebt. Ik
-              schrijf op wat ik voor je ga maken, wat het kost en wanneer het klaar is. Zijn we
-              het eens? Dan ga ik aan de slag.
+              Een uitgewerkt plan hoeft echt niet. We bellen even, kijken wat je nodig hebt en ik
+              regel de rest — of het nu een nieuwe website, een app of gewoon een lastig technisch
+              puntje is.
             </p>
             <a href={LINKEDIN} rel="noopener noreferrer">
               LinkedIn <Arrow />
@@ -189,15 +181,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>
-        <a href="#top" className="brand">
-          <Image src={logo} width={92} height={92} alt="Brian Keetman.nl" />
-        </a>
-        <div>KvK 90764048 &nbsp; · &nbsp; BTW NL004164420B26</div>
-        <a href={LINKEDIN} rel="noopener noreferrer">
-          LinkedIn <Arrow />
-        </a>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

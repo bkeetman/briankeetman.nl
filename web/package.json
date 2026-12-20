@@ -22,6 +22,7 @@
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.2.7",
     "geist": "^1.7.2",
+    "lucide-react": "1.94.0",
     "motion": "^12.40.0",
     "next": "^16.2.7",
     "next-sanity": "^13.0.11",
@@ -29,6 +30,7 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "sanity": "^5.30.0",
+    "simple-icons": "16.41.0",
     "styled-components": "^6.4.2",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3"

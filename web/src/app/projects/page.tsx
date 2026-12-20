@@ -1,8 +1,10 @@
 import { stegaClean } from '@sanity/client/stega';
 
-import { BackLink } from '@/components/back-link';
-import { IndexHero } from '@/components/index-hero';
+import { EmptyState } from '@/components/site/empty-state';
 import { ShowcaseCard } from '@/components/showcase-card';
+import { ContactBand } from '@/components/site/contact-band';
+import { PageHero } from '@/components/site/page-hero';
+import { PageShell } from '@/components/site/page-shell';
 import { getProjectTheme } from '@/lib/projectThemes';
 import { getProjects } from '@/sanity/lib/content';
 import { urlFor } from '@/sanity/lib/image';
@@ -34,66 +36,64 @@ export default async function ProjectsIndex() {
   const items = await getProjects();
 
   return (
-    <div className="min-h-screen bk-bg-gradient">
-      <BackLink href="/" label="Home" />
-      <div className="flex flex-col lg:flex-row min-h-screen">
-        <IndexHero
-          image="/background-ufo-valley.webp"
-          imageAlt="Brian kijkt naar een ufo bij zonsondergang"
-          eyebrow="Projecten"
-          title="Projecten In Ontwikkeling"
-          intro="Tools, experimenten en digitale producten waar ik actief aan werk — van eerste idee tot live product."
-        />
+    <PageShell>
+      <PageHero
+        className="bk-hero--ufo"
+        image="/background-ufo-valley.webp"
+        imageAlt="Brian kijkt naar een ufo bij zonsondergang"
+        imagePosition="50% 38%"
+        tag="Projecten"
+        title={
+          <>
+            Projecten in ontwikkeling<span className="bk-dot">.</span>
+          </>
+        }
+        intro="Tools, experimenten en digitale producten waar ik actief aan werk — van eerste idee tot live product."
+      />
 
-        {/* List */}
-        <div className="w-full lg:w-1/2 flex-shrink-0">
-          <div className="px-6 sm:px-8 lg:px-20 xl:px-24 py-12 sm:py-16 lg:py-20 xl:py-24">
-            <div className="max-w-2xl mx-auto space-y-6">
-              {items.length === 0 ? (
-                <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-10 text-center">
-                  <p className="font-display text-2xl text-brand-pink uppercase tracking-tight mb-4">
-                    Binnenkort
-                  </p>
-                  <p className="text-gray-300 text-base leading-relaxed">
-                    Nog geen projecten gepubliceerd.
-                  </p>
-                </div>
-              ) : (
-                items.map((item, index) => {
-                  const slug = stegaClean(item.slug);
-                  const theme = getProjectTheme(slug);
-                  const image = theme.preview
-                    ? theme.preview
-                    : item.mainImage
-                    ? urlFor(item.mainImage).width(1200).height(750).fit('crop').url()
-                    : null;
+      <section className="bk-container pb-[var(--block)] pt-6" aria-label="Alle projecten">
+        {items.length === 0 ? (
+          <EmptyState text="Nog geen projecten gepubliceerd." />
+        ) : (
+          <div className="grid gap-5 md:grid-cols-2">
+            {items.map((item, index) => {
+              const slug = stegaClean(item.slug);
+              const theme = getProjectTheme(slug);
+              const image = theme.preview
+                ? theme.preview
+                : item.mainImage
+                ? urlFor(item.mainImage).width(1200).height(750).fit('crop').url()
+                : theme.thumbnail ?? null;
+              // A UI screenshot fallback is shown whole on an accent mat.
+              const isThumbnail = !theme.preview && !item.mainImage && Boolean(theme.thumbnail);
 
-                  return (
-                    <ShowcaseCard
-                      key={slug}
-                      href={`/projects/${slug}`}
-                      title={item.title}
-                      eyebrow="Project"
-                      status={statusLabel(item.status)}
-                      description={item.description}
-                      technologies={item.technologies}
-                      website={item.website}
-                      image={image}
-                      blurDataURL={
-                        theme.preview ? undefined : item.mainImage?.asset?.metadata?.lqip
-                      }
-                      logo={theme.logo}
-                      logoAlt={theme.logoAlt}
-                      accent={theme.accent}
-                      delay={index * 0.05}
-                    />
-                  );
-                })
-              )}
-            </div>
+              return (
+                <ShowcaseCard
+                  key={slug}
+                  href={`/projects/${slug}`}
+                  title={item.title}
+                  eyebrow="Project"
+                  status={statusLabel(item.status)}
+                  description={item.description}
+                  technologies={item.technologies}
+                  website={item.website}
+                  image={image}
+                  imageFit={isThumbnail ? 'contain' : 'cover'}
+                  blurDataURL={
+                    theme.preview ? undefined : item.mainImage?.asset?.metadata?.lqip
+                  }
+                  logo={theme.logo}
+                  logoAlt={theme.logoAlt}
+                  accent={theme.accent}
+                  delay={(index % 2) * 0.05}
+                />
+              );
+            })}
           </div>
-        </div>
-      </div>
-    </div>
+        )}
+      </section>
+
+      <ContactBand />
+    </PageShell>
   );
 }
