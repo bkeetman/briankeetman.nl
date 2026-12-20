@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { stegaClean } from '@sanity/client/stega';
+
 import { Arrow } from '@/components/home/arrow';
 import { ShowcaseHero } from '@/components/showcase-hero';
 import { SanityPortableText } from '@/components/portable-text';
@@ -105,6 +107,12 @@ export default async function PortfolioItemPage({ params }: PageProps) {
                   blurDataURL={heroLqip}
                   width={heroSize?.width}
                   height={heroSize?.height}
+                  fallbackText={
+                    stegaClean(item.mainImage?.alt)?.trim() ||
+                    `Afbeelding van ${stegaClean(item.title)}`
+                  }
+                  // The media slot is 52% of the container from 981px up.
+                  sizes="(max-width: 980px) 88vw, min(46vw, 666px)"
                 />
               </div>
             ) : undefined

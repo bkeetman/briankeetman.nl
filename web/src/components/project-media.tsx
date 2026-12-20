@@ -55,7 +55,7 @@ function MediaShot({
             alt={shot.alt}
             width={shot.width}
             height={shot.height}
-            sizes={wide ? '(max-width: 980px) 82vw, 620px' : '(max-width: 980px) 28vw, 240px'}
+            sizes={wide ? '(max-width: 980px) 82vw, 620px' : '(max-width: 740px) min(28vw, 145px), (max-width: 980px) 145px, 240px'}
             // Above the fold: load both eagerly, prioritise only the first.
             preload={index === 0}
             fetchPriority={index === 0 ? 'high' : 'auto'}

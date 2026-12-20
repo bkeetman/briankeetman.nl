@@ -56,8 +56,7 @@ const themes: Record<string, ProjectTheme> = {
         device: 'Mobiel',
       },
     ],
-    hero: ['/projects/oddfellows-app-start.jpg', '/projects/oddfellows-app-agenda.jpg'],
-    thumbnail: '/projects/oddfellows-app-agenda.jpg',
+    hero: ['/projects/oddfellows-app-start.jpg'],
   },
   dingetje: {
     accent: '#7c3aed',
