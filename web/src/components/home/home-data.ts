@@ -1,0 +1,121 @@
+import type { StaticImageData } from 'next/image';
+
+import campingFiederels from '../../../public/portfolio/client-sites/camping-fiederels.jpg';
+import levelDevelopments from '../../../public/portfolio/client-sites/level-developments.jpg';
+import madeByMyBrother from '../../../public/portfolio/client-sites/made-by-my-brother.jpg';
+import farmtradeFrontpage from '../../../public/portfolio/farmtrade/farmtrade-frontpage.png';
+import dingetjeIcon from '../../../public/projects/dingetje-icon.png';
+import folioLogo from '../../../public/projects/folio-logo.png';
+
+/**
+ * Homepage content is local, not fetched from Sanity.
+ *
+ * The homepage is a fixed, approved design (Sif round 5 + round 6 Klantwerk).
+ * Its client cards and app cards are curated here so the homepage never needs
+ * a Sanity write. The /portfolio and /projects pages keep reading Sanity.
+ */
+
+export type ClientCase = {
+  title: string;
+  /** Short Dutch description. Omitted when no approved copy exists yet. */
+  description?: string;
+  href: string;
+  linkLabel: string;
+  external: boolean;
+  /** Tint used for the card glow and active border. */
+  paper: string;
+  image?: StaticImageData;
+};
+
+export const clientCases: ClientCase[] = [
+  {
+    title: 'Camping Fiederels',
+    description:
+      'Een plek in Bant om te kamperen, te fietsen en te blijven slapen. Bezoekers vinden er hun verblijf en kunnen direct reserveren.',
+    href: 'https://www.campingfiederels.nl/',
+    linkLabel: 'Bekijk website',
+    external: true,
+    paper: '#bfc9b5',
+    image: campingFiederels,
+  },
+  {
+    title: 'Made by My Brother',
+    description:
+      'Een kijkje in de werkplaats in Emmeloord. Van de houtkeuze tot het eindresultaat laat de site zien hoe een meubel op maat ontstaat.',
+    href: 'https://www.madebymybrother.nl/',
+    linkLabel: 'Bekijk website',
+    external: true,
+    paper: '#d7bca5',
+    image: madeByMyBrother,
+  },
+  {
+    title: 'Level Developments',
+    description:
+      'De ontwikkelaar presenteert duurzame huisvestingsprojecten. Het team houdt projecten en nieuws zelf bij.',
+    href: 'https://www.leveldevelopments.nl/',
+    linkLabel: 'Bekijk website',
+    external: true,
+    paper: '#b6c8d2',
+    image: levelDevelopments,
+  },
+  {
+    title: 'Farmtrade',
+    description:
+      'Een digitaal handelsplatform waar ondernemers uit de agrarische sector elkaar vinden.',
+    href: '/portfolio/farmtrade',
+    linkLabel: 'Bekijk project',
+    external: false,
+    paper: '#d9d4b8',
+    image: farmtradeFrontpage,
+  },
+  {
+    // Sif's clean wordmark card. No description until Brian approves copy;
+    // the link points at the live site instead of the #contact placeholder.
+    title: 'De Verkleedkist',
+    href: 'https://verkleedkist.nl',
+    linkLabel: 'Bekijk website',
+    external: true,
+    paper: '#e4bfd0',
+  },
+];
+
+export type OwnApp = {
+  title: string;
+  description: string;
+  href: string;
+  status: 'Live' | 'Bèta';
+  /** Temporary initials when there is no icon yet. */
+  mark?: string;
+  icon?: StaticImageData;
+};
+
+export const ownApps: OwnApp[] = [
+  {
+    title: 'OddFellows.app',
+    description: 'De ledenomgeving van de Odd Fellows op iOS en Android.',
+    href: '/projects/oddfellows',
+    status: 'Live',
+    mark: 'OF',
+  },
+  {
+    title: 'SiteHome',
+    description: 'Tekst en foto’s op je website bijwerken vanaf je telefoon.',
+    href: '/projects/sitehome',
+    status: 'Bèta',
+    mark: 'SH',
+  },
+  {
+    title: 'Folio',
+    description: 'Je eigen e-books beheren op je computer, volledig lokaal.',
+    href: '/projects/folio',
+    status: 'Bèta',
+    icon: folioLogo,
+  },
+  {
+    title: 'Dingetje.app',
+    description: 'Een bijeenkomst organiseren en reacties verzamelen via één link.',
+    href: '/projects/dingetje',
+    status: 'Live',
+    icon: dingetjeIcon,
+  },
+];
