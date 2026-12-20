@@ -41,7 +41,7 @@ export default function Home() {
             </h1>
             <div className="intro">
               <p>
-                Ik maak websites en apps en bouw slimme bots die je werk uit handen nemen.
+                Ik maak websites en apps die je werk makkelijker maken.
                 Loop je ergens op vast? Ik denk graag even mee.
               </p>
               <div className="actions">
