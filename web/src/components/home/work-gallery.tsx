@@ -14,7 +14,7 @@ import {
 } from 'react';
 
 import { Arrow } from './arrow';
-import { clientCases } from './home-data';
+import type { ClientCase } from './home-data';
 
 /**
  * Klantwerk gallery: Variant B layout (header with controls, centered
@@ -25,7 +25,7 @@ import { clientCases } from './home-data';
  * readable cards. The interactive gallery only switches on after hydration.
  */
 
-const COUNT = clientCases.length;
+const COUNT = 4; // Fixed approved four-card composition.
 const DURATION = 480;
 const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const SWIPE_THRESHOLD = 48;
@@ -81,7 +81,7 @@ function ChevronArrow({ direction }: { direction: 'left' | 'right' }) {
   );
 }
 
-export function WorkGallery() {
+export function WorkGallery({ clientCases, copy }: { clientCases: ClientCase[]; copy: Record<string, string> }) {
   const live = useHydrated();
   const [gallery, setGallery] = useState<{ index: number; prev: number | null }>({
     index: 0,
@@ -292,14 +292,14 @@ export function WorkGallery() {
       <div className="frame">
         <div className="desk">
           <div>
-            <div className="tag">Portfolio</div>
+            <div className="tag">{copy.galleryTag}</div>
             <h2 id="werk-title">
-              Klantwerk<span>.</span>
+              {copy.galleryTitle}<span>.</span>
             </h2>
           </div>
           {live && (
             <div className="controls">
-              <button type="button" aria-label="Vorig project" onClick={() => step(-1)}>
+              <button type="button" aria-label={copy.galleryPrevious} onClick={() => step(-1)}>
                 <ChevronArrow direction="left" />
               </button>
               <output aria-live="polite">
@@ -309,7 +309,7 @@ export function WorkGallery() {
               <button
                 ref={nextRef}
                 type="button"
-                aria-label="Volgend project"
+                aria-label={copy.galleryNext}
                 onClick={() => step(1)}
               >
                 <ChevronArrow direction="right" />
@@ -378,7 +378,7 @@ export function WorkGallery() {
         </div>
 
         {live && (
-          <div className="index" role="group" aria-label="Kies een project">
+          <div className="index" role="group" aria-label={copy.galleryChoose}>
             {clientCases.map((item, i) => (
               <button
                 key={item.title}

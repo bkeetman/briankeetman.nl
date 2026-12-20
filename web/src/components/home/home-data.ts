@@ -1,3 +1,5 @@
+import { sanityFetch } from '@/sanity/lib/live';
+import { getTemplateCopy, getTemplateImages } from '@/sanity/lib/templates';
 import type { StaticImageData } from 'next/image';
 
 import { getProjectPlatforms, type ProjectPlatform } from '@/lib/projectPlatforms';
@@ -11,14 +13,7 @@ import levelDevelopments from '../../../public/portfolio/client-sites/level-deve
 import madeByMyBrother from '../../../public/portfolio/client-sites/made-by-my-brother.jpg';
 import dingetjeIcon from '../../../public/projects/dingetje-icon.png';
 
-/**
- * Homepage content is local, not fetched from Sanity.
- *
- * The homepage is a fixed, approved design (Sif round 5 + round 6 Klantwerk).
- * Its client cards and app cards are curated here so the homepage never needs
- * a Sanity write. The /portfolio and /projects pages keep reading Sanity.
- */
-
+/** Temporary released-content fallback until the reviewed migration is applied. */
 export type ClientCase = {
   title: string;
   /** Short Dutch description. Omitted when no approved copy exists yet. */
@@ -120,3 +115,29 @@ export const ownApps: OwnApp[] = [
     icon: dingetjeIcon,
   },
 ];
+
+/** References identify existing entities; homepage copy remains curated in this singleton. */
+export async function getHomeCards() {
+  const copy = await getTemplateCopy('homePage');
+  const images = await getTemplateImages('homePage');
+  const projects = await sanityFetch<Array<{slug?: string}> | null>({
+    query: '*[_id == "homePage" && _type == "homePage"][0].appProjects[]->{"slug":slug.current}',
+    tags: ['homePage', 'project'], stega: false,
+  });
+  const overrides = copy as Record<string, string>;
+  return {
+    ownApps: ownApps.map((item, index) => ({...item,
+      href: projects?.[index]?.slug ? `/projects/${projects[index].slug}` : item.href,
+      icon: images[['oddfellowsIcon','sitehomeIcon','folioIcon','dingetjeIcon'][index]] ?? item.icon,
+      title: overrides[`app${index}Title`] ?? item.title,
+      description: overrides[`app${index}Description`] ?? item.description,
+      status: (overrides[`app${index}Status`] ?? item.status) as OwnApp['status'],
+    })),
+    clientCases: clientCases.map((item, index) => ({...item,
+      image: images[['campingFiederels','madeByMyBrother','levelDevelopments','verkleedkist'][index]] ?? item.image,
+      title: overrides[`client${index}Title`] ?? item.title,
+      description: overrides[`client${index}Description`] ?? item.description,
+      linkLabel: overrides[`client${index}LinkLabel`] ?? item.linkLabel,
+    })),
+  };
+}

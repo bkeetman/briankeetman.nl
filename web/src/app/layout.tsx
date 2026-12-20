@@ -1,8 +1,9 @@
+import { getTemplateCopy } from '@/sanity/lib/templates';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { GeistSans } from 'geist/font/sans';
 
-import { siteDescription, siteName, siteUrl } from '@/lib/seo';
+import { siteName, siteUrl } from '@/lib/seo';
 
 import './globals.css';
 
@@ -23,13 +24,15 @@ const bebasNeue = localFont({
   variable: '--font-bebas-neue',
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getTemplateCopy('siteSettings');
+  return {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Full-stack developer & builder`,
+    default: copy.seoTitle,
     template: `%s | ${siteName}`,
   },
-  description: siteDescription,
+  description: copy.seoDescription,
   applicationName: siteName,
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
@@ -38,15 +41,17 @@ export const metadata: Metadata = {
     locale: 'nl_NL',
     url: '/',
     siteName,
-    title: `${siteName} — Full-stack developer & builder`,
-    description: siteDescription,
+    title: copy.seoTitle,
+    description: copy.seoDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteName} — Full-stack developer & builder`,
-    description: siteDescription,
+    title: copy.seoTitle,
+    description: copy.seoDescription,
   },
 };
+
+}
 
 export const viewport: Viewport = {
   themeColor: '#1a1919',

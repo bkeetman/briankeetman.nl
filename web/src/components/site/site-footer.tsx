@@ -1,3 +1,4 @@
+import { getTemplateCopy, getTemplateImages } from '@/sanity/lib/templates';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -10,15 +11,17 @@ import './site-chrome.css';
 export const LINKEDIN = 'https://www.linkedin.com/in/bkeetman';
 
 /** Site footer shared by the homepage and every subpage. Full-width 1px top border. */
-export function SiteFooter() {
+export async function SiteFooter() {
+  const copy = await getTemplateCopy('siteSettings');
+  const images = await getTemplateImages('siteSettings');
   return (
     <footer className="bk-footer">
-      <Link href="/" className="bk-footer-brand" aria-label="Brian Keetman.nl, naar de homepage">
-        <Image src={logo} width={92} height={92} alt="Brian Keetman.nl" />
+      <Link href="/" className="bk-footer-brand" aria-label={copy.Brian_Keetman_nl_naar_de_homepage_65e36c}>
+        <Image src={images.logo ?? logo} width={92} height={92} alt={copy.Brian_Keetman_nl_73169c} />
       </Link>
-      <div>KvK 90764048 &nbsp; · &nbsp; BTW NL004164420B26</div>
-      <a href={LINKEDIN} rel="noopener noreferrer">
-        LinkedIn <Arrow />
+      <div>{copy.KvK_90764048_nbsp_nbsp_BTW_NL004164420B26_ed3e1f}</div>
+      <a href={copy.linkedin} rel="noopener noreferrer">
+        {copy.LinkedIn_e6e060}<Arrow />
       </a>
     </footer>
   );

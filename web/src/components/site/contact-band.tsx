@@ -1,3 +1,4 @@
+import { getTemplateCopy } from '@/sanity/lib/templates';
 import { Arrow } from '@/components/home/arrow';
 
 type ContactBandProps = {
@@ -9,11 +10,12 @@ type ContactBandProps = {
 export const MAIL = 'mailto:info@briankeetman.nl';
 
 /** Full-width contact panel, same treatment as the homepage #contact section. */
-export function ContactBand({
-  tag = 'Contact',
-  title = 'Even sparren?',
-  text = 'Stuur me gerust een paar regels over je idee of waar je tegenaan loopt.',
+export async function ContactBand({
+  tag,
+  title,
+  text,
 }: ContactBandProps) {
+  const copy = await getTemplateCopy('siteSettings');
   return (
     <section
       className="bk-section"
@@ -21,16 +23,16 @@ export function ContactBand({
       aria-labelledby="contact-band-title"
     >
       <div className="bk-container">
-        <div className="bk-tag">{tag}</div>
+        <div className="bk-tag">{tag ?? copy.contactTag}</div>
         <h2
           id="contact-band-title"
           className="bk-display mt-6 mb-6 text-[min(16vw,140px)] text-[#fdf2ff]"
         >
-          {title}
+          {title ?? copy.contactTitle}
         </h2>
-        <p className="bk-lead">{text}</p>
-        <a className="bk-btn mt-8" href={MAIL}>
-          info@briankeetman.nl <Arrow />
+        <p className="bk-lead">{text ?? copy.contactText}</p>
+        <a className="bk-btn mt-8" href={`mailto:${copy.email}`}>
+          {copy.email} <Arrow />
         </a>
       </div>
     </section>

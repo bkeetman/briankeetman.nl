@@ -1,0 +1,101 @@
+{
+  "oddfellows": {
+    "logo": "/projects/oddfellows-logo.png",
+    "logoAlt": "OddFellows.app logo met drie verbonden schakels",
+    "screenshots": [
+      {
+        "src": "/projects/oddfellows-app-start.jpg",
+        "alt": "Startscherm met lidkaart en komende activiteiten",
+        "width": 598,
+        "height": 1300,
+        "device": "Mobiel",
+        "hero": true
+      },
+      {
+        "src": "/projects/oddfellows-app-agenda.jpg",
+        "alt": "Agenda met bijeenkomsten en activiteiten",
+        "width": 598,
+        "height": 1300,
+        "device": "Mobiel",
+        "hero": false
+      }
+    ]
+  },
+  "dingetje": {
+    "logo": "/projects/dingetje-icon.png",
+    "logoAlt": "Dingetje logo",
+    "preview": "/projects/dingetje-preview.jpg",
+    "screenshots": [
+      {
+        "src": "/projects/dingetje-preview.jpg",
+        "alt": "Een nieuw Dingetje aanmaken in de webapp",
+        "width": 1100,
+        "height": 688,
+        "device": "Web",
+        "hero": false
+      },
+      {
+        "src": "/projects/dingetje-app-maken.jpg",
+        "alt": "Een bijeenkomst maken met datum, locatie en optionele tickets",
+        "width": 598,
+        "height": 1300,
+        "device": "Mobiel",
+        "hero": true
+      },
+      {
+        "src": "/projects/dingetje-app-uitnodiging.jpg",
+        "alt": "Uitnodiging voor een bijeenkomst met reacties van gasten",
+        "width": 598,
+        "height": 1300,
+        "device": "Mobiel",
+        "hero": true
+      }
+    ]
+  },
+  "folio": {
+    "logo": "/projects/folio-logo.png",
+    "logoAlt": "Folio logo",
+    "thumbnail": "/projects/folio-screenshot-dark.png",
+    "screenshots": [
+      {
+        "src": "/projects/folio-screenshot-dark.png",
+        "alt": "De bibliotheek in het donkere thema, gefilterd op auteur, met boekdetails ernaast",
+        "width": 1600,
+        "height": 1103,
+        "device": "Desktop",
+        "hero": true
+      },
+      {
+        "src": "/projects/folio-screenshot-light.png",
+        "alt": "Dezelfde bibliotheek in het lichte thema, met de bibliotheekgezondheid in de zijbalk",
+        "width": 1600,
+        "height": 1103,
+        "device": "Desktop",
+        "hero": false
+      }
+    ]
+  },
+  "sitehome": {
+    "logo": "/projects/sitehome-logo.png",
+    "logoAlt": "SiteHome logo",
+    "preview": "/projects/sitehome-preview.jpg",
+    "screenshots": [
+      {
+        "src": "/projects/sitehome-app-content.webp",
+        "alt": "Overzicht van de blogposts van een gekoppelde website",
+        "width": 640,
+        "height": 1307,
+        "device": "Mobiel",
+        "hero": true
+      },
+      {
+        "src": "/projects/sitehome-app-editor.webp",
+        "alt": "Een blogpost bewerken met titel, intro, datum en afbeelding",
+        "width": 640,
+        "height": 1296,
+        "device": "Mobiel",
+        "hero": true
+      }
+    ]
+  }
+}

@@ -25,10 +25,14 @@ export default defineConfig({
   },
   plugins: [
     codeInput(),
-    structureTool(),
+    structureTool({structure: (S) => S.list().title('Content').items([
+      ...['homePage', 'siteSettings', 'servicesPage'].map((id) => S.listItem().id(id).title(id).child(S.document().schemaType(id).documentId(id))),
+      ...S.documentTypeListItems().filter((item) => !['homePage', 'siteSettings', 'servicesPage'].includes(item.getId() ?? '')),
+    ])}),
     visionTool(),
   ],
   schema: {
     types: schemaTypes,
+    templates: (templates) => templates.filter((template) => !['homePage', 'siteSettings', 'servicesPage'].includes(template.schemaType)),
   },
 });

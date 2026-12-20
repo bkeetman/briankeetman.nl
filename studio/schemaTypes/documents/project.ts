@@ -5,6 +5,15 @@ export const project = defineType({
   title: 'Project',
   type: 'document',
   fields: [
+    defineField({ name: 'media', title: 'Project media', type: 'object', fields: [
+      ...['logo', 'preview', 'thumbnail'].map((name) => defineField({name, type: 'image', fields: [{name: 'alt', type: 'string'}]})),
+      defineField({name: 'screenshots', type: 'array', of: [{type: 'object', fields: [
+        {name: 'image', type: 'image', validation: (rule) => rule.required()},
+        {name: 'alt', title: 'Caption and alternative text', type: 'string', validation: (rule) => rule.required()},
+        {name: 'device', type: 'string', options: {list: ['Mobiel', 'Web', 'Desktop']}, validation: (rule) => rule.required()},
+        {name: 'hero', title: 'Show beside title (excluded from gallery)', type: 'boolean'},
+      ], preview: {select: {title: 'alt', media: 'image'}}}]}),
+    ]}),
     defineField({
       name: 'title',
       title: 'Titel',

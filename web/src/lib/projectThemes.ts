@@ -156,8 +156,38 @@ const fallback: ProjectTheme = {
   textMuted: 'rgba(255,255,255,0.50)',
 };
 
-export function getProjectTheme(slug: string): ProjectTheme {
-  return themes[slug] ?? fallback;
+export type ProjectCmsMedia = {
+  screenshots?: Array<{
+    image?: { asset?: { url?: string; metadata?: { dimensions?: { width: number; height: number } } } };
+    alt?: string;
+    device?: ProjectScreenshot['device'];
+    hero?: boolean;
+  }>;
+  logo?: { asset?: { url?: string }; alt?: string };
+  preview?: { asset?: { url?: string } };
+  thumbnail?: { asset?: { url?: string } };
+};
+
+export function getProjectTheme(slug: string, media?: ProjectCmsMedia | null): ProjectTheme {
+  const local = themes[slug] ?? fallback;
+  if (!media) return local;
+  const screenshots = media.screenshots?.flatMap((shot) => {
+    const src = shot.image?.asset?.url;
+    const dimensions = shot.image?.asset?.metadata?.dimensions;
+    return src && dimensions ? [{ src, ...dimensions, alt: shot.alt ?? '', device: shot.device ?? 'Web' as const }] : [];
+  });
+  return {
+    ...local,
+    // Presence of the CMS collection is authoritative, including an empty array.
+    ...(screenshots !== undefined ? {
+      screenshots,
+      hero: media.screenshots?.filter((shot) => shot.hero).flatMap((shot) => shot.image?.asset?.url ? [shot.image.asset.url] : []),
+    } : {}),
+    logo: media.logo?.asset?.url ?? local.logo,
+    logoAlt: media.logo?.alt ?? local.logoAlt,
+    preview: media.preview?.asset?.url ?? local.preview,
+    thumbnail: media.thumbnail?.asset?.url ?? local.thumbnail,
+  };
 }
 
 /**

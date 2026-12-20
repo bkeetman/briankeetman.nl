@@ -46,7 +46,9 @@ export async function POST(req: NextRequest) {
 
   const tags = new Set<string>();
 
-  if (body.type === 'post') {
+  if (['homePage', 'siteSettings', 'servicesPage'].includes(body.type ?? '')) {
+    tags.add(body.type!);
+  } else if (body.type === 'post') {
     tags.add('post');
     if (body.slug) tags.add(`post:${body.slug}`);
   } else if (body.type === 'portfolio') {
@@ -56,6 +58,7 @@ export async function POST(req: NextRequest) {
     tags.add('project');
     if (body.slug) tags.add(`project:${body.slug}`);
   } else {
+    ['homePage', 'siteSettings', 'servicesPage'].forEach((tag) => tags.add(tag));
     // fallback: revalidate everything we tag
     tags.add('post');
     tags.add('portfolio');
