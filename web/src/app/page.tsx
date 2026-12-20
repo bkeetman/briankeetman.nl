@@ -1,7 +1,8 @@
+import { getTemplateCopy, getTemplateImages } from '@/sanity/lib/templates';
 import Image from 'next/image';
 
 import { Arrow } from '@/components/home/arrow';
-import { ownApps } from '@/components/home/home-data';
+import { getHomeCards } from '@/components/home/home-data';
 import { PlatformBadges } from '@/components/platform-badges';
 import { WorkGallery } from '@/components/home/work-gallery';
 import { LINKEDIN, SiteFooter } from '@/components/site/site-footer';
@@ -17,7 +18,10 @@ export const metadata = {
 
 const MAIL = 'mailto:info@briankeetman.nl';
 
-export default function Home() {
+export default async function Home() {
+  const copy = await getTemplateCopy('homePage');
+  const images = await getTemplateImages('homePage');
+  const { ownApps, clientCases } = await getHomeCards();
   return (
     <div className="bk-home" id="top">
       <SiteHeader />
@@ -26,8 +30,9 @@ export default function Home() {
         <div className="sunset">
           <div className="landscape">
             <Image
-              src={sunset}
-              alt="Brian en een retro-robot kijken uit over het land bij zonsondergang."
+              src={images.sunset ?? sunset}
+              style={{objectPosition: images.sunset?.objectPosition}}
+              alt={images.sunset?.alt ?? copy.Brian_en_een_retro_robot_kijken_uit_over_het_lan_945b46}
               fill
               preload
               quality={90}
@@ -36,20 +41,18 @@ export default function Home() {
           </div>
           <div className="hero">
             <h1>
-              Hoi, ik ben <br />
-              Brian<span>.</span>
+              {copy.Hoi_ik_ben_298d46}<br />
+              {copy.Brian_75c450}<span>.</span>
             </h1>
             <div className="intro">
               <p>
-                Ik maak websites en apps die je werk makkelijker maken.
-                Loop je ergens op vast? Ik denk graag even mee.
-              </p>
+                {copy.Ik_maak_websites_en_apps_die_je_werk_makkelijker_2ba4d8}</p>
               <div className="actions">
                 <a className="button" href={MAIL}>
-                  Stuur me een mail <Arrow />
+                  {copy.Stuur_me_een_mail_8e6ac3}<Arrow />
                 </a>
                 <a href="#werk">
-                  Bekijk mijn werk <Arrow />
+                  {copy.Bekijk_mijn_werk_ed85a3}<Arrow />
                 </a>
               </div>
             </div>
@@ -58,80 +61,62 @@ export default function Home() {
 
         <section id="diensten" className="split">
           <div>
-            <div className="tag">Samenwerken</div>
+            <div className="tag">{copy.Samenwerken_edeaf1}</div>
             <h2>
-              Waar kan ik
-              <br /> je mee helpen?
-            </h2>
+              {copy.Waar_kan_ik_3b7584}<br /> {copy.je_mee_helpen_bd46a0}</h2>
           </div>
           <div className="services">
             <details open>
               <summary>
-                <small>01</small>Een nieuwe website
-              </summary>
+                <small>01</small>{copy.Een_nieuwe_website_4fa5f0}</summary>
               <p>
-                Een snelle, verzorgde website die precies doet wat nodig is — van een eerste
-                ontwerp tot livegang, inclusief domein, mail en een overzichtelijk CMS zodat je
-                teksten en foto&apos;s gewoon zelf kunt bijhouden.
-              </p>
+                {copy.Een_snelle_verzorgde_website_die_precies_doet_wa_ef5bb5}</p>
               <a href="#case0">
-                Bekijk Camping Fiederels <Arrow />
+                {copy.Bekijk_Camping_Fiederels_357744}<Arrow />
               </a>
             </details>
             <details>
               <summary>
-                <small>02</small>Een app of platform
-              </summary>
+                <small>02</small>{copy.Een_app_of_platform_906a49}</summary>
               <p>
-                Een webapplicatie, iOS-app of intern platform op maat. We brengen samen terug wat
-                echt nodig is en bouwen iets stabiels dat direct bruikbaar is — zonder onnodige
-                toeters en bellen.
-              </p>
+                {copy.Een_webapplicatie_iOS_app_of_intern_platform_op__3670d9}</p>
               <a href="#producten">
-                Bekijk mijn eigen apps <Arrow />
+                {copy.Bekijk_mijn_eigen_apps_ebb5fd}<Arrow />
               </a>
             </details>
             <details>
               <summary>
-                <small>03</small>AI en automatisering
-              </summary>
+                <small>03</small>{copy.AI_en_automatisering_364571}</summary>
               <p>
-                Terugkerend werk makkelijker maken met slimme koppelingen, bots of AI-hulpmiddelen.
-                Geen hype om de hype, maar praktische tools die je echt tijd besparen — terwijl jij
-                de regie houdt.
-              </p>
+                {copy.Terugkerend_werk_makkelijker_maken_met_slimme_ko_315c6b}</p>
               <a href={MAIL}>
-                Vertel me wat je tijd kost <Arrow />
+                {copy.Vertel_me_wat_je_tijd_kost_8cdc35}<Arrow />
               </a>
             </details>
             <details>
               <summary>
-                <small>04</small>Even meekijken
-              </summary>
+                <small>04</small>{copy.Even_meekijken_4c8008}</summary>
               <p>
-                Loopt er iets vast op je site, werkt een app niet zoals verwacht of wil je gewoon
-                even sparren over een technische keuze? Laat het me zien, dan kijken we samen
-                nuchter naar de beste oplossing.
-              </p>
+                {copy.Loopt_er_iets_vast_op_je_site_werkt_een_app_niet_d96b3f}</p>
               <a href={MAIL}>
-                Mail me je vraag <Arrow />
+                {copy.Mail_me_je_vraag_6a2c43}<Arrow />
               </a>
             </details>
           </div>
         </section>
 
-        <WorkGallery />
+        <WorkGallery clientCases={clientCases} copy={copy} />
 
         <section id="producten">
-          <div className="tag">Eigen projecten</div>
+          <div className="tag">{copy.Eigen_projecten_30a2f5}</div>
           <h2>
-            Mijn eigen apps<span>.</span>
+            {copy.Mijn_eigen_apps_64b5bd}<span>.</span>
           </h2>
           <div className="products">
             {ownApps.map((app) => (
-              <a className="product" key={app.title} href={app.href}>
+              <a className="product" key={app.href} href={app.href}>
                 {app.icon ? (
-                  <Image src={app.icon} alt="" width={72} height={72} sizes="72px" />
+                  <Image src={app.icon} alt={app.iconAlt ?? ""} width={72} height={72} sizes="72px" />
                 ) : (
                   <div aria-hidden="true" className="mark">
                     {app.mark}
@@ -149,34 +134,28 @@ export default function Home() {
 
         <section className="split" id="over">
           <div>
-            <div className="tag">Over mij</div>
+            <div className="tag">{copy.Over_mij_88c246}</div>
             <h2>
-              Gewoon uit Tollebeek<span>.</span>
+              {copy.Gewoon_uit_Tollebeek_fc6b34}<span>.</span>
             </h2>
           </div>
           <div>
             <p>
-              Ik ben inmiddels ruim 25 jaar full-stack software developer. Ik heb gewerkt voor
-              onder andere Marktplaats en Mijndomein, en bouw daarnaast voor mezelf websites, apps
-              en eigen projecten — gewoon omdat ik het mooi vind om dingen te maken die goed werken.
-            </p>
+              {copy.Ik_ben_inmiddels_ruim_25_jaar_full_stack_softwar_78f20e}</p>
             <p>
-              Een uitgewerkt plan hoeft echt niet. We bellen even, kijken wat je nodig hebt en ik
-              regel de rest — of het nu een nieuwe website, een app of gewoon een lastig technisch
-              puntje is.
-            </p>
+              {copy.Een_uitgewerkt_plan_hoeft_echt_niet_We_bellen_ev_0cf1d2}</p>
             <a href={LINKEDIN} rel="noopener noreferrer">
-              LinkedIn <Arrow />
+              {copy.LinkedIn_e6e060}<Arrow />
             </a>
           </div>
         </section>
 
         <section id="contact">
-          <div className="tag">Contact</div>
-          <h2>Even sparren?</h2>
-          <p>Stuur me gerust een paar regels over je idee of waar je tegenaan loopt.</p>
+          <div className="tag">{copy.Contact_b37456}</div>
+          <h2>{copy.Even_sparren_79e493}</h2>
+          <p>{copy.Stuur_me_gerust_een_paar_regels_over_je_idee_of__8c97fb}</p>
           <a className="button" href={MAIL}>
-            info@briankeetman.nl <Arrow />
+            {copy.info_briankeetman_nl_ddc861}<Arrow />
           </a>
         </section>
       </main>

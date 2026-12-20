@@ -1,0 +1,46 @@
+[
+  {
+    "_key": "client0",
+    "_type": "clientCard",
+    "title": "Camping Fiederels",
+    "description": "Een plek in Bant om te kamperen, te fietsen en te blijven slapen. Bezoekers vinden er hun verblijf en kunnen direct reserveren.",
+    "href": "https://www.campingfiederels.nl/",
+    "linkLabel": "Bekijk website",
+    "external": true,
+    "paper": "#bfc9b5",
+    "image": "/portfolio/client-sites/camping-fiederels.jpg"
+  },
+  {
+    "_key": "client1",
+    "_type": "clientCard",
+    "title": "Made by My Brother",
+    "description": "Een kijkje in de werkplaats in Emmeloord. Van de houtkeuze tot het eindresultaat laat de site zien hoe een meubel op maat ontstaat.",
+    "href": "https://www.madebymybrother.nl/",
+    "linkLabel": "Bekijk website",
+    "external": true,
+    "paper": "#d7bca5",
+    "image": "/portfolio/client-sites/made-by-my-brother.jpg"
+  },
+  {
+    "_key": "client2",
+    "_type": "clientCard",
+    "title": "Level Developments",
+    "description": "De ontwikkelaar presenteert duurzame huisvestingsprojecten. Het team houdt projecten en nieuws zelf bij.",
+    "href": "https://www.leveldevelopments.nl/",
+    "linkLabel": "Bekijk website",
+    "external": true,
+    "paper": "#b6c8d2",
+    "image": "/portfolio/client-sites/level-developments.jpg"
+  },
+  {
+    "_key": "client3",
+    "_type": "clientCard",
+    "title": "De Verkleedkist",
+    "description": "Kleurrijke site voor kinderfeestjes en verkleedkisten, met een eigen CMS om zelf thema's en foto's aan te passen.",
+    "href": "https://verkleedkist.nl",
+    "linkLabel": "Bekijk website",
+    "external": true,
+    "paper": "#e4bfd0",
+    "image": "/home/verkleedkist.jpg"
+  }
+]

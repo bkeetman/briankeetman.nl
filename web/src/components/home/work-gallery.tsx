@@ -14,7 +14,7 @@ import {
 } from 'react';
 
 import { Arrow } from './arrow';
-import { clientCases } from './home-data';
+import type { ClientCase } from './home-data';
 
 /**
  * Klantwerk gallery: Variant B layout (header with controls, centered
@@ -25,22 +25,22 @@ import { clientCases } from './home-data';
  * readable cards. The interactive gallery only switches on after hydration.
  */
 
-const COUNT = clientCases.length;
+
 const DURATION = 480;
 const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const SWIPE_THRESHOLD = 48;
 
 const pad = (n: number) => String(n).padStart(2, '0');
-const wrap = (n: number) => ((n % COUNT) + COUNT) % COUNT;
+const wrap = (n: number, COUNT: number) => ((n % COUNT) + COUNT) % COUNT;
 
 /** Signed circular distance of card `i` from the active card (-1, 0, +1, 2 for 4 cards). */
-function offset(i: number, active: number) {
+function offset(i: number, active: number, COUNT: number) {
   const raw = (((i - active) % COUNT) + COUNT) % COUNT;
   return raw > COUNT / 2 ? raw - COUNT : raw;
 }
 
 /** Symmetric fan behind the active card: ±3° flanking cards and a centered depth layer. */
-function fanTransform(d: number) {
+function fanTransform(d: number, COUNT: number) {
   if (d === 0) return 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
   const k = Math.abs(d);
   if (COUNT % 2 === 0 && k === COUNT / 2) {
@@ -64,7 +64,7 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function caseFromHash(hash: string) {
+function caseFromHash(hash: string, COUNT: number) {
   const match = /^#case(\d+)$/.exec(hash);
   if (!match) return null;
   const n = Number(match[1]);
@@ -81,7 +81,8 @@ function ChevronArrow({ direction }: { direction: 'left' | 'right' }) {
   );
 }
 
-export function WorkGallery() {
+function Gallery({ clientCases, copy }: { clientCases: ClientCase[]; copy: Record<string, string> }) {
+  const COUNT = clientCases.length;
   const live = useHydrated();
   const [gallery, setGallery] = useState<{ index: number; prev: number | null }>({
     index: 0,
@@ -100,11 +101,11 @@ export function WorkGallery() {
     if (stageRef.current?.contains(document.activeElement)) {
       nextRef.current?.focus({ preventScroll: true });
     }
-    const next = wrap(n);
+    const next = wrap(n, COUNT);
     setGallery((current) =>
       current.index === next ? current : { index: next, prev: current.index },
     );
-  }, []);
+  }, [COUNT]);
 
   const step = (delta: number) => go(index + delta);
 
@@ -116,7 +117,7 @@ export function WorkGallery() {
     shownIndex.current = index;
     if (!live || old === index || prefersReducedMotion()) return;
 
-    const delta = offset(index, old);
+    const delta = offset(index, old, COUNT);
     const dir = Math.abs(delta) === COUNT / 2 ? (index > old ? 1 : -1) : delta >= 0 ? 1 : -1;
     const animations: Animation[] = [];
 
@@ -146,18 +147,18 @@ export function WorkGallery() {
         offset: 0.65,
       },
       {
-        transform: fanTransform(0),
+        transform: fanTransform(0, COUNT),
         opacity: 1,
         filter: 'brightness(1)',
       },
     ]);
 
     // 2. For 2-step index jumps, the outgoing card transitions behind ±1 while invisible.
-    const oldNewOffset = offset(old, index);
+    const oldNewOffset = offset(old, index, COUNT);
     if (Math.abs(oldNewOffset) === 2) {
       run(cardRefs.current[old], [
         {
-          transform: fanTransform(0),
+          transform: fanTransform(0, COUNT),
           opacity: 1,
           filter: 'brightness(1)',
           zIndex: 4,
@@ -170,14 +171,14 @@ export function WorkGallery() {
           offset: 0.45,
         },
         {
-          transform: fanTransform(oldNewOffset),
+          transform: fanTransform(oldNewOffset, COUNT),
           opacity: 0,
           filter: 'brightness(0.6)',
           zIndex: 2,
           offset: 0.5,
         },
         {
-          transform: fanTransform(oldNewOffset),
+          transform: fanTransform(oldNewOffset, COUNT),
           opacity: 1,
           filter: 'brightness(0.6)',
           zIndex: 2,
@@ -189,14 +190,14 @@ export function WorkGallery() {
     //    (e.g. on a 2-step index jump) fades briefly so it never sweeps visibly behind.
     for (let i = 0; i < COUNT; i++) {
       if (i === index || i === old) continue;
-      const before = offset(i, old);
-      const after = offset(i, index);
+      const before = offset(i, old, COUNT);
+      const after = offset(i, index, COUNT);
       if (Math.abs(after - before) >= 2 && before !== 0 && after !== 0 && Math.sign(before) === -Math.sign(after)) {
         run(cardRefs.current[i], [
-          { transform: fanTransform(before), opacity: 1 },
-          { transform: fanTransform(before), opacity: 0, offset: 0.3 },
-          { transform: fanTransform(after), opacity: 0, offset: 0.4 },
-          { transform: fanTransform(after), opacity: 1 },
+          { transform: fanTransform(before, COUNT), opacity: 1 },
+          { transform: fanTransform(before, COUNT), opacity: 0, offset: 0.3 },
+          { transform: fanTransform(after, COUNT), opacity: 0, offset: 0.4 },
+          { transform: fanTransform(after, COUNT), opacity: 1 },
         ]);
       }
     }
@@ -204,7 +205,7 @@ export function WorkGallery() {
     return () => {
       animations.forEach((anim) => anim.cancel());
     };
-  }, [index, live]);
+  }, [index, live, COUNT]);
 
   // Service links (#case0 ... #case3), direct hashes and history.
   useEffect(() => {
@@ -222,7 +223,7 @@ export function WorkGallery() {
       const link = (event.target as Element | null)?.closest?.('a[href^="#case"]');
       if (!link) return;
       const hash = link.getAttribute('href') ?? '';
-      const n = caseFromHash(hash);
+      const n = caseFromHash(hash, COUNT);
       if (n === null) return;
       event.preventDefault();
       if (window.location.hash !== hash) window.history.pushState(null, '', hash);
@@ -230,13 +231,13 @@ export function WorkGallery() {
       reveal();
     };
     const onPopState = () => {
-      const n = caseFromHash(window.location.hash);
+      const n = caseFromHash(window.location.hash, COUNT);
       if (n !== null) go(n);
     };
 
     // A direct link such as /#case2 opens the gallery on that project.
     const frame = window.requestAnimationFrame(() => {
-      const initial = caseFromHash(window.location.hash);
+      const initial = caseFromHash(window.location.hash, COUNT);
       if (initial === null) return;
       go(initial);
       root?.scrollIntoView({ block: 'start' });
@@ -249,7 +250,7 @@ export function WorkGallery() {
       document.removeEventListener('click', onClick);
       window.removeEventListener('popstate', onPopState);
     };
-  }, [live, go]);
+  }, [live, go, COUNT]);
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -292,14 +293,14 @@ export function WorkGallery() {
       <div className="frame">
         <div className="desk">
           <div>
-            <div className="tag">Portfolio</div>
+            <div className="tag">{copy.galleryTag}</div>
             <h2 id="werk-title">
-              Klantwerk<span>.</span>
+              {copy.galleryTitle}<span>.</span>
             </h2>
           </div>
           {live && (
             <div className="controls">
-              <button type="button" aria-label="Vorig project" onClick={() => step(-1)}>
+              <button type="button" aria-label={copy.galleryPrevious} onClick={() => step(-1)}>
                 <ChevronArrow direction="left" />
               </button>
               <output aria-live="polite">
@@ -309,7 +310,7 @@ export function WorkGallery() {
               <button
                 ref={nextRef}
                 type="button"
-                aria-label="Volgend project"
+                aria-label={copy.galleryNext}
                 onClick={() => step(1)}
               >
                 <ChevronArrow direction="right" />
@@ -327,17 +328,17 @@ export function WorkGallery() {
           onDragStart={live ? (event) => event.preventDefault() : undefined}
         >
           {clientCases.map((item, i) => {
-            const d = offset(i, index);
+            const d = offset(i, index, COUNT);
             const style: CSSProperties & Record<'--paper', string> = { '--paper': item.paper };
             if (live) {
               const dist = Math.abs(d);
               style.zIndex =
                 dist === 0 ? 5 : dist === 1 ? (i === prevIndex ? 4 : 3) : 2;
-              style.transform = fanTransform(d);
+              style.transform = fanTransform(d, COUNT);
             }
             return (
               <article
-                key={item.title}
+                key={item.id ?? item.href}
                 id={`case${i}`}
                 ref={(node) => {
                   cardRefs.current[i] = node;
@@ -364,7 +365,8 @@ export function WorkGallery() {
                   {item.image ? (
                     <Image
                       src={item.image}
-                      alt=""
+                      alt={item.imageAlt ?? ""}
+                      style={{objectPosition: item.imagePosition}}
                       sizes="(max-width: 960px) 94vw, 840px"
                       draggable={false}
                     />
@@ -378,10 +380,10 @@ export function WorkGallery() {
         </div>
 
         {live && (
-          <div className="index" role="group" aria-label="Kies een project">
+          <div className="index" role="group" aria-label={copy.galleryChoose}>
             {clientCases.map((item, i) => (
               <button
-                key={item.title}
+                key={item.id ?? item.href}
                 type="button"
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => go(i)}
@@ -395,4 +397,9 @@ export function WorkGallery() {
       </div>
     </section>
   );
+}
+
+export function WorkGallery(props: {clientCases: ClientCase[]; copy: Record<string, string>}) {
+  if (!props.clientCases.length) return null;
+  return <Gallery key={props.clientCases.map((card) => card.id ?? card.href).join('|')} {...props} />;
 }

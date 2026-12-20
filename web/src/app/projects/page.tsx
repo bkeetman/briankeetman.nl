@@ -58,7 +58,7 @@ export default async function ProjectsIndex() {
           <div className="grid gap-5 md:grid-cols-2">
             {items.map((item, index) => {
               const slug = stegaClean(item.slug);
-              const theme = getProjectTheme(slug);
+              const theme = getProjectTheme(slug, item.media);
               const image = theme.preview
                 ? theme.preview
                 : item.mainImage

@@ -41,6 +41,7 @@ export type PortfolioItem = {
 };
 
 export type Project = {
+  media?: import('../lib/projectThemes').ProjectCmsMedia;
   _id: string;
   title: string;
   slug: string;

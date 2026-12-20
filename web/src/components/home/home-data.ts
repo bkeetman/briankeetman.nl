@@ -1,3 +1,7 @@
+import { urlFor } from '@/sanity/lib/image';
+import { mapClientCards, type CuratedClientCard, resolveAppHref } from '@/lib/home-content';
+import { sanityFetch } from '@/sanity/lib/live';
+import { getTemplateCopy, getTemplateImages } from '@/sanity/lib/templates';
 import type { StaticImageData } from 'next/image';
 
 import { getProjectPlatforms, type ProjectPlatform } from '@/lib/projectPlatforms';
@@ -11,15 +15,9 @@ import levelDevelopments from '../../../public/portfolio/client-sites/level-deve
 import madeByMyBrother from '../../../public/portfolio/client-sites/made-by-my-brother.jpg';
 import dingetjeIcon from '../../../public/projects/dingetje-icon.png';
 
-/**
- * Homepage content is local, not fetched from Sanity.
- *
- * The homepage is a fixed, approved design (Sif round 5 + round 6 Klantwerk).
- * Its client cards and app cards are curated here so the homepage never needs
- * a Sanity write. The /portfolio and /projects pages keep reading Sanity.
- */
-
+/** Temporary released-content fallback until the reviewed migration is applied. */
 export type ClientCase = {
+  id?: string;
   title: string;
   /** Short Dutch description. Omitted when no approved copy exists yet. */
   description?: string;
@@ -29,6 +27,8 @@ export type ClientCase = {
   /** Tint used for the card glow and active border. */
   paper: string;
   image?: StaticImageData;
+  imageAlt?: string;
+  imagePosition?: string;
 };
 
 export const clientCases: ClientCase[] = [
@@ -82,6 +82,7 @@ export type OwnApp = {
   /** Temporary initials when there is no icon yet. */
   mark?: string;
   icon?: StaticImageData;
+  iconAlt?: string;
   /** Verified platforms; see src/lib/projectPlatforms.ts for the evidence. */
   platforms: ProjectPlatform[];
 };
@@ -120,3 +121,43 @@ export const ownApps: OwnApp[] = [
     icon: dingetjeIcon,
   },
 ];
+
+/** References identify existing entities; homepage copy remains curated in this singleton. */
+export async function getHomeCards() {
+  const copy = await getTemplateCopy('homePage');
+  const images = await getTemplateImages('homePage');
+  const projects = await sanityFetch<Array<{slug?: string}> | null>({
+    query: '*[_id == "homePage" && _type == "homePage"][0].appProjects[]->{"slug":slug.current}',
+    tags: ['homePage', 'project'], stega: false,
+  });
+  const selected = await sanityFetch<Array<Omit<CuratedClientCard, 'image'> & {image?: {asset?: {url?: string; metadata?: {dimensions?: {width: number; height: number}}}; alt?: string; hotspot?: {x: number; y: number}}}> | null>({
+    query: '*[_id == "homePage" && _type == "homePage"][0].clientCards[]{...,portfolio->{title,website},image{...,asset->{_id,url,metadata{dimensions}}}}',
+    tags: ['homePage', 'portfolio'], stega: false,
+  });
+  const cards = selected?.map((card) => {
+    const dimensions = card.image?.asset?.metadata?.dimensions;
+    return {...card, image: dimensions && card.image ? {src: urlFor(card.image).width(dimensions.width).height(dimensions.height).fit('crop').url(), ...dimensions} : undefined,
+      imageAlt: card.image?.alt,
+      imagePosition: card.image?.hotspot ? `${card.image.hotspot.x * 100}% ${card.image.hotspot.y * 100}%` : undefined,
+    };
+  });
+  const overrides = copy as Record<string, string>;
+  return {
+    ownApps: ownApps.map((item, index) => ({...item,
+      href: resolveAppHref(item.href, projects),
+      iconAlt: images[['oddfellowsIcon','sitehomeIcon','folioIcon','dingetjeIcon'][index]]?.alt,
+      icon: images[['oddfellowsIcon','sitehomeIcon','folioIcon','dingetjeIcon'][index]] ?? item.icon,
+      title: overrides[`app${index}Title`] ?? item.title,
+      description: overrides[`app${index}Description`] ?? item.description,
+      status: (overrides[`app${index}Status`] ?? item.status) as OwnApp['status'],
+    })),
+    clientCases: mapClientCards(clientCases.map((item, index) => ({...item,
+      imageAlt: images[['campingFiederels','madeByMyBrother','levelDevelopments','verkleedkist'][index]]?.alt,
+      imagePosition: images[['campingFiederels','madeByMyBrother','levelDevelopments','verkleedkist'][index]]?.objectPosition,
+      image: images[['campingFiederels','madeByMyBrother','levelDevelopments','verkleedkist'][index]] ?? item.image,
+      title: overrides[`client${index}Title`] ?? item.title,
+      description: overrides[`client${index}Description`] ?? item.description,
+      linkLabel: overrides[`client${index}LinkLabel`] ?? item.linkLabel,
+    })), cards),
+  };
+}

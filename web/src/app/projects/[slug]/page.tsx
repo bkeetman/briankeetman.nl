@@ -66,7 +66,7 @@ export async function generateMetadata({
     };
   }
 
-  const theme = getProjectTheme(slug);
+  const theme = getProjectTheme(slug, item.media);
   const image = theme.preview
     ? theme.preview
     : item.mainImage
@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: PageProps) {
   }
 
   const projectSlug = stegaClean(item.slug);
-  const theme = getProjectTheme(projectSlug);
+  const theme = getProjectTheme(projectSlug, item.media);
   const platforms = getProjectPlatforms(projectSlug);
   const { hero: heroShots, gallery } = getProjectMedia(theme);
   const hasHeroShots = heroShots.length > 0;
