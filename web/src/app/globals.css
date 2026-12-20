@@ -362,6 +362,12 @@
     .bk-hero--blog {
       --bk-hero-image-position: 0% 0%;
     }
+    /* The photo is already full width here, so zoom from the top left to keep
+       both faces right of the one-line title. */
+    .bk-hero--blog .bk-hero-media img {
+      transform: scale(var(--bk-blog-zoom, 1.12));
+      transform-origin: 0 0;
+    }
     .bk-hero--blog .bk-hero-media::after {
       background:
         linear-gradient(0deg, #1a1919, transparent 28%),
