@@ -29,7 +29,7 @@ export async function SiteHeader() {
         {copy.Naar_inhoud_7abc41}</a>
       <header className="bk-header">
         <Link href="/" aria-label={copy.Brian_Keetman_nl_naar_de_homepage_65e36c}>
-          <Image src={images.logo ?? logo} width={92} height={92} alt={copy.Brian_Keetman_nl_73169c} priority />
+          <Image src={images.logo ?? logo} style={{objectPosition: images.logo?.objectPosition}} width={92} height={92} alt={images.logo?.alt ?? copy.Brian_Keetman_nl_73169c} priority />
         </Link>
         <nav aria-label={copy.Hoofdmenu_4c4699}>
           {navLinks.map((link, index) => (

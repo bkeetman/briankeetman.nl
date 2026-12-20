@@ -1,0 +1,1181 @@
+{
+  "homePage": {
+    "title": "Homepage",
+    "fields": [
+      {
+        "key": "Brian_en_een_retro_robot_kijken_uit_over_het_lan_945b46",
+        "title": "Omslag: alternatieve tekst",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Omslag: alternatieve tekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Hoi_ik_ben_298d46",
+        "title": "Begroeting",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Begroeting in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Brian_75c450",
+        "title": "Naam",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Naam in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Ik_maak_websites_en_apps_die_je_werk_makkelijker_2ba4d8",
+        "title": "Introductie",
+        "section": "hero",
+        "type": "text",
+        "max": 1000,
+        "description": "Introductie in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Stuur_me_een_mail_8e6ac3",
+        "title": "Mailknop",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Mailknop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Bekijk_mijn_werk_ed85a3",
+        "title": "Werkknop",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Werkknop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Samenwerken_edeaf1",
+        "title": "Diensten: bovenkop",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Diensten: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Waar_kan_ik_3b7584",
+        "title": "Diensten: kopregel 1",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Diensten: kopregel 1 in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "je_mee_helpen_bd46a0",
+        "title": "Diensten: kopregel 2",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Diensten: kopregel 2 in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Een_nieuwe_website_4fa5f0",
+        "title": "Website: titel",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Website: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Een_snelle_verzorgde_website_die_precies_doet_wa_ef5bb5",
+        "title": "Website: uitleg",
+        "section": "services",
+        "type": "text",
+        "max": 1000,
+        "description": "Website: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Bekijk_Camping_Fiederels_357744",
+        "title": "Website: linktekst",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Website: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Een_app_of_platform_906a49",
+        "title": "App: titel",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "App: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Een_webapplicatie_iOS_app_of_intern_platform_op__3670d9",
+        "title": "App: uitleg",
+        "section": "services",
+        "type": "text",
+        "max": 1000,
+        "description": "App: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Bekijk_mijn_eigen_apps_ebb5fd",
+        "title": "App: linktekst",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "App: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "AI_en_automatisering_364571",
+        "title": "Automatisering: titel",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Automatisering: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Terugkerend_werk_makkelijker_maken_met_slimme_ko_315c6b",
+        "title": "Automatisering: uitleg",
+        "section": "services",
+        "type": "text",
+        "max": 1000,
+        "description": "Automatisering: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Vertel_me_wat_je_tijd_kost_8cdc35",
+        "title": "Automatisering: linktekst",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Automatisering: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Even_meekijken_4c8008",
+        "title": "Advies: titel",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Advies: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Loopt_er_iets_vast_op_je_site_werkt_een_app_niet_d96b3f",
+        "title": "Advies: uitleg",
+        "section": "services",
+        "type": "text",
+        "max": 1000,
+        "description": "Advies: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Mail_me_je_vraag_6a2c43",
+        "title": "Advies: linktekst",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Advies: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Eigen_projecten_30a2f5",
+        "title": "Apps: bovenkop",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "Apps: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Mijn_eigen_apps_64b5bd",
+        "title": "Apps: kop",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "Apps: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Over_mij_88c246",
+        "title": "Over mij: bovenkop",
+        "section": "about",
+        "type": "string",
+        "max": 120,
+        "description": "Over mij: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Gewoon_uit_Tollebeek_fc6b34",
+        "title": "Over mij: kop",
+        "section": "about",
+        "type": "string",
+        "max": 120,
+        "description": "Over mij: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Ik_ben_inmiddels_ruim_25_jaar_full_stack_softwar_78f20e",
+        "title": "Over mij: biografie",
+        "section": "about",
+        "type": "text",
+        "max": 1000,
+        "description": "Over mij: biografie in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Een_uitgewerkt_plan_hoeft_echt_niet_We_bellen_ev_0cf1d2",
+        "title": "Over mij: aanpak",
+        "section": "about",
+        "type": "text",
+        "max": 1000,
+        "description": "Over mij: aanpak in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "LinkedIn_e6e060",
+        "title": "Profiel: linktekst",
+        "section": "about",
+        "type": "string",
+        "max": 120,
+        "description": "Profiel: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_b37456",
+        "title": "Contact: bovenkop",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "Contact: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Even_sparren_79e493",
+        "title": "Contact: kop",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "Contact: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Stuur_me_gerust_een_paar_regels_over_je_idee_of__8c97fb",
+        "title": "Contact: uitleg",
+        "section": "contact",
+        "type": "text",
+        "max": 1000,
+        "description": "Contact: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "info_briankeetman_nl_ddc861",
+        "title": "Contact: mailtekst",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "Contact: mailtekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app0Title",
+        "title": "OddFellows: titel",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "OddFellows: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app0Description",
+        "title": "OddFellows: uitleg",
+        "section": "apps",
+        "type": "text",
+        "max": 1000,
+        "description": "OddFellows: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app0Status",
+        "title": "OddFellows: status",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "OddFellows: status in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app1Title",
+        "title": "SiteHome: titel",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "SiteHome: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app1Description",
+        "title": "SiteHome: uitleg",
+        "section": "apps",
+        "type": "text",
+        "max": 1000,
+        "description": "SiteHome: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app1Status",
+        "title": "SiteHome: status",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "SiteHome: status in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app2Title",
+        "title": "Folio: titel",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "Folio: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app2Description",
+        "title": "Folio: uitleg",
+        "section": "apps",
+        "type": "text",
+        "max": 1000,
+        "description": "Folio: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app2Status",
+        "title": "Folio: status",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "Folio: status in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app3Title",
+        "title": "Dingetje: titel",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "Dingetje: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app3Description",
+        "title": "Dingetje: uitleg",
+        "section": "apps",
+        "type": "text",
+        "max": 1000,
+        "description": "Dingetje: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "app3Status",
+        "title": "Dingetje: status",
+        "section": "apps",
+        "type": "string",
+        "max": 120,
+        "description": "Dingetje: status in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client0Title",
+        "title": "Camping: titel",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Camping: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client0Description",
+        "title": "Camping: uitleg",
+        "section": "gallery",
+        "type": "text",
+        "max": 1000,
+        "description": "Camping: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client0LinkLabel",
+        "title": "Camping: linktekst",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Camping: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client1Title",
+        "title": "Meubelmaker: titel",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Meubelmaker: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client1Description",
+        "title": "Meubelmaker: uitleg",
+        "section": "gallery",
+        "type": "text",
+        "max": 1000,
+        "description": "Meubelmaker: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client1LinkLabel",
+        "title": "Meubelmaker: linktekst",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Meubelmaker: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client2Title",
+        "title": "Ontwikkelaar: titel",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Ontwikkelaar: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client2Description",
+        "title": "Ontwikkelaar: uitleg",
+        "section": "gallery",
+        "type": "text",
+        "max": 1000,
+        "description": "Ontwikkelaar: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client2LinkLabel",
+        "title": "Ontwikkelaar: linktekst",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Ontwikkelaar: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client3Title",
+        "title": "Verkleedkist: titel",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Verkleedkist: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client3Description",
+        "title": "Verkleedkist: uitleg",
+        "section": "gallery",
+        "type": "text",
+        "max": 1000,
+        "description": "Verkleedkist: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "client3LinkLabel",
+        "title": "Verkleedkist: linktekst",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Verkleedkist: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "galleryTag",
+        "title": "Galerij: bovenkop",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Galerij: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "galleryTitle",
+        "title": "Galerij: kop",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Galerij: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "galleryPrevious",
+        "title": "Galerij: vorige knop",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Galerij: vorige knop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "galleryNext",
+        "title": "Galerij: volgende knop",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Galerij: volgende knop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "galleryChoose",
+        "title": "Galerij: keuzelijst",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Galerij: keuzelijst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      }
+    ],
+    "images": [
+      {
+        "key": "sunset",
+        "title": "Omslag",
+        "section": "images"
+      },
+      {
+        "key": "folioIcon",
+        "title": "Folio: pictogram",
+        "section": "images"
+      },
+      {
+        "key": "oddfellowsIcon",
+        "title": "OddFellows: pictogram",
+        "section": "images"
+      },
+      {
+        "key": "sitehomeIcon",
+        "title": "SiteHome: pictogram",
+        "section": "images"
+      },
+      {
+        "key": "verkleedkist",
+        "title": "Verkleedkist: afbeelding",
+        "section": "images"
+      },
+      {
+        "key": "campingFiederels",
+        "title": "Camping: afbeelding",
+        "section": "images"
+      },
+      {
+        "key": "levelDevelopments",
+        "title": "Ontwikkelaar: afbeelding",
+        "section": "images"
+      },
+      {
+        "key": "madeByMyBrother",
+        "title": "Meubelmaker: afbeelding",
+        "section": "images"
+      },
+      {
+        "key": "dingetjeIcon",
+        "title": "Dingetje: pictogram",
+        "section": "images"
+      }
+    ]
+  },
+  "siteSettings": {
+    "title": "Website-instellingen",
+    "fields": [
+      {
+        "key": "Naar_inhoud_7abc41",
+        "title": "Springlink",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Springlink in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Brian_Keetman_nl_naar_de_homepage_65e36c",
+        "title": "Logo: toegankelijke linknaam",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Logo: toegankelijke linknaam in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Brian_Keetman_nl_73169c",
+        "title": "Logo: alternatieve tekst",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Logo: alternatieve tekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Hoofdmenu_4c4699",
+        "title": "Menu: toegankelijke naam",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Menu: toegankelijke naam in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_f07c9d",
+        "title": "Contactknop",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Contactknop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "KvK_90764048_nbsp_nbsp_BTW_NL004164420B26_ed3e1f",
+        "title": "Bedrijfsgegevens",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Bedrijfsgegevens in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "LinkedIn_e6e060",
+        "title": "Profiel: linktekst",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Profiel: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "nav0",
+        "title": "Menu: diensten",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Menu: diensten in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "nav1",
+        "title": "Menu: klantwerk",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Menu: klantwerk in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "nav2",
+        "title": "Menu: eigen apps",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Menu: eigen apps in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "nav3",
+        "title": "Menu: over mij",
+        "section": "navigation",
+        "type": "string",
+        "max": 120,
+        "description": "Menu: over mij in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "contactTag",
+        "title": "Contactstrook: bovenkop",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "Contactstrook: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "contactTitle",
+        "title": "Contactstrook: kop",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "Contactstrook: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "contactText",
+        "title": "Contactstrook: uitleg",
+        "section": "contact",
+        "type": "text",
+        "max": 1000,
+        "description": "Contactstrook: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "email",
+        "title": "E-mailadres",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "E-mailadres in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "linkedin",
+        "title": "Profieladres",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "Profieladres in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "seoTitle",
+        "title": "SEO: titel",
+        "section": "seo",
+        "type": "string",
+        "max": 120,
+        "description": "SEO: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "seoDescription",
+        "title": "SEO: omschrijving",
+        "section": "seo",
+        "type": "text",
+        "max": 1000,
+        "description": "SEO: omschrijving in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      }
+    ],
+    "images": [
+      {
+        "key": "logo",
+        "title": "Beeldmerk",
+        "section": "images"
+      }
+    ]
+  },
+  "servicesPage": {
+    "title": "Diensten",
+    "fields": [
+      {
+        "key": "Brian_met_robot_bij_zonsondergang_a79fdf",
+        "title": "Omslag: alternatieve tekst",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Omslag: alternatieve tekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Diensten_abc1b7",
+        "title": "Intro: bovenkop",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Intro: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Websites_en_webapplicaties_44ec5e",
+        "title": "Intro: kop",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Intro: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Ik_ontwerp_en_bouw_moderne_websites_en_webapplic_2a6059",
+        "title": "Intro: uitleg",
+        "section": "hero",
+        "type": "text",
+        "max": 1000,
+        "description": "Intro: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Plan_een_kennismaking_616919",
+        "title": "Intro: contactknop",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Intro: contactknop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Bekijk_voorbeelden_d3d608",
+        "title": "Intro: voorbeeldenknop",
+        "section": "hero",
+        "type": "string",
+        "max": 120,
+        "description": "Intro: voorbeeldenknop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Wat_ik_maak_a25ad3",
+        "title": "Aanbod: bovenkop",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Aanbod: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Van_bedrijfsvraag_naar_werkend_product_588230",
+        "title": "Aanbod: kop",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Aanbod: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Ik_combineer_meedenken_ontwerpen_en_development__57c06c",
+        "title": "Aanbod: uitleg",
+        "section": "services",
+        "type": "text",
+        "max": 1000,
+        "description": "Aanbod: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Werkwijze_b2b765",
+        "title": "Proces: bovenkop",
+        "section": "process",
+        "type": "string",
+        "max": 120,
+        "description": "Proces: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Eerst_duidelijkheid_dan_bouwen_30e8dc",
+        "title": "Proces: kop",
+        "section": "process",
+        "type": "string",
+        "max": 120,
+        "description": "Proces: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Stack_83e5a0",
+        "title": "Techniek: bovenkop",
+        "section": "technology",
+        "type": "string",
+        "max": 120,
+        "description": "Techniek: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Moderne_techniek_netjes_opgebouwd_15356d",
+        "title": "Techniek: kop",
+        "section": "technology",
+        "type": "string",
+        "max": 120,
+        "description": "Techniek: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Ik_bouw_websites_en_webapplicaties_met_een_moder_135190",
+        "title": "Techniek: uitleg",
+        "section": "technology",
+        "type": "text",
+        "max": 1000,
+        "description": "Techniek: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Portfolio_036b18",
+        "title": "Voorbeelden: bovenkop",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Voorbeelden: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Websites_die_live_staan_f23229",
+        "title": "Voorbeelden: kop",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Voorbeelden: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Een_kleine_selectie_van_klantwerk_dat_online_te__affa7b",
+        "title": "Voorbeelden: uitleg",
+        "section": "gallery",
+        "type": "text",
+        "max": 1000,
+        "description": "Voorbeelden: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Live_65c821",
+        "title": "Voorbeelden: status",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Voorbeelden: status in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Bekijk_website_309f16",
+        "title": "Voorbeelden: linktekst",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Voorbeelden: linktekst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "van_669b5f",
+        "title": "Voorbeelden: toegankelijke verbinding",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Voorbeelden: toegankelijke verbinding in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Startpunt_dab4eb",
+        "title": "Contact: bovenkop",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "Contact: bovenkop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Een_idee_of_bestaande_site_95c8fe",
+        "title": "Contact: kop",
+        "section": "contact",
+        "type": "string",
+        "max": 120,
+        "description": "Contact: kop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Stuur_kort_wat_je_wilt_bouwen_of_verbeteren_Ik_d_7f7f68",
+        "title": "Contact: uitleg",
+        "section": "contact",
+        "type": "text",
+        "max": 1000,
+        "description": "Contact: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Websites_a87a48",
+        "title": "Website: titel",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Website: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Snelle_onderhoudbare_websites_met_een_du_d205e9",
+        "title": "Website: uitleg",
+        "section": "services",
+        "type": "text",
+        "max": 1000,
+        "description": "Website: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Webapplicaties_eed7b7",
+        "title": "Webapplicatie: titel",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Webapplicatie: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Webapps_dashboards_beheeromgevingen_en_k_0ca8f4",
+        "title": "Webapplicatie: uitleg",
+        "section": "services",
+        "type": "text",
+        "max": 1000,
+        "description": "Webapplicatie: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Oplossingen_516dc9",
+        "title": "Oplossingen: titel",
+        "section": "services",
+        "type": "string",
+        "max": 120,
+        "description": "Oplossingen: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Ik_denk_mee_ontwerp_en_bouw_praktische_d_98de80",
+        "title": "Oplossingen: uitleg",
+        "section": "services",
+        "type": "text",
+        "max": 1000,
+        "description": "Oplossingen: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Gesprek_60e96a",
+        "title": "Gesprek: titel",
+        "section": "process",
+        "type": "string",
+        "max": 120,
+        "description": "Gesprek: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_We_beginnen_met_een_gesprek_over_je_bedr_7b20e7",
+        "title": "Gesprek: uitleg",
+        "section": "process",
+        "type": "text",
+        "max": 1000,
+        "description": "Gesprek: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Offerte_f7f3a8",
+        "title": "Offerte: titel",
+        "section": "process",
+        "type": "string",
+        "max": 120,
+        "description": "Offerte: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Daarna_maak_ik_een_uitgebreide_offerte_m_a5c35a",
+        "title": "Offerte: uitleg",
+        "section": "process",
+        "type": "text",
+        "max": 1000,
+        "description": "Offerte: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Fine_tunen_e9ec2e",
+        "title": "Afstemming: titel",
+        "section": "process",
+        "type": "string",
+        "max": 120,
+        "description": "Afstemming: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_We_lopen_de_offerte_samen_door_en_scherp_dd12eb",
+        "title": "Afstemming: uitleg",
+        "section": "process",
+        "type": "text",
+        "max": 1000,
+        "description": "Afstemming: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Bouwen_203859",
+        "title": "Bouwen: titel",
+        "section": "process",
+        "type": "string",
+        "max": 120,
+        "description": "Bouwen: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Ik_ontwerp_en_bouw_de_website_of_webappl_34362e",
+        "title": "Bouwen: uitleg",
+        "section": "process",
+        "type": "text",
+        "max": 1000,
+        "description": "Bouwen: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Next_js_694fd7",
+        "title": "Techniek: label 1",
+        "section": "technology",
+        "type": "string",
+        "max": 120,
+        "description": "Techniek: label 1 in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Moderne_webapplicaties_8035e4",
+        "title": "Techniek: label 2",
+        "section": "technology",
+        "type": "string",
+        "max": 120,
+        "description": "Techniek: label 2 in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Maatwerk_cff7db",
+        "title": "Techniek: label 3",
+        "section": "technology",
+        "type": "string",
+        "max": 120,
+        "description": "Techniek: label 3 in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Snelle_hosting_afd8a1",
+        "title": "Techniek: label 4",
+        "section": "technology",
+        "type": "string",
+        "max": 120,
+        "description": "Techniek: label 4 in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Uitbreidbaar_beheer_371704",
+        "title": "Techniek: label 5",
+        "section": "technology",
+        "type": "string",
+        "max": 120,
+        "description": "Techniek: label 5 in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Camping_Fiederels_259e8b",
+        "title": "Camping: titel",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Camping: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Website_2e8a57",
+        "title": "Voorbeelden: soort",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Voorbeelden: soort in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Een_frisse_website_voor_een_camping_verb_2817b9",
+        "title": "Camping: uitleg",
+        "section": "gallery",
+        "type": "text",
+        "max": 1000,
+        "description": "Camping: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Reserveren_312d3b",
+        "title": "Camping: label reserveren",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Camping: label reserveren in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Content_4f9be0",
+        "title": "Camping: label content",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Camping: label content in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Made_by_My_Brother_412fbf",
+        "title": "Meubelmaker: titel",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Meubelmaker: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Een_warme_ambachtelijke_website_voor_han_e0844c",
+        "title": "Meubelmaker: uitleg",
+        "section": "gallery",
+        "type": "text",
+        "max": 1000,
+        "description": "Meubelmaker: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Producten_9955b0",
+        "title": "Meubelmaker: label producten",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Meubelmaker: label producten in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Contact_b37456",
+        "title": "Meubelmaker: label contact",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Meubelmaker: label contact in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Level_Developments_545b33",
+        "title": "Ontwikkelaar: titel",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Ontwikkelaar: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Een_strakke_projectwebsite_voor_een_ontw_3f4f01",
+        "title": "Ontwikkelaar: uitleg",
+        "section": "gallery",
+        "type": "text",
+        "max": 1000,
+        "description": "Ontwikkelaar: uitleg in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Sanity_753f86",
+        "title": "Ontwikkelaar: label beheer",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Ontwikkelaar: label beheer in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "copy_Vercel_4a7b27",
+        "title": "Ontwikkelaar: label hosting",
+        "section": "gallery",
+        "type": "string",
+        "max": 120,
+        "description": "Ontwikkelaar: label hosting in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "seoTitle",
+        "title": "SEO: titel",
+        "section": "seo",
+        "type": "string",
+        "max": 120,
+        "description": "SEO: titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "seoDescription",
+        "title": "SEO: omschrijving",
+        "section": "seo",
+        "type": "text",
+        "max": 1000,
+        "description": "SEO: omschrijving in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      }
+    ],
+    "images": [
+      {
+        "key": "hero",
+        "title": "Omslag",
+        "section": "images"
+      },
+      {
+        "key": "camping",
+        "title": "Camping: afbeelding",
+        "section": "images"
+      },
+      {
+        "key": "brother",
+        "title": "Meubelmaker: afbeelding",
+        "section": "images"
+      },
+      {
+        "key": "level",
+        "title": "Ontwikkelaar: afbeelding",
+        "section": "images"
+      }
+    ]
+  }
+}

@@ -77,6 +77,8 @@ const portfolio = [
     description:
       copy.copy_Een_frisse_website_voor_een_camping_verb_2817b9,
     href: 'https://www.campingfiederels.nl/',
+    imageAlt: images.camping?.alt,
+    imagePosition: images.camping?.objectPosition,
     image: images.camping?.src ?? '/portfolio/client-sites/camping-fiederels.jpg',
     technologies: [copy.copy_Website_2e8a57, copy.copy_Reserveren_312d3b, copy.copy_Content_4f9be0],
     paper: '#bfc9b5',
@@ -87,6 +89,8 @@ const portfolio = [
     description:
       copy.copy_Een_warme_ambachtelijke_website_voor_han_e0844c,
     href: 'https://www.madebymybrother.nl/',
+    imageAlt: images.brother?.alt,
+    imagePosition: images.brother?.objectPosition,
     image: images.brother?.src ?? '/portfolio/client-sites/made-by-my-brother.jpg',
     technologies: [copy.copy_Website_2e8a57, copy.copy_Producten_9955b0, copy.copy_Contact_b37456],
     paper: '#d7bca5',
@@ -97,6 +101,8 @@ const portfolio = [
     description:
       copy.copy_Een_strakke_projectwebsite_voor_een_ontw_3f4f01,
     href: 'https://www.leveldevelopments.nl/',
+    imageAlt: images.level?.alt,
+    imagePosition: images.level?.objectPosition,
     image: images.level?.src ?? '/portfolio/client-sites/level-developments.jpg',
     technologies: [copy.copy_Next_js_694fd7, copy.copy_Sanity_753f86, copy.copy_Vercel_4a7b27],
     paper: '#b6c8d2',
@@ -108,8 +114,8 @@ const portfolio = [
     <PageShell>
       <PageHero
         image={images.hero?.src ?? "/background-sunset.webp"}
-        imageAlt={copy.Brian_met_robot_bij_zonsondergang_a79fdf}
-        imagePosition="30% 50%"
+        imageAlt={images.hero?.alt ?? copy.Brian_met_robot_bij_zonsondergang_a79fdf}
+        imagePosition={images.hero?.objectPosition ?? "30% 50%"}
         tag={copy.Diensten_abc1b7}
         title={
           <>
@@ -142,7 +148,7 @@ const portfolio = [
           <ol className="mt-10 border-b border-[#fdf2ff30]">
             {services.map((service, index) => (
               <li
-                key={service.title}
+                key={index}
                 className="grid gap-x-6 gap-y-2 border-t border-[#fdf2ff30] py-6 sm:grid-cols-[48px_1fr]"
               >
                 <span className="bk-small pt-2">{String(index + 1).padStart(2, '0')}</span>
@@ -218,7 +224,7 @@ const portfolio = [
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {portfolio.map((item, index) => (
               <MotionCard
-                key={item.title}
+                key={item.image}
                 delay={index * 0.05}
                 style={{ '--paper': item.paper } as CSSProperties}
                 className="bk-card group flex flex-col p-3 sm:p-4"
@@ -226,7 +232,8 @@ const portfolio = [
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-[#2a2a2a]">
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={item.imageAlt ?? ""}
+                    style={{objectPosition: item.imagePosition}}
                     fill
                     className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                     sizes="(max-width: 768px) 88vw, (max-width: 1280px) 44vw, 400px"

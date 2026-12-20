@@ -17,7 +17,7 @@ export async function SiteFooter() {
   return (
     <footer className="bk-footer">
       <Link href="/" className="bk-footer-brand" aria-label={copy.Brian_Keetman_nl_naar_de_homepage_65e36c}>
-        <Image src={images.logo ?? logo} width={92} height={92} alt={copy.Brian_Keetman_nl_73169c} />
+        <Image src={images.logo ?? logo} style={{objectPosition: images.logo?.objectPosition}} width={92} height={92} alt={images.logo?.alt ?? copy.Brian_Keetman_nl_73169c} />
       </Link>
       <div>{copy.KvK_90764048_nbsp_nbsp_BTW_NL004164420B26_ed3e1f}</div>
       <a href={copy.linkedin} rel="noopener noreferrer">

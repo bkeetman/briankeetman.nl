@@ -94,7 +94,7 @@ export const PROJECTS_QUERY = defineQuery(/* groq */ `
       "slug": slug.current,
       description,
       media{..., logo{..., asset->}, preview{..., asset->}, thumbnail{..., asset->}, screenshots[]{..., image{..., asset->{url, metadata{dimensions}}}}},
-    status,
+      status,
       startedAt,
       technologies,
       website,

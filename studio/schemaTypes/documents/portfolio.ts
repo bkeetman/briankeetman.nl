@@ -2,17 +2,20 @@ import { defineField, defineType } from 'sanity';
 
 export const portfolio = defineType({
   name: 'portfolio',
-  title: 'Portfolio item',
+  description: 'portfolio wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
+  title: 'Klantwerk',
   type: 'document',
   fields: [
     defineField({
       name: 'title',
+      description: 'title wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Titel',
       type: 'string',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
+      description: 'slug wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Slug',
       type: 'slug',
       options: {
@@ -23,12 +26,14 @@ export const portfolio = defineType({
     }),
     defineField({
       name: 'description',
+      description: 'description wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Korte intro',
       type: 'text',
       rows: 3,
     }),
     defineField({
       name: 'date',
+      description: 'date wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Datum',
       type: 'date',
       options: {
@@ -38,22 +43,26 @@ export const portfolio = defineType({
     }),
     defineField({
       name: 'client',
+      description: 'client wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Opdrachtgever',
       type: 'string',
     }),
     defineField({
       name: 'technologies',
+      description: 'technologies wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Technologieën',
       type: 'array',
       of: [{ type: 'string' }],
     }),
     defineField({
       name: 'website',
+      description: 'website wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Website',
       type: 'url',
     }),
     defineField({
       name: 'mainImage',
+      description: 'mainImage wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Afbeelding',
       type: 'image',
       options: { hotspot: true },
@@ -68,6 +77,7 @@ export const portfolio = defineType({
     }),
     defineField({
       name: 'body',
+      description: 'body wordt gebruikt op /portfolio en de detailpagina van het klantproject; niet automatisch op de homepage.',
       title: 'Body',
       type: 'blockContent',
     }),

@@ -31,7 +31,8 @@ export default async function Home() {
           <div className="landscape">
             <Image
               src={images.sunset ?? sunset}
-              alt={copy.Brian_en_een_retro_robot_kijken_uit_over_het_lan_945b46}
+              style={{objectPosition: images.sunset?.objectPosition}}
+              alt={images.sunset?.alt ?? copy.Brian_en_een_retro_robot_kijken_uit_over_het_lan_945b46}
               fill
               preload
               quality={90}
@@ -113,9 +114,9 @@ export default async function Home() {
           </h2>
           <div className="products">
             {ownApps.map((app) => (
-              <a className="product" key={app.title} href={app.href}>
+              <a className="product" key={app.href} href={app.href}>
                 {app.icon ? (
-                  <Image src={app.icon} alt="" width={72} height={72} sizes="72px" />
+                  <Image src={app.icon} alt={app.iconAlt ?? ""} width={72} height={72} sizes="72px" />
                 ) : (
                   <div aria-hidden="true" className="mark">
                     {app.mark}

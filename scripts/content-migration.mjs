@@ -28,6 +28,7 @@ export async function dryRun() {
   if (!response.ok) throw new Error(`Read-only Sanity query failed: ${response.status}`);
   const documents = (await response.json()).result;
   const defaults = JSON.parse(await readFile(new URL('web/src/sanity/template-defaults.json',root)));
+  const clientSeeds = JSON.parse(await readFile(new URL('scripts/client-cards-seed.json',root)));
   const projects = JSON.parse(await readFile(new URL('scripts/project-media-seed.json',root)));
   const sharp = require('sharp');
   const assets = new Map(), plans = [];
@@ -58,7 +59,11 @@ export async function dryRun() {
       const doc = documents.find((doc) => doc._type === 'project' && doc.slug?.current === slug && !doc._id.startsWith('drafts.'));
       return doc ? [{_key: `app${index}`, _type: 'reference', _ref: doc._id}] : [];
     }) : undefined;
-    plan({_id:id,_type:id,copy:value.copy,images,...(appProjects?.length === 4 ? {appProjects} : {})});
+    const clientCards = id === 'homePage' ? await Promise.all(clientSeeds.map(async (card) => {
+      const matches = documents.filter((doc) => doc._type === 'portfolio' && !doc._id.startsWith('drafts.') && doc.title === card.title && doc.website === card.href);
+      return {...card, image: await image(card.image), ...(matches.length === 1 ? {portfolio:{_type:'reference',_ref:matches[0]._id}} : {})};
+    })) : undefined;
+    plan({_id:id,_type:id,copy:value.copy,images,...(clientCards ? {clientCards} : {}),...(appProjects?.length === 4 ? {appProjects} : {})});
   }
   for (const [slug,seed] of Object.entries(projects)) {
     const matches = documents.filter((doc) => doc._type === 'project' && doc.slug?.current === slug && !doc._id.startsWith('drafts.'));

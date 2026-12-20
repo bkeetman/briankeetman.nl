@@ -2,17 +2,20 @@ import { defineField, defineType } from 'sanity';
 
 export const post = defineType({
   name: 'post',
-  title: 'Blogpost',
+  description: 'post wordt gebruikt op /blog en de artikelpagina.',
+  title: 'Blog',
   type: 'document',
   fields: [
     defineField({
       name: 'title',
+      description: 'title wordt gebruikt op /blog en de artikelpagina.',
       title: 'Titel',
       type: 'string',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
+      description: 'slug wordt gebruikt op /blog en de artikelpagina.',
       title: 'Slug',
       type: 'slug',
       options: {
@@ -23,12 +26,14 @@ export const post = defineType({
     }),
     defineField({
       name: 'description',
+      description: 'description wordt gebruikt op /blog en de artikelpagina.',
       title: 'Korte intro',
       type: 'text',
       rows: 3,
     }),
     defineField({
       name: 'publishedAt',
+      description: 'publishedAt wordt gebruikt op /blog en de artikelpagina.',
       title: 'Publicatiedatum',
       type: 'date',
       options: {
@@ -38,6 +43,7 @@ export const post = defineType({
     }),
     defineField({
       name: 'mainImage',
+      description: 'mainImage wordt gebruikt op /blog en de artikelpagina.',
       title: 'Afbeelding',
       type: 'image',
       options: { hotspot: true },
@@ -52,6 +58,7 @@ export const post = defineType({
     }),
     defineField({
       name: 'body',
+      description: 'body wordt gebruikt op /blog en de artikelpagina.',
       title: 'Body',
       type: 'blockContent',
     }),
