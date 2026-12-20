@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Arrow } from '@/components/home/arrow';
+import { SocialIcon } from '@/components/social-icon';
 
 import logo from '../../../public/logo-briankeetman-nl.svg';
 
@@ -20,7 +21,8 @@ export async function SiteFooter() {
         <Image src={images.logo ?? logo} style={{objectPosition: images.logo?.objectPosition}} width={92} height={92} alt={images.logo?.alt ?? copy.Brian_Keetman_nl_73169c} />
       </Link>
       <div>{copy.KvK_90764048_nbsp_nbsp_BTW_NL004164420B26_ed3e1f}</div>
-      <a href={copy.linkedin} rel="noopener noreferrer">
+      <a className="bk-social" href={copy.linkedin} rel="noopener noreferrer">
+        <SocialIcon network="linkedin" />
         {copy.LinkedIn_e6e060}<Arrow />
       </a>
     </footer>

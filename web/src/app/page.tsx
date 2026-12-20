@@ -7,6 +7,7 @@ import { PlatformBadges } from '@/components/platform-badges';
 import { WorkGallery } from '@/components/home/work-gallery';
 import { LINKEDIN, SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
+import { SocialIcon } from '@/components/social-icon';
 
 import sunset from '../../public/home/sunset.jpg';
 
@@ -144,7 +145,8 @@ export default async function Home() {
               {copy.Ik_ben_inmiddels_ruim_25_jaar_full_stack_softwar_78f20e}</p>
             <p>
               {copy.Een_uitgewerkt_plan_hoeft_echt_niet_We_bellen_ev_0cf1d2}</p>
-            <a href={LINKEDIN} rel="noopener noreferrer">
+            <a className="bk-social" href={LINKEDIN} rel="noopener noreferrer">
+              <SocialIcon network="linkedin" />
               {copy.LinkedIn_e6e060}<Arrow />
             </a>
           </div>

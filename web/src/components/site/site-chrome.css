@@ -71,6 +71,21 @@
 .bk-footer a:hover svg {
   transform: translate(2px, -2px);
 }
+/*
+ * Social profile links (footer, homepage Over mij): brand mark, label, then
+ * the external arrow. The mark is filled, unlike the stroked arrow, and stays
+ * put on hover so only the arrow nudges. Specificity beats `.bk-home svg`.
+ */
+.bk-social .bk-social-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  stroke: none;
+  flex: none;
+}
+.bk-social:hover .bk-social-icon {
+  transform: none;
+}
 .bk-header nav a:hover,
 .bk-footer > a:last-child:hover {
   text-decoration: underline;
