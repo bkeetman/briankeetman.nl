@@ -1,5 +1,7 @@
 import Image from 'next/image';
 
+import { ShowcaseHeroBackdrop, ShowcaseHeroImage } from '@/components/showcase-hero-image';
+
 type ShowcaseHeroProps = {
   image: string;
   alt: string;
@@ -8,6 +10,13 @@ type ShowcaseHeroProps = {
   /** Intrinsic image size; the frame follows its aspect ratio (clamped). */
   width?: number;
   height?: number;
+  /**
+   * Opt-in: link the screenshot to the original file and show this text in
+   * the frame when the image fails to load. Without it, nothing changes.
+   */
+  fallbackText?: string;
+  /** Opt-in `sizes` for the framed screenshot; defaults to the full-width value. */
+  sizes?: string;
 };
 
 /**
@@ -21,6 +30,8 @@ export function ShowcaseHero({
   accent = '#d5147b',
   width,
   height,
+  fallbackText,
+  sizes = '(max-width: 1455px) 88vw, 1100px',
 }: ShowcaseHeroProps) {
   const ratio = width && height ? Math.min(Math.max(width / height, 4 / 3), 2) : 16 / 10;
 
@@ -29,15 +40,19 @@ export function ShowcaseHero({
       className="absolute inset-0 overflow-hidden bg-brand-dark"
       style={{ containerType: 'size' }}
     >
-      <Image
-        src={image}
-        alt=""
-        aria-hidden="true"
-        fill
-        className="scale-125 object-cover opacity-45 blur-3xl saturate-150"
-        sizes="640px"
-        priority
-      />
+      {fallbackText ? (
+        <ShowcaseHeroBackdrop image={image} />
+      ) : (
+        <Image
+          src={image}
+          alt=""
+          aria-hidden="true"
+          fill
+          className="scale-125 object-cover opacity-45 blur-3xl saturate-150"
+          sizes="640px"
+          priority
+        />
+      )}
       <div
         className="absolute inset-0"
         style={{
@@ -65,16 +80,26 @@ export function ShowcaseHero({
             <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
           </div>
           <div className="relative" style={{ aspectRatio: ratio }}>
-            <Image
-              src={image}
-              alt={alt}
-              fill
-              className="object-contain"
-              sizes="(max-width: 1455px) 88vw, 1100px"
-              priority
-              placeholder={blurDataURL ? 'blur' : 'empty'}
-              blurDataURL={blurDataURL}
-            />
+            {fallbackText ? (
+              <ShowcaseHeroImage
+                image={image}
+                alt={alt}
+                blurDataURL={blurDataURL}
+                sizes={sizes}
+                fallbackText={fallbackText}
+              />
+            ) : (
+              <Image
+                src={image}
+                alt={alt}
+                fill
+                className="object-contain"
+                sizes={sizes}
+                priority
+                placeholder={blurDataURL ? 'blur' : 'empty'}
+                blurDataURL={blurDataURL}
+              />
+            )}
           </div>
         </div>
       </div>

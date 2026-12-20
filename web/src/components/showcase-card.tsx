@@ -20,6 +20,8 @@ interface ShowcaseCardProps {
   technologies?: string[];
   website?: string;
   image?: string | null;
+  /** `contain` shows a UI screenshot whole on an accent mat; default `cover`. */
+  imageFit?: 'cover' | 'contain';
   blurDataURL?: string;
   logo?: string;
   logoAlt?: string;
@@ -46,6 +48,7 @@ export function ShowcaseCard({
   technologies,
   website,
   image,
+  imageFit = 'cover',
   blurDataURL,
   logo,
   logoAlt,
@@ -66,7 +69,24 @@ export function ShowcaseCard({
         aria-hidden="true"
         className="relative block aspect-[16/10] overflow-hidden rounded-[14px] bg-[#2a2a2a]"
       >
-        {image ? (
+        {image && imageFit === 'contain' ? (
+          <div
+            className="absolute inset-0 p-4 sm:p-5"
+            style={{
+              background: `radial-gradient(ellipse at 50% 30%, color-mix(in srgb, ${accent} 30%, transparent), transparent 70%), #221c26`,
+            }}
+          >
+            <div className="relative h-full w-full">
+              <Image
+                src={image}
+                alt=""
+                fill
+                className="object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] transition duration-500 group-hover:scale-[1.03]"
+                sizes="(max-width: 960px) 80vw, 560px"
+              />
+            </div>
+          </div>
+        ) : image ? (
           <Image
             src={image}
             alt=""

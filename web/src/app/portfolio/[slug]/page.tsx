@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { stegaClean } from '@sanity/client/stega';
+
 import { Arrow } from '@/components/home/arrow';
 import { ShowcaseHero } from '@/components/showcase-hero';
 import { SanityPortableText } from '@/components/portable-text';
@@ -95,21 +97,27 @@ export default async function PortfolioItemPage({ params }: PageProps) {
               </a>
             ) : undefined
           }
+          media={
+            heroImage ? (
+              // The case image sits once, beside the copy (below it on narrow screens).
+              <div className="bk-frame aspect-[4/3] sm:aspect-[16/10]">
+                <ShowcaseHero
+                  image={heroImage}
+                  alt={item.mainImage?.alt || item.title}
+                  blurDataURL={heroLqip}
+                  width={heroSize?.width}
+                  height={heroSize?.height}
+                  fallbackText={
+                    stegaClean(item.mainImage?.alt)?.trim() ||
+                    `Afbeelding van ${stegaClean(item.title)}`
+                  }
+                  // The media slot is 52% of the container from 981px up.
+                  sizes="(max-width: 980px) 88vw, min(46vw, 666px)"
+                />
+              </div>
+            ) : undefined
+          }
         />
-
-        {heroImage && (
-          <div className="bk-container">
-            <div className="bk-frame aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2/1]">
-              <ShowcaseHero
-                image={heroImage}
-                alt={item.mainImage?.alt || item.title}
-                blurDataURL={heroLqip}
-                width={heroSize?.width}
-                height={heroSize?.height}
-              />
-            </div>
-          </div>
-        )}
 
         <div className="bk-container bk-section">
           <div className={`mx-auto max-w-3xl ${articleProse}`}>

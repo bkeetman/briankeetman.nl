@@ -8,6 +8,7 @@ import { Arrow } from '@/components/home/arrow';
 import { ShowcaseHero } from '@/components/showcase-hero';
 import { PlatformBadges } from '@/components/platform-badges';
 import { PlatformsCard, StackCard } from '@/components/project-cards';
+import { ProjectMedia } from '@/components/project-media';
 import { ProjectScreenshots } from '@/components/project-screenshots';
 import { SanityPortableText } from '@/components/portable-text';
 import { articleProse } from '@/components/site/article-prose';
@@ -16,7 +17,7 @@ import { DetailHeader } from '@/components/site/detail-header';
 import { PageShell } from '@/components/site/page-shell';
 import { formatProjectDate } from '@/lib/date';
 import { getProjectPlatforms } from '@/lib/projectPlatforms';
-import { getProjectTheme } from '@/lib/projectThemes';
+import { getProjectMedia, getProjectTheme } from '@/lib/projectThemes';
 import {
   getProjectBySlug,
   getProjectSlugs,
@@ -93,7 +94,8 @@ export default async function ProjectPage({ params }: PageProps) {
   const projectSlug = stegaClean(item.slug);
   const theme = getProjectTheme(projectSlug);
   const platforms = getProjectPlatforms(projectSlug);
-  const screenshots = theme.screenshots ?? [];
+  const { hero: heroShots, gallery } = getProjectMedia(theme);
+  const hasHeroShots = heroShots.length > 0;
 
   const heroImage = theme.preview
     ? theme.preview
@@ -139,6 +141,10 @@ export default async function ProjectPage({ params }: PageProps) {
           title={item.title}
           description={item.description}
           logo={theme.logo ? { src: theme.logo, alt: theme.logoAlt ?? item.title } : undefined}
+          media={hasHeroShots ? <ProjectMedia screenshots={heroShots} /> : undefined}
+          badges={
+            <PlatformBadges platforms={platforms} className={hasHeroShots ? undefined : 'mt-6'} />
+          }
           actions={
             links.length > 0
               ? links.map((link, index) => (
@@ -155,14 +161,17 @@ export default async function ProjectPage({ params }: PageProps) {
               : undefined
           }
         >
-          <PlatformBadges platforms={platforms} className="mt-6" />
           {item.androidComingSoon && !item.googlePlayUrl && !hasAndroid && (
             <p className="mt-4 text-sm text-[#d2c8d2]">Android · Binnenkort in Google Play</p>
           )}
         </DetailHeader>
 
-        {screenshots.length > 0 ? (
-          <ProjectScreenshots title={stegaClean(item.title)} screenshots={screenshots} />
+        {hasHeroShots || gallery.length > 0 ? (
+          <ProjectScreenshots
+            title={stegaClean(item.title)}
+            screenshots={gallery}
+            heading={hasHeroShots ? 'Meer screenshots' : 'Screenshots'}
+          />
         ) : (
           heroImage && (
             <div className="bk-container pb-12 md:pb-16">

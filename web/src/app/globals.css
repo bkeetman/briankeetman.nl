@@ -655,3 +655,209 @@
     }
   }
 }
+
+/*
+ * Detail header with the opt-in media slot (/projects/[slug] and
+ * /portfolio/[slug] with a case image). Narrow: identity, media, copy.
+ * Wide: identity and copy on one axis (42%), media beside them (52%).
+ */
+@layer components {
+  .bk-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+  }
+  .bk-detail-identity,
+  .bk-detail-copy,
+  .bk-detail-media {
+    min-width: 0;
+  }
+  .bk-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+  .bk-detail-logo {
+    width: 58px;
+    height: 58px;
+    flex: none;
+    border: 1px solid #fdf2ff22;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+  .bk-detail-badges .bk-platforms {
+    gap: 8px 14px;
+  }
+  .bk-detail-title {
+    margin-top: 18px;
+    /* Names like OddFellows.app must not break mid-word. */
+    hyphens: manual;
+  }
+  .bk-detail-media {
+    margin-block: 20px 24px;
+  }
+  .bk-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 24px;
+  }
+
+  /* Accent mat; the theme accent only lives behind the screenshots. */
+  .bk-media-mat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5%;
+    margin: 0;
+    padding: 5% 4%;
+    list-style: none;
+    border: 1px solid #ffffff22;
+    border-radius: 26px;
+    background:
+      radial-gradient(
+        ellipse at 82% 86%,
+        color-mix(in srgb, var(--accent, #d5147b) 22%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 14% 10%,
+        color-mix(in srgb, var(--accent, #d5147b) 34%, transparent),
+        transparent 64%
+      ),
+      #221c26;
+  }
+  .bk-media-shot {
+    position: relative;
+    flex: none;
+    min-width: 0;
+  }
+  .bk-media-shot--phone {
+    width: 36%;
+    max-width: 240px;
+    border-radius: 9% / 4.2%;
+  }
+  .bk-media-shot--phone:first-child:not(:last-child) {
+    margin-bottom: 6%;
+  }
+  .bk-media-shot--phone:last-child:not(:first-child) {
+    margin-top: 6%;
+  }
+  .bk-media-shot--wide {
+    width: 100%;
+    border-radius: 12px;
+  }
+  .bk-media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    box-shadow: 0 16px 30px #08041266;
+    background: color-mix(in srgb, var(--accent, #d5147b) 14%, #1a1919);
+  }
+  .bk-media-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: inherit;
+    outline: 1px solid #ffffff3d;
+    outline-offset: -1px;
+  }
+  /* Shown in the reserved box when an image fails to load. */
+  .bk-media-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 12%;
+    border: 1px dashed #fdf2ff55;
+    border-radius: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    color: #e0dbe1;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .bk-shot-media:focus-visible {
+    outline-offset: -4px;
+  }
+
+  @media (min-width: 981px) {
+    .bk-detail {
+      grid-template-columns: minmax(0, 42%) minmax(0, 52%);
+      grid-template-rows: auto auto;
+      column-gap: 6%;
+      align-items: center;
+      margin-top: 36px;
+    }
+    .bk-detail-identity {
+      grid-area: 1 / 1;
+      align-self: end;
+    }
+    .bk-detail-copy {
+      grid-area: 2 / 1;
+      align-self: start;
+      padding-top: 20px;
+    }
+    .bk-detail-media {
+      grid-area: 1 / 2 / 3 / 3;
+      margin: 0;
+    }
+    .bk-detail-title {
+      margin-top: 24px;
+      /* Fits the 42% copy column without breaking the longest app name. */
+      font-size: clamp(48px, 5.6vw, 100px);
+    }
+    .bk-detail-actions {
+      margin-top: 28px;
+    }
+  }
+  @media (max-width: 980px) {
+    .bk-media-mat {
+      padding: 14px;
+    }
+    .bk-media-shot--phone {
+      max-width: 145px;
+    }
+    .bk-media-shot--phone:first-child:not(:last-child) {
+      margin-bottom: 14px;
+    }
+    .bk-media-shot--phone:last-child:not(:first-child) {
+      margin-top: 14px;
+    }
+  }
+  @media (max-width: 740px) {
+    .bk-detail-meta {
+      gap: 10px;
+    }
+    .bk-detail-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+    .bk-detail-badges {
+      margin-left: auto;
+    }
+    .bk-detail-title {
+      margin-top: 12px;
+    }
+    .bk-media-mat {
+      padding: 10px;
+      border-radius: 18px;
+    }
+    .bk-media-shot--phone {
+      width: 31.5%;
+    }
+    .bk-media-fallback {
+      padding: 8%;
+      font-size: 11px;
+    }
+    .bk-detail-media {
+      margin-block: 14px 18px;
+    }
+  }
+}
