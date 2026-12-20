@@ -57,3 +57,28 @@ test('fallback text contains decoded JSX entities, never literal entity syntax',
  const defaults=JSON.parse(readFileSync(new URL('../web/src/sanity/template-defaults.json',import.meta.url)));
  for(const document of Object.values(defaults))for(const value of Object.values(document.copy))assert.ok(!/&(apos|nbsp|amp);/.test(value));
 });
+test('shared navigation retains released destinations without exposing Blog', async () => {
+ const React = require('react');
+ const {renderToStaticMarkup} = require('react-dom/server');
+ const defaults = JSON.parse(readFileSync(new URL('../web/src/sanity/template-defaults.json', import.meta.url)));
+ const imports = {
+  '@/sanity/lib/templates': {
+   getTemplateCopy: async () => ({...defaults.siteSettings.copy, nav0: 'CMS service label'}),
+   getTemplateImages: async () => ({}),
+  },
+  'next/image': ({alt}) => React.createElement('img', {alt}),
+  'next/link': ({children, ...props}) => React.createElement('a', props, children),
+  '@/components/home/arrow': {Arrow: () => null},
+  '../../../public/logo-briankeetman-nl.svg': '/logo.svg',
+  './site-chrome.css': {},
+ };
+ const header = load('web/src/components/site/site-header.tsx', imports);
+ assert.equal(JSON.stringify(header.navLinks.map(link => link.href)), JSON.stringify(['/#diensten', '/#werk', '/#producten', '/#over']));
+ const html = renderToStaticMarkup(await header.SiteHeader());
+ assert.ok(html.includes('CMS service label'));
+ assert.ok(html.includes('href="#main"'));
+ assert.ok(html.includes('href="/#contact"'));
+ assert.ok(!html.includes('href="/blog'));
+ const footer = load('web/src/components/site/site-footer.tsx', imports);
+ assert.ok(!renderToStaticMarkup(await footer.SiteFooter()).includes('href="/blog'));
+});

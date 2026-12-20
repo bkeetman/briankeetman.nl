@@ -34,3 +34,9 @@ Run `node scripts/content-migration.mjs` (equivalent to `--dry-run`). Every othe
 ## Known incomplete coverage
 
 Curated card destinations remain in code alongside the verified platform/store conditions. App cards reference existing projects for their destinations through `homePage.appProjects`; their curated teaser/title copy remains in the singleton. Client cards still need references to existing portfolio documents where matching entries exist. These must be resolved before claiming issue #15 fully complete. Singleton image slots currently support replacement but use template-specific decorative alt text; project screenshots support editable captions/alt. Add authenticated draft planning before any live cutover.
+
+## Production client-reference audit (continuation)
+
+Read-only production query on 2026-12-20 returned exactly two published portfolio entries: Farmtrade (`48f6c2d9-1a2e-4a2e-b8de-66751e5a4ab5`, website `https://farmtrade.app`) and Test (`74b47dab-5225-48c5-8971-873463a56325`, no website). Neither title nor website exactly matches Camping Fiederels, Made by My Brother, Level Developments or De Verkleedkist. No client references were added, no documents were invented and no CMS data was written. These four cards retain their documented released fallback until Brian supplies matching existing documents or authorizes creation in a separate task.
+
+Brian withdrew the Blog navigation request before implementation. Shared header/footer/homepage expose no new `/blog` link. The existing blog index-to-article links, article back link, sitemap entries and Studio presentation links remain identical to main `490d630c`; routes, post schema and published content are untouched.
