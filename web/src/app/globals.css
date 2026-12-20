@@ -358,6 +358,23 @@
     }
   }
 
+  @media (1100px < width < 1440px) {
+    .bk-hero--blog {
+      --bk-hero-image-position: 0% 0%;
+    }
+    /* The photo is already full width here, so zoom from the top left to keep
+       both faces right of the one-line title. */
+    .bk-hero--blog .bk-hero-media img {
+      transform: scale(var(--bk-blog-zoom, 1.12));
+      transform-origin: 0 0;
+    }
+    .bk-hero--blog .bk-hero-media::after {
+      background:
+        linear-gradient(0deg, #1a1919, transparent 28%),
+        linear-gradient(90deg, rgba(24, 18, 17, 0.9), rgba(29, 20, 17, 0.74) 44%, rgba(29, 20, 17, 0.62) 65%, transparent 80%);
+    }
+  }
+
   /* Media frame for detail pages (screenshots, app shots, post images). */
   .bk-frame {
     position: relative;

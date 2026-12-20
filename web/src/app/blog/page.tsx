@@ -29,9 +29,10 @@ export default async function BlogIndex() {
   return (
     <PageShell>
       <PageHero
-        image="/background.webp"
-        imageAlt="Brian Keetman"
-        imagePosition="50% 30%"
+        image="/home/sunset.jpg"
+        imageAlt=""
+        imagePosition="85% 0%"
+        className="bk-hero--blog"
         tag="Blog"
         title={
           <>
