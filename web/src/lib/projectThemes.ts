@@ -10,6 +10,16 @@ export type ProjectTheme = {
   preview?: string;
   /** Real screenshots from the project repo or site, shown as cards. */
   screenshots?: ProjectScreenshot[];
+  /**
+   * Screenshot srcs (from `screenshots`) shown beside the title on the
+   * detail page, in order. Promoted shots are left out of the gallery below.
+   */
+  hero?: string[];
+  /**
+   * Screenshot src for the /projects card when there is no `preview` and no
+   * Sanity mainImage. Shown whole (contain), so no controls are cut off.
+   */
+  thumbnail?: string;
 };
 
 export type ProjectScreenshot = {
@@ -46,6 +56,8 @@ const themes: Record<string, ProjectTheme> = {
         device: 'Mobiel',
       },
     ],
+    hero: ['/projects/oddfellows-app-start.jpg', '/projects/oddfellows-app-agenda.jpg'],
+    thumbnail: '/projects/oddfellows-app-agenda.jpg',
   },
   dingetje: {
     accent: '#7c3aed',
@@ -79,6 +91,7 @@ const themes: Record<string, ProjectTheme> = {
         device: 'Mobiel',
       },
     ],
+    hero: ['/projects/dingetje-app-maken.jpg', '/projects/dingetje-app-uitnodiging.jpg'],
   },
   folio: {
     accent: '#ea580c',
@@ -104,6 +117,8 @@ const themes: Record<string, ProjectTheme> = {
         device: 'Desktop',
       },
     ],
+    hero: ['/projects/folio-screenshot-dark.png'],
+    thumbnail: '/projects/folio-screenshot-dark.png',
   },
   sitehome: {
     accent: '#fafafa',
@@ -130,6 +145,7 @@ const themes: Record<string, ProjectTheme> = {
         device: 'Mobiel',
       },
     ],
+    hero: ['/projects/sitehome-app-content.webp', '/projects/sitehome-app-editor.webp'],
   },
 };
 
@@ -143,4 +159,24 @@ const fallback: ProjectTheme = {
 
 export function getProjectTheme(slug: string): ProjectTheme {
   return themes[slug] ?? fallback;
+}
+
+/**
+ * Splits a theme's screenshots into the shots promoted to the detail header
+ * and the rest for the gallery. Deduplicated by src, so no shot shows twice.
+ */
+export function getProjectMedia(theme: ProjectTheme): {
+  hero: ProjectScreenshot[];
+  gallery: ProjectScreenshot[];
+} {
+  const unique = new Map<string, ProjectScreenshot>();
+  for (const shot of theme.screenshots ?? []) {
+    if (!unique.has(shot.src)) unique.set(shot.src, shot);
+  }
+  const hero = [...new Set(theme.hero ?? [])]
+    .map((src) => unique.get(src))
+    .filter((shot): shot is ProjectScreenshot => Boolean(shot));
+  const promoted = new Set(hero.map((shot) => shot.src));
+  const gallery = [...unique.values()].filter((shot) => !promoted.has(shot.src));
+  return { hero, gallery };
 }

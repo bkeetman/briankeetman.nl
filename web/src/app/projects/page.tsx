@@ -63,7 +63,9 @@ export default async function ProjectsIndex() {
                 ? theme.preview
                 : item.mainImage
                 ? urlFor(item.mainImage).width(1200).height(750).fit('crop').url()
-                : null;
+                : theme.thumbnail ?? null;
+              // A UI screenshot fallback is shown whole on an accent mat.
+              const isThumbnail = !theme.preview && !item.mainImage && Boolean(theme.thumbnail);
 
               return (
                 <ShowcaseCard
@@ -76,6 +78,7 @@ export default async function ProjectsIndex() {
                   technologies={item.technologies}
                   website={item.website}
                   image={image}
+                  imageFit={isThumbnail ? 'contain' : 'cover'}
                   blurDataURL={
                     theme.preview ? undefined : item.mainImage?.asset?.metadata?.lqip
                   }

@@ -95,21 +95,21 @@ export default async function PortfolioItemPage({ params }: PageProps) {
               </a>
             ) : undefined
           }
+          media={
+            heroImage ? (
+              // The case image sits once, beside the copy (below it on narrow screens).
+              <div className="bk-frame aspect-[4/3] sm:aspect-[16/10]">
+                <ShowcaseHero
+                  image={heroImage}
+                  alt={item.mainImage?.alt || item.title}
+                  blurDataURL={heroLqip}
+                  width={heroSize?.width}
+                  height={heroSize?.height}
+                />
+              </div>
+            ) : undefined
+          }
         />
-
-        {heroImage && (
-          <div className="bk-container">
-            <div className="bk-frame aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2/1]">
-              <ShowcaseHero
-                image={heroImage}
-                alt={item.mainImage?.alt || item.title}
-                blurDataURL={heroLqip}
-                width={heroSize?.width}
-                height={heroSize?.height}
-              />
-            </div>
-          </div>
-        )}
 
         <div className="bk-container bk-section">
           <div className={`mx-auto max-w-3xl ${articleProse}`}>
