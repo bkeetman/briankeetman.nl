@@ -75,7 +75,17 @@
       "Contact_te_groot": "Je bericht is te groot.",
       "Contact_te_veel_pogingen": "Je hebt te vaak geprobeerd. Probeer het over 10 minuten opnieuw.",
       "Contact_niet_beschikbaar": "Versturen lukt nu niet. Mail naar info@briankeetman.nl.",
-      "Contact_verzending_mislukt": "Versturen lukt nu niet. Mail naar info@briankeetman.nl."
+      "Contact_verzending_mislukt": "Versturen lukt nu niet. Mail naar info@briankeetman.nl.",
+      "Contact_bevestiging_titel": "Je bericht is verstuurd",
+      "Contact_bevestiging_opnieuw": "Nog een bericht sturen",
+      "Contact_naam_voorbeeld": "Bijv. Sam",
+      "Contact_email_voorbeeld": "sam@voorbeeld.nl",
+      "Contact_bericht_voorbeeld": "Waar kan ik mee helpen?",
+      "Contact_naam_verplicht": "Vul je naam in.",
+      "Contact_email_verplicht": "Vul je e-mailadres in.",
+      "Contact_email_ongeldig": "Vul een geldig e-mailadres in, zoals sam@voorbeeld.nl.",
+      "Contact_bericht_verplicht": "Schrijf een bericht.",
+      "Contact_controleer_velden": "Controleer de gemarkeerde velden."
     },
     "images": {
       "sunset": "/home/sunset.jpg",
