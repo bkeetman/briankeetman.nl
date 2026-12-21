@@ -46,7 +46,7 @@ export function ContactForm({ copy, mailText }: { copy: Record<string, string>; 
   const fitMessage = (field: HTMLTextAreaElement) => {
     if (!CSS.supports('field-sizing', 'content')) {
       field.style.height = 'auto';
-      field.style.height = `${Math.min(field.scrollHeight + 2, getComputedStyle(field.parentElement!).display === 'block' ? 194 : 218)}px`;
+      field.style.height = `${Math.min(field.scrollHeight + 2, 220)}px`;
     }
   };
   const [sending, setSending] = useState(false);

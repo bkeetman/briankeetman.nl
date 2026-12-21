@@ -620,27 +620,27 @@
       },
       {
         "key": "Contact_naam_voorbeeld",
-        "title": "Contactformulier: naam voorbeeld",
+        "title": "Contactformulier · tijdelijke tekst voor naam",
         "section": "contact",
         "type": "string",
         "max": 300,
-        "description": "Contactformulier: naam voorbeeld in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+        "description": "Contactformulier · tijdelijke tekst voor naam in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_email_voorbeeld",
-        "title": "Contactformulier: email voorbeeld",
+        "title": "Contactformulier · tijdelijke tekst voor e-mailadres",
         "section": "contact",
         "type": "string",
         "max": 300,
-        "description": "Contactformulier: email voorbeeld in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+        "description": "Contactformulier · tijdelijke tekst voor e-mailadres in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_bericht_voorbeeld",
-        "title": "Contactformulier: bericht voorbeeld",
+        "title": "Contactformulier · tijdelijke tekst voor bericht",
         "section": "contact",
         "type": "string",
         "max": 300,
-        "description": "Contactformulier: bericht voorbeeld in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+        "description": "Contactformulier · tijdelijke tekst voor bericht in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_naam_verplicht",

@@ -1,0 +1,9 @@
+/* Layout only: component states share the homepage contact rules. */
+.bk-home.form-demo{min-height:0;background:transparent}
+.bk-home.form-demo::before{content:none}
+.form-demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+
+.bk-home.form-demo :is(#contact,.contact-style){padding:0}
+.bk-home.form-demo .contact-style > h3{margin:32px 0 12px}
+.bk-home.form-demo .contact-style .bk-copy{margin-top:24px}
+.bk-home.form-demo .form-demo-grid .bk-small{font:500 13px/20px var(--text);letter-spacing:normal;margin-bottom:12px}
