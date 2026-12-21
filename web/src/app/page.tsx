@@ -154,10 +154,14 @@ export default async function Home() {
         </section>
 
         <section id="contact">
-          <div className="tag">{copy.Contact_b37456}</div>
-          <h2>{copy.Even_sparren_79e493}</h2>
-          <p>{copy.Stuur_me_gerust_een_paar_regels_over_je_idee_of__8c97fb}</p>
+          <div className="contact-wrap">
+          <header className="contact-heading">
+            <div className="tag">{copy.Contact_b37456}</div>
+            <h2>{copy.Even_sparren_79e493}</h2>
+            <p>{copy.Stuur_me_gerust_een_paar_regels_over_je_idee_of__8c97fb}</p>
+          </header>
           <ContactForm mailText={copy.info_briankeetman_nl_ddc861} copy={Object.fromEntries(Object.entries(copy).filter(([key]) => key.startsWith('Contact_')))} />
+          </div>
         </section>
       </main>
 
