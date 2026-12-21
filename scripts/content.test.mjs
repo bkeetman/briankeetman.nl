@@ -162,3 +162,20 @@ test('client gallery renders only selected cards and supports zero or fewer than
  assert.equal((html.match(/<article/g)??[]).length,2);
  assert.equal(renderToStaticMarkup(React.createElement(WorkGallery,{clientCases:[],copy})), '');
 });
+
+test('contact email escapes HTML, encodes reply links and preserves a plain-text alternative', () => {
+ const {renderContactEmail} = load('web/src/lib/contact-email.ts');
+ const result = renderContactEmail({name:'<script>"Eva"</script>\r\nBcc: x',email:'eva+test@example.com',topic:'Website & "app"',message:'<script>alert("x")</script>\nTweede regel & meer',receivedAt:new Date('2026-12-21T09:00:00Z')});
+ assert.ok(!result.html.includes('<script>'));
+ assert.ok(result.html.includes('&lt;script&gt;&quot;Eva&quot;&lt;/script&gt;'));
+ assert.ok(result.html.includes('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;<br>Tweede regel &amp; meer'));
+ assert.ok(result.html.includes('mailto:eva%2Btest%40example.com?subject=Re%3A%20Website%20%26%20%22app%22'));
+ assert.ok(result.html.includes('21 december 2026 om 10:00'));
+ assert.ok(result.text.includes('<script>alert("x")</script>\nTweede regel & meer'));
+ assert.ok(!/[\r\n]/.test(result.subject));
+ assert.ok(result.subject.startsWith('Nieuw bericht van '));
+ const emptyTopic = renderContactEmail({name:'Eva',email:'eva@example.com',topic:'',message:'Hoi',receivedAt:new Date('2026-06-21T09:00:00Z')});
+ assert.ok(emptyTopic.subject.endsWith('— Contactformulier'));
+ assert.ok(emptyTopic.html.includes('?subject=Re%3A%20Contactformulier'));
+ assert.ok(emptyTopic.html.includes('11:00'));
+});
