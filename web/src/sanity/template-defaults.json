@@ -70,7 +70,12 @@
       "Contact_bezig": "Bezig met versturen…",
       "Contact_fallback": "of mail naar",
       "Contact_bedankt": "Bedankt, ik neem snel contact op.",
-      "Contact_fout": "Versturen lukt nu niet. Mail naar info@briankeetman.nl."
+      "Contact_fout": "Versturen lukt nu niet. Mail naar info@briankeetman.nl.",
+      "Contact_ongeldige_invoer": "Vul je naam, een geldig e-mailadres en een bericht van maximaal 5000 tekens in.",
+      "Contact_te_groot": "Je bericht is te groot.",
+      "Contact_te_veel_pogingen": "Je hebt te vaak geprobeerd. Probeer het over 10 minuten opnieuw.",
+      "Contact_niet_beschikbaar": "Versturen lukt nu niet. Mail naar info@briankeetman.nl.",
+      "Contact_verzending_mislukt": "Versturen lukt nu niet. Mail naar info@briankeetman.nl."
     },
     "images": {
       "sunset": "/home/sunset.jpg",

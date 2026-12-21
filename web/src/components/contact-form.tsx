@@ -2,7 +2,30 @@
 
 import { useState, type FormEvent } from 'react';
 
-export function ContactForm({ copy }: { copy: Record<string, string> }) {
+const errorCopy: Record<string, { key: string; fallback: string }> = {
+  "invalid": {
+    "key": "Contact_ongeldige_invoer",
+    "fallback": "Vul je naam, een geldig e-mailadres en een bericht van maximaal 5000 tekens in."
+  },
+  "too_large": {
+    "key": "Contact_te_groot",
+    "fallback": "Je bericht is te groot."
+  },
+  "rate_limited": {
+    "key": "Contact_te_veel_pogingen",
+    "fallback": "Je hebt te vaak geprobeerd. Probeer het over 10 minuten opnieuw."
+  },
+  "unavailable": {
+    "key": "Contact_niet_beschikbaar",
+    "fallback": "Versturen lukt nu niet. Mail naar info@briankeetman.nl."
+  },
+  "delivery_failed": {
+    "key": "Contact_verzending_mislukt",
+    "fallback": "Versturen lukt nu niet. Mail naar info@briankeetman.nl."
+  }
+};
+
+export function ContactForm({ copy, mailText }: { copy: Record<string, string>; mailText: string }) {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState('');
   const [success, setSuccess] = useState(false);
@@ -19,7 +42,8 @@ export function ContactForm({ copy }: { copy: Record<string, string> }) {
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       const data = await response.json();
-      setStatus(response.ok ? copy.Contact_bedankt : data.message);
+      const error = typeof data.code === 'string' ? errorCopy[data.code] : undefined;
+      setStatus(response.ok ? copy.Contact_bedankt : error ? (copy[error.key] ?? error.fallback) : (copy.Contact_fout ?? errorCopy.unavailable.fallback));
       setSuccess(response.ok);
       if (response.ok) form.reset();
     } catch {
@@ -56,7 +80,7 @@ export function ContactForm({ copy }: { copy: Record<string, string> }) {
           {sending ? copy.Contact_bezig : copy.Contact_verstuur}
         </button>
         <p role="status" aria-live="polite" aria-atomic="true" data-success={success}>{status}</p>
-        <p className="contact-fallback">{copy.Contact_fallback} <a href="mailto:info@briankeetman.nl">{copy.info_briankeetman_nl_ddc861}</a></p>
+        <p className="contact-fallback">{copy.Contact_fallback} <a href="mailto:info@briankeetman.nl">{mailText}</a></p>
       </form>
     </div>
   );

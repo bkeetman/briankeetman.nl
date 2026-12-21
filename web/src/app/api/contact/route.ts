@@ -1,9 +1,11 @@
 const fallback = 'Versturen lukt nu niet. Mail naar info@briankeetman.nl.';
+// Cap memory at 10,000 IPs; new IPs receive 429 while the map is full.
 const attempts = new Map<string, { count: number; until: number }>();
 const limit = 16_384;
 
 export async function POST(request: Request) {
-  const reply = (status: number, message: string) => Response.json({ message }, { status });
+  const codes: Record<number, string> = { 400: 'invalid', 413: 'too_large', 429: 'rate_limited', 503: 'unavailable', 502: 'delivery_failed' };
+  const reply = (status: number, message: string) => Response.json({ message, ...(codes[status] ? { code: codes[status] } : {}) }, { status });
   // Bound memory use, and count unsuccessful attempts as well.
   const now = Date.now();
   attempts.forEach((value, key) => { if (value.until <= now) attempts.delete(key); });

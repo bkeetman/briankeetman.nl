@@ -561,6 +561,46 @@
         "type": "string",
         "max": 200,
         "description": "Contactformulier: foutmelding in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_ongeldige_invoer",
+        "title": "Contactformulier: foutmelding ongeldige invoer",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: foutmelding ongeldige invoer in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_te_groot",
+        "title": "Contactformulier: foutmelding te groot bericht",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: foutmelding te groot bericht in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_te_veel_pogingen",
+        "title": "Contactformulier: foutmelding te veel pogingen",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: foutmelding te veel pogingen in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_niet_beschikbaar",
+        "title": "Contactformulier: foutmelding formulier niet beschikbaar",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: foutmelding formulier niet beschikbaar in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_verzending_mislukt",
+        "title": "Contactformulier: foutmelding verzending mislukt",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: foutmelding verzending mislukt in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       }
     ],
     "images": [
