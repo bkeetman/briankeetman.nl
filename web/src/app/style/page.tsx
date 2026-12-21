@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import '../home.css';
+import './form-demo.css';
 
 import { Arrow } from '@/components/home/arrow';
 import { ShowcaseCard } from '@/components/showcase-card';
@@ -190,6 +192,29 @@ export default function StyleGuide() {
           <code className="font-mono text-[#ff88c8]">bk-link</code> voor tekstlinks. De pijl
           schuift bij hover 2px naar rechtsboven.
         </p>
+      </Section>
+
+      <Section id="formulier" tag="Interactie" title="Formulier">
+        <p className="bk-copy mb-8">Velden: Inter 16/22px, 1px rand #838383, hoeken 2px. De vulling combineert #211f22 met zachte fuchsia (#c42f7a16) en teal (#12a8a811) radialen. Focus: 2px #fa5ba9 rondom, offset −2px. Fouten: rand #ff929b en tekst #ffb3bb.</p>
+        <div className="bk-home form-demo"><div className="contact-style">
+          <div className="form-demo-grid">
+            {['rest', 'hover', 'focus', 'error', 'disabled'].map(state => (
+              <div key={state} className="space-y-3 min-w-0">
+                <h3 className="bk-small">{({rest: 'Rust', hover: 'Hover', focus: 'Focus', error: 'Fout', disabled: 'Uitgeschakeld'})[state]}</h3>
+                <div className="contact-field"><label htmlFor={`demo-name-${state}`}><span>Naam</span><input id={`demo-name-${state}`} placeholder="Je naam *" data-demo-state={state} aria-invalid={state === 'error'} aria-describedby={state === 'error' ? 'demo-name-error' : undefined} disabled={state === 'disabled'} /></label>{state === 'error' && <small id="demo-name-error">Vul je naam in.</small>}</div>
+                <div className="contact-field"><label htmlFor={`demo-message-${state}`}><span>Bericht</span><textarea id={`demo-message-${state}`} rows={2} placeholder="Je bericht *" data-demo-state={state} aria-invalid={state === 'error'} aria-describedby={state === 'error' ? 'demo-message-error' : undefined} disabled={state === 'disabled'} /></label>{state === 'error' && <small id="demo-message-error">Schrijf een bericht.</small>}</div>
+              </div>
+            ))}
+          </div>
+          <h3 className="bk-small mt-8 mb-3">Onderwerp · rust, geselecteerd, focus</h3>
+          <div className="contact-options"><button type="button" aria-pressed={false}><span>Website</span></button><button type="button" aria-pressed={true}><span>App</span></button><button type="button" aria-pressed={false} data-demo-state="focus"><span>Advies</span></button><button type="button" aria-pressed={false}><span>Anders</span></button></div>
+          <h3 className="bk-small mt-8 mb-3">Formulierknop</h3>
+          <div className="form-demo-grid">
+            {['rest', 'hover', 'pressed', 'focus', 'disabled'].map(state => <div key={state}><p className="bk-small mb-3">{({rest:'Rust',hover:'Hover',pressed:'Ingedrukt',focus:'Focus',disabled:'Bezig / uitgeschakeld'})[state]}</p><button className="button" type="button" disabled={state === 'disabled'} data-demo-state={state}>{state === 'disabled' ? 'Bezig…' : 'Verstuur bericht'}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" /></svg></button></div>)}
+          </div>
+          <p className="bk-copy mt-6">Formulierknop: verloop 112° van #c42f7a naar #ad185e, hoeken 2px. Pijl met 1px scheidingslijn. Focusring #ffbadd, 2px met 3px afstand. Chips: rand #918b93, geselecteerd #492c3b met #ff93c4 rand en onderstreping. Mobiele aanraakdoelen minimaal 44px.</p>
+          <div className="contact-confirm mt-8"><h3><svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26"><path d="M5 13l5 5L21 7" pathLength="1" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>Je bericht is verstuurd</h3><p>Bedankt, ik neem snel contact op.</p><button className="contact-again" type="button">Nog een bericht sturen</button></div>
+        </div></div>
       </Section>
 
       <Section id="kaarten" tag="Componenten" title="Kaarten">
