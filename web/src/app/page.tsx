@@ -1,5 +1,6 @@
 import { getTemplateCopy, getTemplateImages } from '@/sanity/lib/templates';
 import Image from 'next/image';
+import { ContactForm } from '@/components/contact-form';
 
 import { Arrow } from '@/components/home/arrow';
 import { getHomeCards } from '@/components/home/home-data';
@@ -156,9 +157,7 @@ export default async function Home() {
           <div className="tag">{copy.Contact_b37456}</div>
           <h2>{copy.Even_sparren_79e493}</h2>
           <p>{copy.Stuur_me_gerust_een_paar_regels_over_je_idee_of__8c97fb}</p>
-          <a className="button" href={MAIL}>
-            {copy.info_briankeetman_nl_ddc861}<Arrow />
-          </a>
+          <ContactForm copy={copy} />
         </section>
       </main>
 

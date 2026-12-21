@@ -489,6 +489,78 @@
         "type": "string",
         "max": 120,
         "description": "Galerij: keuzelijst in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_naam",
+        "title": "Naam *",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
+      },
+      {
+        "key": "Contact_email",
+        "title": "E-mailadres *",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
+      },
+      {
+        "key": "Contact_onderwerp",
+        "title": "Onderwerp (optioneel)",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
+      },
+      {
+        "key": "Contact_bericht",
+        "title": "Bericht *",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
+      },
+      {
+        "key": "Contact_verstuur",
+        "title": "Verstuur bericht",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
+      },
+      {
+        "key": "Contact_bezig",
+        "title": "Bezig met versturen…",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
+      },
+      {
+        "key": "Contact_fallback",
+        "title": "of mail naar",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
+      },
+      {
+        "key": "Contact_bedankt",
+        "title": "Bedankt, ik neem snel contact op.",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
+      },
+      {
+        "key": "Contact_fout",
+        "title": "Versturen lukt nu niet. Mail naar info@briankeetman.nl.",
+        "section": "contact",
+        "type": "string",
+        "max": 200,
+        "description": "Tekst voor het contactformulier."
       }
     ],
     "images": [
