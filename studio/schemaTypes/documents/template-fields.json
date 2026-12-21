@@ -492,75 +492,75 @@
       },
       {
         "key": "Contact_naam",
-        "title": "Naam *",
+        "title": "Contactformulier: label naam",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: label naam in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_email",
-        "title": "E-mailadres *",
+        "title": "Contactformulier: label e-mailadres",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: label e-mailadres in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_onderwerp",
-        "title": "Onderwerp (optioneel)",
+        "title": "Contactformulier: label onderwerp",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: label onderwerp in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_bericht",
-        "title": "Bericht *",
+        "title": "Contactformulier: label bericht",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: label bericht in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_verstuur",
-        "title": "Verstuur bericht",
+        "title": "Contactformulier: verzendknop",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: verzendknop in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_bezig",
-        "title": "Bezig met versturen…",
+        "title": "Contactformulier: verzendstatus",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: verzendstatus in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_fallback",
-        "title": "of mail naar",
+        "title": "Contactformulier: alternatief e-mailadres",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: alternatief e-mailadres in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_bedankt",
-        "title": "Bedankt, ik neem snel contact op.",
+        "title": "Contactformulier: bedankmelding",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: bedankmelding in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       },
       {
         "key": "Contact_fout",
-        "title": "Versturen lukt nu niet. Mail naar info@briankeetman.nl.",
+        "title": "Contactformulier: foutmelding",
         "section": "contact",
         "type": "string",
         "max": 200,
-        "description": "Tekst voor het contactformulier."
+        "description": "Contactformulier: foutmelding in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       }
     ],
     "images": [

@@ -45,6 +45,7 @@ test('preview fixture: changed CMS text renders in the real homepage template',a
  const stub=()=>null;
  const Home=load('web/src/app/page.tsx',{
  '@/sanity/lib/templates':{getTemplateCopy:async()=>({...defaults.homePage.copy,[key]:'Preview fixture: edited in CMS'}),getTemplateImages:async()=>({})},
+ '@/components/contact-form':{ContactForm:stub},'@/components/social-icon':{SocialIcon:stub},
  '@/components/home/arrow':{Arrow:stub},'@/components/home/home-data':{getHomeCards:async()=>({ownApps:[],clientCases:[]})},
  '@/components/platform-badges':{PlatformBadges:stub},'@/components/home/work-gallery':{WorkGallery:stub},
  '@/components/site/site-footer':{LINKEDIN:'https://example.com',SiteFooter:stub},'@/components/site/site-header':{SiteHeader:stub},
@@ -69,6 +70,7 @@ test('shared navigation retains released destinations without exposing Blog', as
   'next/image': ({alt}) => React.createElement('img', {alt}),
   'next/link': ({children, ...props}) => React.createElement('a', props, children),
   '@/components/home/arrow': {Arrow: () => null},
+  '@/components/social-icon': {SocialIcon: () => null},
   '../../../public/logo-briankeetman-nl.svg': '/logo.svg',
   './site-chrome.css': {},
  };

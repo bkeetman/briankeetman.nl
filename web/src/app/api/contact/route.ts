@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   const message = field('message');
   if (!name || name.length > 100 || !email || email.length > 254 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 5000 ||
-      topic.length > 100 || /[\r\n\x00-\x1f\x7f]/.test(name + email + topic) ||
+      !['', 'Website', 'App', 'Advies', 'Anders'].includes(topic) || /[\r\n\x00-\x1f\x7f]/.test(name + email + topic) ||
       (body.topic !== undefined && typeof body.topic !== 'string')) {
     return reply(400, 'Vul je naam, een geldig e-mailadres en een bericht van maximaal 5000 tekens in.');
   }

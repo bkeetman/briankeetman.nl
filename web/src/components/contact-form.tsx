@@ -40,7 +40,10 @@ export function ContactForm({ copy }: { copy: Record<string, string> }) {
           </label>
         </div>
         <label htmlFor="contact-topic">{copy.Contact_onderwerp}
-          <input id="contact-topic" name="topic" maxLength={100}  />
+          <select id="contact-topic" name="topic" defaultValue="">
+            <option value="">Kies een onderwerp (optioneel)</option>
+            {['Website', 'App', 'Advies', 'Anders'].map(topic => <option key={topic} value={topic}>{topic}</option>)}
+          </select>
         </label>
         <label htmlFor="contact-message">{copy.Contact_bericht}
           <textarea id="contact-message" name="message" required maxLength={5000} rows={4}  />
@@ -53,7 +56,7 @@ export function ContactForm({ copy }: { copy: Record<string, string> }) {
           {sending ? copy.Contact_bezig : copy.Contact_verstuur}
         </button>
         <p role="status" aria-live="polite" aria-atomic="true" data-success={success}>{status}</p>
-        <p className="contact-fallback">{copy.Contact_fallback} <a href="mailto:info@briankeetman.nl">info@briankeetman.nl</a></p>
+        <p className="contact-fallback">{copy.Contact_fallback} <a href="mailto:info@briankeetman.nl">{copy.info_briankeetman_nl_ddc861}</a></p>
       </form>
     </div>
   );

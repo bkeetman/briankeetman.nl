@@ -932,13 +932,14 @@
   font-weight: 600;
 }
 .bk-home #contact input,
+.bk-home #contact select,
 .bk-home #contact textarea {
   display: block;
   width: 100%;
   min-width: 0;
   margin-top: 8px;
   padding: 14px 18px;
-  border: var(--line);
+  border: 1px solid #969096;
   border-radius: 16px;
   background: var(--ink);
   color: var(--light);
@@ -950,7 +951,6 @@
 .bk-home #contact button:disabled { opacity: .6; cursor: wait; }
 .bk-home #contact [role='status'] { margin: 0; color: #ffbadd; }
 .bk-home #contact [role='status'][data-success='true'] { color: var(--light); }
-.bk-home #contact [role='status']:empty { display: none; }
 .bk-home #contact .contact-fallback { margin: 0; font-size: 16px; }
 .bk-home #contact .contact-fallback a {
   display: inline;
