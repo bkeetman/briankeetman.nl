@@ -1,3 +1,5 @@
+import { renderContactEmail } from '@/lib/contact-email';
+
 const fallback = 'Versturen lukt nu niet. Mail naar info@briankeetman.nl.';
 // Cap memory at 10,000 IPs; new IPs receive 429 while the map is full.
 const attempts = new Map<string, { count: number; until: number }>();
@@ -58,9 +60,8 @@ export async function POST(request: Request) {
     return reply(503, fallback);
   }
   const payload = {
-    from: 'contact@send.briankeetman.nl', to: ['info@briankeetman.nl'], reply_to: [email],
-    subject: `Contactformulier: ${topic || name}`,
-    text: `Naam: ${name}\nE-mail: ${email}\nOnderwerp: ${topic || 'Geen onderwerp'}\n\n${message}`,
+    from: 'Brian Keetman Website <contact@send.briankeetman.nl>', to: ['info@briankeetman.nl'], reply_to: [email],
+    ...renderContactEmail({ name, email, topic, message, receivedAt: new Date() }),
   };
   // Local smoke tests only: never send mail or log visitor content.
   if (process.env.NODE_ENV === 'development' && process.env.CONTACT_EMAIL_MOCK === '1') {
