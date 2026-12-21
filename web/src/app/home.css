@@ -911,3 +911,54 @@
     visibility: hidden;
   }
 }
+
+/* The homepage contact form shares the section's type, panel and buttons. */
+.bk-home #contact .contact-form {
+  max-width: 760px;
+  margin-top: 40px;
+}
+.bk-home #contact form {
+  display: grid;
+  gap: 24px;
+}
+.bk-home #contact .contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.bk-home #contact label {
+  display: block;
+  min-width: 0;
+  font-weight: 600;
+}
+.bk-home #contact input,
+.bk-home #contact select,
+.bk-home #contact textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+  padding: 14px 18px;
+  border: 1px solid #969096;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--light);
+  font: inherit;
+  font-weight: 400;
+}
+.bk-home #contact textarea { resize: vertical; }
+.bk-home #contact button { justify-self: start; }
+.bk-home #contact button:disabled { opacity: .6; cursor: wait; }
+.bk-home #contact [role='status'] { margin: 0; color: #ffbadd; }
+.bk-home #contact [role='status'][data-success='true'] { color: var(--light); }
+.bk-home #contact .contact-fallback { margin: 0; font-size: 16px; }
+.bk-home #contact .contact-fallback a {
+  display: inline;
+  margin: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .bk-home #contact .contact-fields { grid-template-columns: 1fr; }
+}

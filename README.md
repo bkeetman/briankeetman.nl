@@ -68,3 +68,33 @@ Add a webhook in Sanity to purge the Next.js cache after publishing:
 ## License
 
 Private project - All rights reserved.
+
+## Contactformulier
+
+De homepage verstuurt via `POST /api/contact` en de Resend REST API. Zet
+`RESEND_API_KEY` in Vercel (Brian) of lokaal in `web/.env.local`; zie
+`web/.env.example`. Verifieer `send.briankeetman.nl` in Resend voordat je live
+verstuurt. Afzender: `contact@send.briankeetman.nl`, ontvanger:
+`info@briankeetman.nl`, Reply-To: het e-mailadres van de bezoeker.
+Zonder sleutel verschijnt een foutmelding met het alternatieve e-mailadres.
+
+Spamcontrole: honeypot, maximaal 16 KiB request body, veldvalidatie en vijf
+pogingen per IP per tien minuten. De rate limit leeft alleen in het geheugen
+van elke serverinstantie en reset bij herstart; op serverless is deze dus geen
+gedeelde limiet. De proxy moet `x-forwarded-for` betrouwbaar overschrijven.
+
+Lokaal testen zonder echte mail: start vanuit `web/` met
+`RESEND_API_KEY=test CONTACT_EMAIL_MOCK=1 npm run dev -- --port 3100`.
+Deze mock werkt uitsluitend in development, retourneert succes en logt alleen
+het feit dat verzending is overgeslagen (geen berichtinhoud). Laat beide
+variabelen weg om de ontbrekende-sleutelmelding te testen.
+
+```sh
+curl -i http://localhost:3100/api/contact -H 'Content-Type: application/json' \
+  -d '{"name":"Test","email":"test@example.com","message":"Testbericht","topic":"Website"}'
+```
+
+Verwacht 200 in mockmodus of 503 zonder sleutel. Met `"website":"spam"`
+verwacht je 200 zonder verzending; een ongeldig e-mailadres of leeg bericht
+geeft 400. De zesde poging vanaf hetzelfde IP geeft 429. Herstart de server
+tussen testgroepen om de limiet te resetten.
