@@ -601,6 +601,86 @@
         "type": "string",
         "max": 300,
         "description": "Contactformulier: foutmelding verzending mislukt in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_bevestiging_titel",
+        "title": "Contactformulier: bevestiging titel",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: bevestiging titel in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_bevestiging_opnieuw",
+        "title": "Contactformulier: bevestiging opnieuw",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: bevestiging opnieuw in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_naam_voorbeeld",
+        "title": "Contactformulier: naam voorbeeld",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: naam voorbeeld in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_email_voorbeeld",
+        "title": "Contactformulier: email voorbeeld",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: email voorbeeld in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_bericht_voorbeeld",
+        "title": "Contactformulier: bericht voorbeeld",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: bericht voorbeeld in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_naam_verplicht",
+        "title": "Contactformulier: naam verplicht",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: naam verplicht in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_email_verplicht",
+        "title": "Contactformulier: email verplicht",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: email verplicht in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_email_ongeldig",
+        "title": "Contactformulier: email ongeldig",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: email ongeldig in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_bericht_verplicht",
+        "title": "Contactformulier: bericht verplicht",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: bericht verplicht in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
+      },
+      {
+        "key": "Contact_controleer_velden",
+        "title": "Contactformulier: controleer velden",
+        "section": "contact",
+        "type": "string",
+        "max": 300,
+        "description": "Contactformulier: controleer velden in de vaste sectie. Wissen gebruikt de oorspronkelijke tekst. Selecteer dit veld bij “Bewust lege teksten” om niets te tonen."
       }
     ],
     "images": [
