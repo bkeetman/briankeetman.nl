@@ -179,3 +179,52 @@ test('contact email escapes HTML, encodes reply links and preserves a plain-text
  assert.ok(emptyTopic.html.includes('?subject=Re%3A%20Contactformulier'));
  assert.ok(emptyTopic.html.includes('11:00'));
 });
+
+// The import tool copies these sources into Sanity, so they must equal what the site renders without CMS data.
+const json = (path) => JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+const source = (path) => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const plain = (value) => JSON.parse(JSON.stringify(value));
+function homeData() {
+ const path = 'web/src/components/home/home-data.ts';
+ const images = [...source(path).matchAll(/from '(\.\.\/\.\.\/\.\.\/public(\/[^']+))'/g)].map(([,id,file])=>[id,file]);
+ return load(path,{...Object.fromEntries(images),'@/sanity/lib/image':{},'@/lib/home-content':{},'@/sanity/lib/live':{},'@/sanity/lib/templates':{},'@/lib/projectPlatforms':{getProjectPlatforms:()=>[]}});
+}
+test('import source: project media equals the released project themes', () => {
+ const seeds = json('scripts/project-media-seed.json');
+ const themes = source('web/src/lib/projectThemes.ts').split('const themes')[1].split('const fallback')[0];
+ assert.deepEqual([...themes.matchAll(/^  (\w+): \{$/gm)].map(match=>match[1]).sort(),Object.keys(seeds).sort());
+ for (const [slug,seed] of Object.entries(seeds)) {
+  const theme = media.getProjectTheme(slug);
+  for (const key of ['logo','logoAlt','preview','thumbnail']) assert.equal(seed[key],theme[key],`${slug}.${key}`);
+  assert.deepEqual(seed.screenshots.map(({hero,...shot})=>shot),plain(theme.screenshots));
+  assert.deepEqual(seed.screenshots.filter(shot=>shot.hero).map(shot=>shot.src),plain(theme.hero));
+ }
+});
+test('import source: homepage cards equal the released cards and copy', () => {
+ const {clientCases,ownApps} = homeData();
+ const {copy,images} = json('web/src/sanity/template-defaults.json').homePage;
+ assert.deepEqual(json('scripts/client-cards-seed.json').map(({_key,_type,...card})=>card),plain(clientCases));
+ clientCases.forEach((card,index)=>assert.deepEqual([copy[`client${index}Title`],copy[`client${index}Description`],copy[`client${index}LinkLabel`]],[card.title,card.description,card.linkLabel]));
+ ownApps.forEach((app,index)=>assert.deepEqual([copy[`app${index}Title`],copy[`app${index}Description`],copy[`app${index}Status`]],[app.title,app.description,app.status]));
+ assert.deepEqual(['campingFiederels','madeByMyBrother','levelDevelopments','verkleedkist'].map(key=>images[key]),plain(clientCases.map(card=>card.image)));
+ assert.deepEqual(['oddfellowsIcon','sitehomeIcon','folioIcon','dingetjeIcon'].map(key=>images[key]),plain(ownApps.map(app=>app.icon)));
+ assert.ok(source('web/src/app/page.tsx').includes(`public${images.sunset}'`));
+});
+test('import source: services, logo and contact form fallbacks equal the template defaults', () => {
+ const defaults = json('web/src/sanity/template-defaults.json');
+ const services = source('web/src/app/diensten/page.tsx');
+ for (const [slot,path] of Object.entries(defaults.servicesPage.images)) assert.ok(new RegExp(`images\\.${slot}\\?\\.src \\?\\? ['"]${path}['"]`).test(services),slot);
+ for (const file of ['header','footer']) assert.ok(source(`web/src/components/site/site-${file}.tsx`).includes(`public${defaults.siteSettings.images.logo}'`));
+ const form = source('web/src/components/contact-form.tsx');
+ const errors = [...form.matchAll(/"key": "(\w+)",\s*"fallback": "([^"]+)"/g)];
+ assert.ok(errors.length >= 5);
+ for (const [,key,text] of errors) assert.equal(defaults.homePage.copy[key],text,key);
+ const used = {homePage:[source('web/src/app/page.tsx'),form],servicesPage:[services],siteSettings:['header','footer'].map(name=>source(`web/src/components/site/site-${name}.tsx`)).concat(source('web/src/components/site/contact-band.tsx'))};
+ for (const [id,files] of Object.entries(used)) for (const file of files) for (const [,key] of file.matchAll(/\bcopy\.(\w+)/g)) assert.ok(key in defaults[id].copy,`${id}.${key}`);
+});
+test('import source: every value fits the limits of its Studio field', () => {
+ const defaults = json('web/src/sanity/template-defaults.json');
+ for (const [id,definition] of Object.entries(json('studio/schemaTypes/documents/template-fields.json'))) {
+  for (const field of definition.fields) assert.ok(defaults[id].copy[field.key].length <= field.max,`${id}.${field.key}`);
+ }
+});

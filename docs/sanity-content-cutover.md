@@ -19,21 +19,127 @@ The released layout, component ordering, animation, platform verification and st
 
 Project media uses existing project IDs, never creates duplicate projects. Hero shots are excluded from the gallery and deduplicated by asset URL. Missing screenshot assets are omitted once the CMS collection exists, rather than replaced with old screenshots. Main images, blog rich text and portfolio rich text retain their existing schema. App store and Android guard logic is untouched.
 
-## Read-only migration evidence
+## Import tool
 
-Run `node scripts/content-migration.mjs` (equivalent to `--dry-run`). Every other argument is rejected. This stage deliberately contains no upload or mutation API. It reads only project `fzn0qzqj`, dataset `production`. It hashes local files with SHA-1, reuses existing asset hashes and deduplicates planned uploads. The JSON plan includes create/patch/skip/conflict counts and source paths. Existing non-null values, including arrays, empty strings and false, are never replaced. Conflicts are reported. Published documents with a visible draft are skipped as conflicts. Public unauthenticated reads cannot see private drafts: the future approved writer must recheck drafts with authenticated read access.
+`scripts/content-migration.mjs` plans and, only with `--apply`, writes. `scripts/content-apply.mjs` holds the write path, `scripts/sanity-http.mjs` all network access. The target is locked to project `fzn0qzqj`, dataset `production`; any other value in an argument or environment variable is refused.
 
-## Remaining cutover steps
+| Command | Effect |
+| --- | --- |
+| `node scripts/content-migration.mjs` | Dry-run (default, same as `--dry-run`). Prints per document what would change. Sends read requests only. |
+| `node scripts/content-migration.mjs --json` | The same plan as JSON. |
+| `node scripts/content-migration.mjs --apply` | Backup, uploads and one transaction. Needs the token. |
+| `--backup-dir=PATH` | Where backup and receipt go. Default `~/sanity-backups/briankeetman.nl`. A path inside a git repository is refused. |
 
-1. Review the plan and resolve each conflict. Review fixed-slot editor labels and fallback behavior with Brian.
-2. Deploy schema and Studio only after explicit authorization. Update webhook filtering to include the three singleton types; send `type` and `slug` as before. Asset replacement should trigger the owning document update; cache tags cover the named singleton and project documents.
-3. Implement and independently review the live runner (intentionally absent here). Before writing, export an authenticated backup of the affected published and draft documents. Re-read all target revisions and drafts. Upload each missing hash once; use actual returned asset IDs. Create singletons with `createIfNotExists`; patch only missing paths with revision guards and `setIfMissing`. Abort on changed revisions or drafts. Save a private receipt of uploaded asset IDs, exact inserted paths and resulting document revisions.
-4. Verify production desktop/mobile and edited-content preview before removing fallbacks. Remove template defaults, local card copy and media constants only when every required field is present and approved. Keep presentation tokens in `projectThemes.ts`.
-5. Rollback: restore only inserted paths using the receipt, with guards against the post-migration revisions. Delete newly created documents only if their revisions still match the receipt. Never overwrite subsequent editor changes. Delete uploaded assets only after a reference scan proves no document uses them. Keep backups and receipts outside git.
+Plan results per document:
+
+- `CREATE`: the singleton does not exist yet. Only `homePage`, `siteSettings` and `servicesPage` can be created. Projects and portfolio items are never created.
+- `PATCH`: missing fields (`+`) are filled in. A document can have kept fields (`=`) at the same time.
+- `UNCHANGED`: Sanity already holds the released content.
+- `CONFLICT`: nothing is written, because every difference is an existing value, or because the document is skipped (`!`): it has a draft or a copy in a content release, or there is not exactly one published project with that slug.
+
+Only an absent or null field counts as missing. `""`, `false`, `[]` and a replaced or emptied image are kept and reported. To import a kept field after all, clear it in the Studio, publish, and run again.
+
+Without a token the dry-run uses the public read, which cannot see drafts. With the token it can.
+
+## Cutover steps for Brian
+
+1. **Check the webhook.** In sanity.io/manage, open the project, then API, then Webhooks. The filter of the revalidation webhook must include `homePage`, `siteSettings`, `servicesPage` and `project`, and send `type` and `slug`, with the secret in the `x-sanity-secret` header. The README still describes an older setup with only `post` and `portfolio` and the secret in the body. Pages are cached until this webhook fires, so without it the import stays invisible on the site.
+2. **Create the token.** In sanity.io/manage, open project `fzn0qzqj`, then API, then Tokens, then Add API token. Name it `content-import` and choose the role **Editor**: it can read drafts, change documents and upload images. Viewer cannot write; Administrator is more than needed. The token is shown once.
+3. **Set it for this terminal only.** Do not put it in a file or in a command:
+   ```sh
+   read -rs SANITY_IMPORT_TOKEN && export SANITY_IMPORT_TOKEN
+   ```
+   Paste the token and press Enter. `SANITY_IMPORT_TOKEN` is the only variable the tool reads a token from.
+4. **Dry-run.** From the repository root, after `npm ci` in `web/`:
+   ```sh
+   node scripts/content-migration.mjs | tee /tmp/content-import-plan.txt
+   ```
+   Check that it says `Read: authenticated`.
+5. **Review.** Publish or discard every draft it reports as skipped, decide on each kept field, and repeat step 4 until the plan is right.
+6. **Apply.** Ask editors to stay out of these documents for a minute.
+   ```sh
+   node scripts/content-migration.mjs --apply
+   ```
+   Exit code 0 and `Applied and verified` mean success. Note the backup and receipt paths.
+7. **Verify.** Run step 4 again: it must report no `CREATE` or `PATCH`. Then check the homepage, `/diensten`, `/projects` and the four app pages on desktop and mobile. Edit one text in the Studio, check that it appears on the site, and change it back.
+8. **Revoke the token.** Delete `content-import` in sanity.io/manage under API, Tokens, and run `unset SANITY_IMPORT_TOKEN`. Do this after a failed or cancelled run as well.
+
+### What happens during `--apply`
+
+1. Read all target documents with the token. Stop if any document or draft may not be read.
+2. Write the current state of all target documents, drafts and release copies included, to `<run>-backup.json`; read the file back and compare it. Write `<run>-receipt.json`. If any of this fails, nothing is sent to Sanity.
+3. Upload each image whose hash is not in Sanity yet, once. Add each returned asset ID to the receipt.
+4. Read all targets again. Stop if a planned document changed or got a draft.
+5. Send one transaction with `createIfNotExists` and `setIfMissing` patches, each patch guarded by `ifRevisionID`. Sanity applies all of it or none of it.
+6. Read again, compare, and complete the receipt with inserted paths and resulting revisions.
+
+One gap cannot be closed by a revision guard: a draft created in the moment between steps 4 and 5. The import then still only fills missing published fields, and the draft stays untouched. Publishing that draft afterwards replaces the published version, imported fields included; run the dry-run again to see this.
+
+### When something fails
+
+| Receipt status | Meaning | What to do |
+| --- | --- | --- |
+| no receipt | The backup failed. Nothing was written. | Fix the cause, run again. |
+| `failed-upload` | Some images are uploaded, no document changed. | Run again. Uploaded images are found by hash and reused. |
+| `aborted` | A document changed during the run. Images may be uploaded, no document changed. | Dry-run, review, run again. |
+| `rejected` | Sanity refused the transaction, for example a revision conflict. No document changed. | Dry-run, review, run again. |
+| `unknown` | The connection failed during the transaction and the result could not be read. | Dry-run: it shows what is missing. Running again is safe. |
+| `committed-unverified` | Applied, but the check afterwards failed. | Dry-run. |
+| `committed-with-differences` | Applied, but a listed field differs, for example because somebody edited it, or because Sanity stores an explicit `null` there, which `setIfMissing` may leave alone. | Check the listed fields; fill in a `null` field in the Studio. |
+| `committed` | Applied and verified. | Continue with step 7. |
+
+An interrupted run leaves the last saved status (`started`, `uploading` or `committing`). Treat it as `unknown`. Images left unused by a failed run do no harm.
+
+### Rollback
+
+The tool never deletes or overwrites, so rollback is manual, with the receipt as the guide. As long as the code fallbacks exist, removing an imported value restores the released content.
+
+1. For each document in the receipt, compare its current revision (Studio, Inspect, `_rev`) with `revisionAfter`. If it differs, somebody edited it later: undo single fields only and keep their changes.
+2. `action: patch` with a matching revision: open the document history in the Studio and restore the version from before the import, or clear only the `insertedPaths`.
+3. `action: create` with a matching revision: delete the document in the Studio. The site then uses the fallbacks again.
+4. Leave uploaded images in place. If they must go, delete them in the Studio media browser only after it shows no document uses them.
+5. Never restore the backup file over newer edits. It is the reference for the original values.
+
+Keep the backup and receipt outside git. They can contain unpublished text.
+
+## Code fallbacks after a successful import
+
+None are removed yet. Remove them in a separate change, after step 7, and only when the dry-run reports `UNCHANGED` or knowingly kept fields for every document. After that, a cleared field renders empty.
+
+### Can be removed
+
+| File | What |
+| --- | --- |
+| `web/src/sanity/template-defaults.json` | All `copy` and `images` values. The keys must first move elsewhere, see below. |
+| `web/src/sanity/lib/templates.ts` | The fallback in `mapTemplateCopy` and the import of the values. |
+| `web/src/components/home/home-data.ts` | `clientCases`; `title`, `description`, `status` and `icon` in `ownApps`; all eight image imports; the `clientN*` mapping. |
+| `web/src/app/page.tsx` | The `sunset` import and `?? sunset`. |
+| `web/src/app/diensten/page.tsx` | The four `?? '/...'` image paths. |
+| `web/src/components/site/site-header.tsx` | The `logo` import, `?? logo`, and the `label` values in `navLinks`. |
+| `web/src/components/site/site-footer.tsx` | The `logo` import and `?? logo`. |
+| `web/src/lib/projectThemes.ts` | `logo`, `logoAlt`, `preview`, `screenshots`, `hero` and `thumbnail` of the four apps. |
+| `web/public/` | The imported files that no code uses any more. Check with a search first. |
+| `scripts/` | The import tool, both seed files and their tests, in the same change as `template-defaults.json`, which they read. |
+
+### Must stay
+
+| File | What and why |
+| --- | --- |
+| `studio/schemaTypes/documents/template-fields.json` | The editor contract. Not a fallback. |
+| `web/src/sanity/lib/templates.ts` | The loaders, `blankFields` handling and image mapping. They take their keys and types from `template-defaults.json` today, so give them another source of keys first. |
+| `web/src/components/home/home-data.ts` | App order, `href`, platforms and the icon slot mapping. |
+| `web/src/lib/home-content.ts` | Destination matching and card mapping, including the defaults for incomplete cards. |
+| `web/src/lib/projectThemes.ts` | Colours, fonts, the neutral `fallback` theme, `getProjectTheme` and `getProjectMedia`. |
+| `web/src/lib/projectPlatforms.ts` | Verified platform and store data. |
+| `web/src/app/diensten/page.tsx` | Client links, card colours and image position. |
+| `web/src/components/site/site-header.tsx`, `site-footer.tsx`, `contact-band.tsx`, `web/src/app/page.tsx` | Link targets, `LINKEDIN` and `MAIL`. These are not read from Sanity everywhere. |
+| `web/src/components/contact-form.tsx`, `web/src/app/api/contact/route.ts` | Error messages. A visitor must see why sending failed, also when content is missing. |
+| `web/public/home/sunset.jpg` | Also the blog hero. |
+| `web/public/portfolio/client-sites/level-developments.jpg` | Also used on `/style`. |
 
 ## Known incomplete coverage
 
-Curated card destinations remain in code alongside the verified platform/store conditions. App cards reference existing projects for their destinations through `homePage.appProjects`; their curated teaser/title copy remains in the singleton. Client cards still need references to existing portfolio documents where matching entries exist. These must be resolved before claiming issue #15 fully complete. Singleton image slots currently support replacement but use template-specific decorative alt text; project screenshots support editable captions/alt. Add authenticated draft planning before any live cutover.
+These texts have no field in the current schema, so the tool does not import them: the heroes and metadata of `/projects`, `/portfolio` and `/blog`, the topic buttons of the contact form, and the headings on the detail pages. Client links and technology order on `/diensten` are also in code. Card destinations for the apps stay in code next to the verified platform data.
 
 ## Production client-reference audit (continuation)
 
@@ -56,5 +162,3 @@ App cards retain their approved fixed order: OddFellows, SiteHome, Folio, Dinget
 Document metadata is named for the website, also visible to schema consumers such as SiteHome: `homePage` → Homepage (`/`); `siteSettings` → Website-instellingen (shared header/footer/contact/SEO); `servicesPage` → Diensten (`/diensten`); `portfolio` → Klantwerk (`/portfolio` and project detail); `project` → Eigen apps (`/projects` and app detail); `post` → Blog (`/blog` and article detail). Type/field names, existing IDs/slugs and SiteHome application code are unchanged. Blog exposure remains unchanged.
 
 Public configuration audit: Studio config and CLI both import `studio/sanity.env.ts`, whose defaults are `fzn0qzqj` / `production`. Frontend requires NEXT_PUBLIC_SANITY_PROJECT_ID / NEXT_PUBLIC_SANITY_DATASET; the established main checkout's `.env.local` and `.env.preview` contain exactly those same public values. This worker checkout has no environment file; no secrets were read or copied for this audit. Actual remote deployment environment was not fetched.
-
-Cutover is still preparatory: deploy the reviewed schema only when authorized; authenticate draft/revision checks, implement/review the live writer and rollback receipts, run the migration, then verify actual edited cards and images at desktop/mobile sizes before retiring fallback values. No live writer, draft detection or fallback removal is included in this round.
