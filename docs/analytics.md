@@ -1,16 +1,30 @@
-# Analytics (Umami Cloud)
+# Analytics (Umami)
 
-The site can count visits with [Umami Cloud](https://cloud.umami.is), which works without cookies,
-so there is no cookie banner.
+The site can count visits with [Umami](https://umami.is), on Umami Cloud or a self-hosted instance.
+Umami works without cookies, so there is no cookie banner.
 
 **Analytics are off by default.** Without `NEXT_PUBLIC_UMAMI_WEBSITE_ID` no script is loaded, in any
-environment. With it, every page loads `https://cloud.umami.is/script.js`.
+environment. With it, every page loads the script from `NEXT_PUBLIC_UMAMI_SCRIPT_URL`.
 
 | Variable | Needed | Notes |
 | --- | --- | --- |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Yes, to measure | Public, not a secret. Inlined at build time: redeploy after changing. |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Only when self-hosting | Full URL of the tracker script. Default: `https://cloud.umami.is/script.js`. Also inlined at build time. Loads nothing without a website ID. |
 
-## One-time setup
+## Self-hosted Umami
+
+Add the website in that Umami instance, then set both variables for **Production** in Vercel and
+redeploy, for example:
+
+```
+NEXT_PUBLIC_UMAMI_WEBSITE_ID=<website ID from that instance>
+NEXT_PUBLIC_UMAMI_SCRIPT_URL=https://stats.briankeetman.nl/script.js
+```
+
+The script sends visits to the host it was loaded from. A website ID belongs to one instance, so
+always change both variables together.
+
+## One-time setup (Umami Cloud)
 
 1. Create an account on [cloud.umami.is](https://cloud.umami.is) and choose the **EU** data region
    during setup.
@@ -34,5 +48,5 @@ To turn analytics off, remove the variable and redeploy.
 
 ## Code
 
-`web/src/lib/analytics.ts` reads the variable, `web/src/components/umami-analytics.tsx` renders the
+`web/src/lib/analytics.ts` reads the variables, `web/src/components/umami-analytics.tsx` renders the
 script and `web/src/app/layout.tsx` places it on every page. Test: `node --test scripts/analytics.test.mjs`.

@@ -67,9 +67,10 @@ Add a webhook in Sanity to purge the Next.js cache after publishing:
 
 ## Analytics
 
-Cookieless visitor statistics via Umami Cloud, off by default. Set
+Cookieless visitor statistics via Umami, off by default. Set
 `NEXT_PUBLIC_UMAMI_WEBSITE_ID` (public, not a secret) in Vercel and redeploy to
-turn them on. See [docs/analytics.md](docs/analytics.md).
+turn them on. The script comes from Umami Cloud unless
+`NEXT_PUBLIC_UMAMI_SCRIPT_URL` points to a self-hosted Umami. See [docs/analytics.md](docs/analytics.md).
 
 ## License
 

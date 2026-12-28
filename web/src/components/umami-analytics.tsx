@@ -1,4 +1,4 @@
-import { UMAMI_SCRIPT_SRC, umamiWebsiteId } from '@/lib/analytics';
+import { umamiScriptUrl, umamiWebsiteId } from '@/lib/analytics';
 
 /**
  * The Umami tracker, only when a website ID is configured. A plain script tag
@@ -10,7 +10,7 @@ export function UmamiAnalytics() {
   return (
     <script
       defer
-      src={UMAMI_SCRIPT_SRC}
+      src={umamiScriptUrl()}
       data-website-id={websiteId}
       data-do-not-track="true"
     />

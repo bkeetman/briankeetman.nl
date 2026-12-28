@@ -16,21 +16,31 @@ function load(path, imports={}) {
 }
 const analytics = load('web/src/lib/analytics.ts');
 const {UmamiAnalytics} = load('web/src/components/umami-analytics.tsx',{'@/lib/analytics':analytics});
-const render = (id) => {
-  if (id === undefined) delete env.NEXT_PUBLIC_UMAMI_WEBSITE_ID; else env.NEXT_PUBLIC_UMAMI_WEBSITE_ID = id;
+const ID = '00000000-0000-4000-8000-000000000000';
+const render = (id, scriptUrl) => {
+  for (const [key,value] of [['NEXT_PUBLIC_UMAMI_WEBSITE_ID',id],['NEXT_PUBLIC_UMAMI_SCRIPT_URL',scriptUrl]]) {
+    if (value === undefined) delete env[key]; else env[key] = value;
+  }
   return renderToStaticMarkup(createElement(UmamiAnalytics));
 };
 test('no Umami script without a website ID',()=>{
   for (const id of [undefined,'','  ']) assert.equal(render(id),'');
+  assert.equal(render(undefined,'https://stats.example.com/script.js'),'');
 });
 test('one deferred Umami script that respects Do Not Track when the ID is set',()=>{
-  const id = '00000000-0000-4000-8000-000000000000';
-  const html = render(` ${id} `);
+  const html = render(` ${ID} `);
   assert.equal(html.match(/<script/g).length,1);
   assert.match(html,/ src="https:\/\/cloud\.umami\.is\/script\.js"/);
   assert.match(html,/ defer=""/);
-  assert.ok(html.includes(`data-website-id="${id}"`));
+  assert.ok(html.includes(`data-website-id="${ID}"`));
   assert.ok(html.includes('data-do-not-track="true"'));
+});
+test('the script URL is configurable and falls back to Umami Cloud when empty',()=>{
+  const html = render(ID,' https://stats.example.com/x.js ');
+  assert.equal(html.match(/<script/g).length,1);
+  assert.match(html,/ src="https:\/\/stats\.example\.com\/x\.js"/);
+  assert.doesNotMatch(html,/cloud\.umami\.is/);
+  for (const url of [undefined,'','  ']) assert.match(render(ID,url),/ src="https:\/\/cloud\.umami\.is\/script\.js"/);
 });
 test('the root layout renders the Umami component',()=>{
   assert.match(readFileSync(new URL('../web/src/app/layout.tsx',import.meta.url),'utf8'),/<UmamiAnalytics \/>/);
