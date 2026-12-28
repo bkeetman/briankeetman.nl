@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { GeistSans } from 'geist/font/sans';
 
+import { UmamiAnalytics } from '@/components/umami-analytics';
 import { siteName, siteUrl } from '@/lib/seo';
 
 import './globals.css';
@@ -69,6 +70,7 @@ export default function RootLayout({
         className={`${inter.variable} ${bebasNeue.variable} ${GeistSans.variable} font-sans min-h-screen text-white bk-bg-gradient`}
       >
         {children}
+        <UmamiAnalytics />
       </body>
     </html>
   );

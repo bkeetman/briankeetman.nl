@@ -65,6 +65,12 @@ Add a webhook in Sanity to purge the Next.js cache after publishing:
    Use `"type": "portfolio"` for portfolio items. Content-Type: `application/json`.
 4. Trigger on publish/unpublish for `post` and `portfolio`.
 
+## Analytics
+
+Cookieless visitor statistics via Umami Cloud, off by default. Set
+`NEXT_PUBLIC_UMAMI_WEBSITE_ID` (public, not a secret) in Vercel and redeploy to
+turn them on. See [docs/analytics.md](docs/analytics.md).
+
 ## License
 
 Private project - All rights reserved.
