@@ -105,6 +105,10 @@ The site supports Sanity Visual Editing for draft content preview. Draft mode is
 Required for the web application:
 - `SANITY_REVALIDATE_SECRET` - Secret for webhook authentication
 
+Optional:
+- `NEXT_PUBLIC_UMAMI_WEBSITE_ID` - Umami website ID; without it no analytics script loads (see `docs/analytics.md`)
+- `NEXT_PUBLIC_UMAMI_SCRIPT_URL` - Tracker script URL of a self-hosted Umami; defaults to Umami Cloud
+
 ## Deployment
 
 - **Web**: Auto-deployed to Vercel on push to `main` branch
